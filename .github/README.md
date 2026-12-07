@@ -7,29 +7,40 @@
 The official documentation for PERSCOM, built with [Mintlify](https://mintlify.com).
 
 [![Documentation](https://img.shields.io/badge/docs-perscom.io-blue)](https://docs.perscom.io)
-[![License](https://img.shields.io/badge/license-MIT-green)](../LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-green)](../LICENSE.md)
 
 </div>
 
 ## About PERSCOM
 
-[PERSCOM](https://perscom.io) is a powerful personnel management platform built for military simulation units, emergency services, and public safety organizations. It provides tools for managing personnel records, assignments, awards, qualifications, and more.
+[PERSCOM](https://perscom.io) is a powerful personnel management platform built for military
+simulation units, emergency services, and public safety organizations. It provides tools for
+managing personnel records, assignments, awards, qualifications, and more.
 
 ## Documentation Structure
 
-| Directory | Description |
-|-----------|-------------|
-| `docs/` | General product documentation |
-| `guides/` | Step-by-step user guides |
-| `integrations/` | API, SDKs, webhooks, and third-party integrations |
-| `api-reference/` | Complete API endpoint documentation |
+| Path                         | Description                                                    |
+| ---------------------------- | -------------------------------------------------------------- |
+| `docs/`                      | General product documentation                                  |
+| `guides/`                    | Step-by-step user guides, grouped into the subfolders below    |
+| `guides/personnel/`          | Personnel guides                                               |
+| `guides/organization/`       | Organization guides                                            |
+| `guides/operations/`         | Operations guides                                              |
+| `guides/administration/`     | Administration guides                                          |
+| `integrations/`              | API, OAuth, SDK, webhooks, MCP, and third-party integrations   |
+| `api-reference/`             | API overview pages and endpoint pages (`endpoints/`)           |
+| `api-reference/openapi.json` | OpenAPI specification for the PERSCOM API                      |
+| `docs.json`                  | Mintlify configuration: navigation, theming, and site settings |
+
+The PERSCOM app serves `api-reference/openapi.json` from the `master` branch at
+`https://api.perscom.io/spec.json`, so the specification is the live API contract.
 
 ## Local Development
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (v18 or higher)
-- npm or yarn
+- [Node.js](https://nodejs.org/) (v20.17 or higher)
+- npm
 
 ### Setup
 
@@ -39,41 +50,47 @@ The official documentation for PERSCOM, built with [Mintlify](https://mintlify.c
     cd perscom-docs
     ```
 
-2. Install the Mintlify CLI:
-    ```bash
-    npm i -g mintlify
-    ```
-
-3. Install dependencies:
+2. Install dependencies:
     ```bash
     npm install
     ```
 
-4. Start the development server:
+3. Start the development server:
     ```bash
-    mintlify dev
+    npx mint dev
     ```
 
-5. Open [http://localhost:3000](http://localhost:3000) in your browser.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### Formatting
+### Checks
 
-Run Prettier to format files before committing:
+Run these before committing:
 
 ```bash
+# Format JavaScript and JSON files with Prettier
 npm run format
+
+# Check for broken internal links
+npx mint broken-links
+
+# Validate the OpenAPI specification
+npx mint openapi-check api-reference/openapi.json
+
+# Sort the specification's paths alphabetically
+python3 scripts/sort_openapi_paths.py
 ```
 
 ## Contributing
 
-We welcome contributions to improve the documentation. Please see [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines.
+We welcome contributions to improve the documentation. Please see
+[CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines.
 
 ### Quick Contribution Guide
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b improve-docs`)
 3. Make your changes
-4. Run `npm run format` to format your changes
+4. Run the [checks](#checks) on your changes
 5. Commit your changes (`git commit -m "Improve X documentation"`)
 6. Push to the branch (`git push origin improve-docs`)
 7. Open a Pull Request
@@ -87,4 +104,4 @@ We welcome contributions to improve the documentation. Please see [CONTRIBUTING.
 
 ## License
 
-This documentation is open source and available under the [MIT License](../LICENSE).
+This documentation is open source and available under the [MIT License](../LICENSE.md).
