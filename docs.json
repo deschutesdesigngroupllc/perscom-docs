@@ -1,0 +1,1329 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "maple",
+  "name": "PERSCOM Documentation",
+  "colors": {
+    "primary": "#0284c7",
+    "light": "#0284c7",
+    "dark": "#0284c7"
+  },
+  "favicon": "/favicon.svg",
+  "logo": {
+    "light": "/logo/logo.svg",
+    "dark": "/logo/logo.svg"
+  },
+  "background": {
+    "decoration": "windows"
+  },
+  "styling": {
+    "codeblocks": "system"
+  },
+  "api": {
+    "mdx": {
+      "auth": {
+        "method": "bearer"
+      }
+    }
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Home",
+        "href": "https://perscom.io"
+      },
+      {
+        "label": "Support",
+        "href": "https://perscom.io/slack"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Get Started",
+      "href": "https://perscom.io/register"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Documentation",
+            "icon": "book",
+            "pages": [
+              "docs/introduction",
+              "docs/getting-started",
+              "docs/pricing",
+              "docs/register",
+              "docs/demo",
+              "docs/support"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Guides",
+        "groups": [
+          {
+            "group": "Guides",
+            "icon": "book-open",
+            "pages": [
+              "guides/introduction",
+              "guides/integrations"
+            ]
+          },
+          {
+            "group": "Personnel",
+            "icon": "users",
+            "pages": [
+              "guides/personnel/overview",
+              "guides/personnel/members",
+              "guides/personnel/member-profile",
+              "guides/personnel/records",
+              "guides/personnel/roster",
+              "guides/personnel/promotions",
+              "guides/personnel/qualifications-credentials",
+              "guides/personnel/readiness"
+            ]
+          },
+          {
+            "group": "Organization",
+            "icon": "sitemap",
+            "pages": [
+              "guides/organization-structure",
+              "guides/organization/organization-builder",
+              "guides/organization/units-groups-slots",
+              "guides/organization/positions-ranks-awards",
+              "guides/organization/categories",
+              "guides/roles-permissions",
+              "guides/organization/registration"
+            ]
+          },
+          {
+            "group": "Collect and Extend Data",
+            "icon": "pen-to-square",
+            "pages": [
+              "guides/custom-fields",
+              "guides/forms"
+            ]
+          },
+          {
+            "group": "Operations",
+            "icon": "calendar-days",
+            "pages": [
+              "guides/operations/overview",
+              "guides/operations/dashboard",
+              "guides/operations/calendar-events",
+              "guides/operations/rsvp-attendance",
+              "guides/operations/calendar-subscriptions",
+              "guides/operations/announcements-newsfeed",
+              "guides/operations/messages",
+              "guides/operations/notifications",
+              "guides/operations/tasks",
+              "guides/operations/documents-attachments"
+            ]
+          },
+          {
+            "group": "AI",
+            "icon": "sparkles",
+            "pages": [
+              "guides/ai-assistant"
+            ]
+          },
+          {
+            "group": "Administration",
+            "icon": "gear",
+            "pages": [
+              "guides/administration/overview",
+              "guides/administration/settings",
+              "guides/administration/registration-and-access",
+              "guides/administration/record-notifications",
+              "guides/administration/exports-and-backups",
+              "guides/administration/logs"
+            ]
+          },
+          {
+            "group": "Self-Hosting",
+            "icon": "server",
+            "pages": [
+              "guides/deployment"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Integrations",
+        "groups": [
+          {
+            "group": "Integrations",
+            "icon": "plug",
+            "pages": [
+              "integrations/introduction"
+            ]
+          },
+          {
+            "group": "Developers",
+            "icon": "code",
+            "pages": [
+              "integrations/api",
+              "integrations/oauth",
+              "integrations/sdk/php"
+            ]
+          },
+          {
+            "group": "Automate and Embed",
+            "icon": "bolt",
+            "pages": [
+              "integrations/automations",
+              "integrations/automations-reference",
+              "integrations/webhooks",
+              "integrations/widgets",
+              "integrations/forums"
+            ]
+          },
+          {
+            "group": "Connected Services",
+            "icon": "link",
+            "pages": [
+              "integrations/third-party/discord",
+              "integrations/third-party/slack",
+              "integrations/third-party/sms"
+            ]
+          },
+          {
+            "group": "Sign-In",
+            "icon": "right-to-bracket",
+            "pages": [
+              "integrations/social-login",
+              "integrations/third-party/google",
+              "integrations/sso/oidc"
+            ]
+          },
+          {
+            "group": "AI Tools",
+            "icon": "robot",
+            "pages": [
+              "integrations/mcp",
+              "integrations/ai/mcp-reference"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "icon": "code",
+        "groups": [
+          {
+            "group": "API Reference",
+            "icon": "book",
+            "pages": [
+              "api-reference/introduction",
+              "api-reference/authentication",
+              "api-reference/authorization",
+              "api-reference/versioning",
+              "api-reference/errors",
+              "api-reference/rate-limits"
+            ]
+          },
+          {
+            "group": "Working with Resources",
+            "icon": "layer-group",
+            "pages": [
+              "api-reference/pagination",
+              "api-reference/includes",
+              "api-reference/searching-filtering-sorting",
+              "api-reference/relationships",
+              "api-reference/batch-operations",
+              "api-reference/caching"
+            ]
+          },
+          {
+            "group": "Endpoints",
+            "icon": "code",
+            "pages": [
+              {
+                "group": "Me",
+                "icon": "user",
+                "pages": [
+                  "api-reference/endpoints/me/get-a-list-of-users"
+                ]
+              },
+              {
+                "group": "Announcements",
+                "icon": "bullhorn",
+                "pages": [
+                  "api-reference/endpoints/announcements/get-a-list-of-announcements",
+                  "api-reference/endpoints/announcements/create-announcement",
+                  "api-reference/endpoints/announcements/search-announcements",
+                  "api-reference/endpoints/announcements/get-announcement",
+                  "api-reference/endpoints/announcements/update-announcement",
+                  "api-reference/endpoints/announcements/delete-announcement",
+                  "api-reference/endpoints/announcements/create-a-batch-of-announcements",
+                  "api-reference/endpoints/announcements/update-a-batch-of-announcements",
+                  "api-reference/endpoints/announcements/delete-a-batch-of-announcements"
+                ]
+              },
+              {
+                "group": "Attachments",
+                "icon": "paperclip",
+                "pages": [
+                  "api-reference/endpoints/attachments/get-a-list-of-attachments",
+                  "api-reference/endpoints/attachments/create-attachment",
+                  "api-reference/endpoints/attachments/search-attachments",
+                  "api-reference/endpoints/attachments/get-attachment",
+                  "api-reference/endpoints/attachments/update-attachment",
+                  "api-reference/endpoints/attachments/delete-attachment",
+                  "api-reference/endpoints/attachments/create-a-batch-of-attachments",
+                  "api-reference/endpoints/attachments/update-a-batch-of-attachments",
+                  "api-reference/endpoints/attachments/delete-a-batch-of-attachments"
+                ]
+              },
+              {
+                "group": "Awards",
+                "icon": "trophy",
+                "pages": [
+                  "api-reference/endpoints/awards/get-a-list-of-awards",
+                  "api-reference/endpoints/awards/create-award",
+                  "api-reference/endpoints/awards/search-awards",
+                  "api-reference/endpoints/awards/get-award",
+                  "api-reference/endpoints/awards/update-award",
+                  "api-reference/endpoints/awards/delete-award",
+                  "api-reference/endpoints/awards/create-a-batch-of-awards",
+                  "api-reference/endpoints/awards/update-a-batch-of-awards",
+                  "api-reference/endpoints/awards/delete-a-batch-of-awards",
+                  {
+                    "group": "Image",
+                    "icon": "image",
+                    "pages": [
+                      "api-reference/endpoints/awards-image/create-image",
+                      "api-reference/endpoints/awards-image/get-image",
+                      "api-reference/endpoints/awards-image/update-image",
+                      "api-reference/endpoints/awards-image/delete-image"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Cache",
+                "icon": "database",
+                "pages": [
+                  "api-reference/endpoints/cache/clear-cache"
+                ]
+              },
+              {
+                "group": "Calendars",
+                "icon": "calendar",
+                "pages": [
+                  "api-reference/endpoints/calendars/get-a-list-of-calendars",
+                  "api-reference/endpoints/calendars/create-calendar",
+                  "api-reference/endpoints/calendars/search-calendars",
+                  "api-reference/endpoints/calendars/get-calendar",
+                  "api-reference/endpoints/calendars/update-calendar",
+                  "api-reference/endpoints/calendars/delete-calendar",
+                  "api-reference/endpoints/calendars/create-a-batch-of-calendars",
+                  "api-reference/endpoints/calendars/update-a-batch-of-calendars",
+                  "api-reference/endpoints/calendars/delete-a-batch-of-calendars"
+                ]
+              },
+              {
+                "group": "Categories",
+                "icon": "folder-open",
+                "pages": [
+                  "api-reference/endpoints/categories/get-a-list-of-categories",
+                  "api-reference/endpoints/categories/create-category",
+                  "api-reference/endpoints/categories/search-categories",
+                  "api-reference/endpoints/categories/get-category",
+                  "api-reference/endpoints/categories/update-category",
+                  "api-reference/endpoints/categories/delete-category",
+                  "api-reference/endpoints/categories/create-a-batch-of-categories",
+                  "api-reference/endpoints/categories/update-a-batch-of-categories",
+                  "api-reference/endpoints/categories/delete-a-batch-of-categories",
+                  {
+                    "group": "Awards",
+                    "icon": "trophy",
+                    "pages": [
+                      "api-reference/endpoints/categories-awards/get-a-list-of-awards",
+                      "api-reference/endpoints/categories-awards/create-award",
+                      "api-reference/endpoints/categories-awards/search-awards",
+                      "api-reference/endpoints/categories-awards/get-award",
+                      "api-reference/endpoints/categories-awards/update-award",
+                      "api-reference/endpoints/categories-awards/delete-award",
+                      "api-reference/endpoints/categories-awards/create-a-batch-of-awards",
+                      "api-reference/endpoints/categories-awards/update-a-batch-of-awards",
+                      "api-reference/endpoints/categories-awards/delete-a-batch-of-awards",
+                      "api-reference/endpoints/categories-awards/attach-awards",
+                      "api-reference/endpoints/categories-awards/detach-awards",
+                      "api-reference/endpoints/categories-awards/sync-awards",
+                      "api-reference/endpoints/categories-awards/toggle-awards",
+                      "api-reference/endpoints/categories-awards/update-pivot"
+                    ]
+                  },
+                  {
+                    "group": "Documents",
+                    "icon": "file",
+                    "pages": [
+                      "api-reference/endpoints/categories-documents/get-a-list-of-documents",
+                      "api-reference/endpoints/categories-documents/create-document",
+                      "api-reference/endpoints/categories-documents/search-documents",
+                      "api-reference/endpoints/categories-documents/get-document",
+                      "api-reference/endpoints/categories-documents/update-document",
+                      "api-reference/endpoints/categories-documents/delete-document",
+                      "api-reference/endpoints/categories-documents/create-a-batch-of-documents",
+                      "api-reference/endpoints/categories-documents/update-a-batch-of-documents",
+                      "api-reference/endpoints/categories-documents/delete-a-batch-of-documents",
+                      "api-reference/endpoints/categories-documents/attach-documents",
+                      "api-reference/endpoints/categories-documents/detach-documents",
+                      "api-reference/endpoints/categories-documents/sync-documents",
+                      "api-reference/endpoints/categories-documents/toggle-documents",
+                      "api-reference/endpoints/categories-documents/update-pivot"
+                    ]
+                  },
+                  {
+                    "group": "Forms",
+                    "icon": "pen-to-square",
+                    "pages": [
+                      "api-reference/endpoints/categories-forms/get-a-list-of-forms",
+                      "api-reference/endpoints/categories-forms/create-form",
+                      "api-reference/endpoints/categories-forms/search-forms",
+                      "api-reference/endpoints/categories-forms/get-form",
+                      "api-reference/endpoints/categories-forms/update-form",
+                      "api-reference/endpoints/categories-forms/delete-form",
+                      "api-reference/endpoints/categories-forms/create-a-batch-of-forms",
+                      "api-reference/endpoints/categories-forms/update-a-batch-of-forms",
+                      "api-reference/endpoints/categories-forms/delete-a-batch-of-forms",
+                      "api-reference/endpoints/categories-forms/attach-forms",
+                      "api-reference/endpoints/categories-forms/detach-forms",
+                      "api-reference/endpoints/categories-forms/sync-forms",
+                      "api-reference/endpoints/categories-forms/toggle-forms",
+                      "api-reference/endpoints/categories-forms/update-pivot"
+                    ]
+                  },
+                  {
+                    "group": "Qualifications",
+                    "icon": "star",
+                    "pages": [
+                      "api-reference/endpoints/categories-qualifications/get-a-list-of-qualifications",
+                      "api-reference/endpoints/categories-qualifications/create-qualification",
+                      "api-reference/endpoints/categories-qualifications/search-qualifications",
+                      "api-reference/endpoints/categories-qualifications/get-qualification",
+                      "api-reference/endpoints/categories-qualifications/update-qualification",
+                      "api-reference/endpoints/categories-qualifications/delete-qualification",
+                      "api-reference/endpoints/categories-qualifications/create-a-batch-of-qualifications",
+                      "api-reference/endpoints/categories-qualifications/update-a-batch-of-qualifications",
+                      "api-reference/endpoints/categories-qualifications/delete-a-batch-of-qualifications",
+                      "api-reference/endpoints/categories-qualifications/attach-qualifications",
+                      "api-reference/endpoints/categories-qualifications/detach-qualifications",
+                      "api-reference/endpoints/categories-qualifications/sync-qualifications",
+                      "api-reference/endpoints/categories-qualifications/toggle-qualifications",
+                      "api-reference/endpoints/categories-qualifications/update-pivot"
+                    ]
+                  },
+                  {
+                    "group": "Ranks",
+                    "icon": "angles-up",
+                    "pages": [
+                      "api-reference/endpoints/categories-ranks/get-a-list-of-ranks",
+                      "api-reference/endpoints/categories-ranks/create-rank",
+                      "api-reference/endpoints/categories-ranks/search-ranks",
+                      "api-reference/endpoints/categories-ranks/get-rank",
+                      "api-reference/endpoints/categories-ranks/update-rank",
+                      "api-reference/endpoints/categories-ranks/delete-rank",
+                      "api-reference/endpoints/categories-ranks/create-a-batch-of-ranks",
+                      "api-reference/endpoints/categories-ranks/update-a-batch-of-ranks",
+                      "api-reference/endpoints/categories-ranks/delete-a-batch-of-ranks",
+                      "api-reference/endpoints/categories-ranks/attach-ranks",
+                      "api-reference/endpoints/categories-ranks/detach-ranks",
+                      "api-reference/endpoints/categories-ranks/sync-ranks",
+                      "api-reference/endpoints/categories-ranks/toggle-ranks",
+                      "api-reference/endpoints/categories-ranks/update-pivot"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Comments",
+                "icon": "comments",
+                "pages": [
+                  "api-reference/endpoints/comments/get-a-list-of-comments",
+                  "api-reference/endpoints/comments/create-comment",
+                  "api-reference/endpoints/comments/search-comments",
+                  "api-reference/endpoints/comments/get-comment",
+                  "api-reference/endpoints/comments/update-comment",
+                  "api-reference/endpoints/comments/delete-comment",
+                  "api-reference/endpoints/comments/create-a-batch-of-comments",
+                  "api-reference/endpoints/comments/update-a-batch-of-comments",
+                  "api-reference/endpoints/comments/delete-a-batch-of-comments"
+                ]
+              },
+              {
+                "group": "Competencies",
+                "icon": "list-check",
+                "pages": [
+                  "api-reference/endpoints/competencies/get-a-list-of-competencies",
+                  "api-reference/endpoints/competencies/create-competency",
+                  "api-reference/endpoints/competencies/search-competencies",
+                  "api-reference/endpoints/competencies/get-competency",
+                  "api-reference/endpoints/competencies/update-competency",
+                  "api-reference/endpoints/competencies/delete-competency",
+                  "api-reference/endpoints/competencies/create-a-batch-of-competencies",
+                  "api-reference/endpoints/competencies/update-a-batch-of-competencies",
+                  "api-reference/endpoints/competencies/delete-a-batch-of-competencies"
+                ]
+              },
+              {
+                "group": "Credentials",
+                "icon": "id-card",
+                "pages": [
+                  "api-reference/endpoints/credentials/get-a-list-of-credentials",
+                  "api-reference/endpoints/credentials/create-credential",
+                  "api-reference/endpoints/credentials/search-credentials",
+                  "api-reference/endpoints/credentials/get-credential",
+                  "api-reference/endpoints/credentials/update-credential",
+                  "api-reference/endpoints/credentials/delete-credential",
+                  "api-reference/endpoints/credentials/create-a-batch-of-credentials",
+                  "api-reference/endpoints/credentials/update-a-batch-of-credentials",
+                  "api-reference/endpoints/credentials/delete-a-batch-of-credentials"
+                ]
+              },
+              {
+                "group": "Documents",
+                "icon": "file",
+                "pages": [
+                  "api-reference/endpoints/documents/get-a-list-of-documents",
+                  "api-reference/endpoints/documents/create-document",
+                  "api-reference/endpoints/documents/search-documents",
+                  "api-reference/endpoints/documents/get-document",
+                  "api-reference/endpoints/documents/update-document",
+                  "api-reference/endpoints/documents/delete-document",
+                  "api-reference/endpoints/documents/create-a-batch-of-documents",
+                  "api-reference/endpoints/documents/update-a-batch-of-documents",
+                  "api-reference/endpoints/documents/delete-a-batch-of-documents"
+                ]
+              },
+              {
+                "group": "Events",
+                "icon": "calendar-days",
+                "pages": [
+                  "api-reference/endpoints/events/get-a-list-of-events",
+                  "api-reference/endpoints/events/create-event",
+                  "api-reference/endpoints/events/search-events",
+                  "api-reference/endpoints/events/get-event",
+                  "api-reference/endpoints/events/update-event",
+                  "api-reference/endpoints/events/delete-event",
+                  "api-reference/endpoints/events/create-a-batch-of-events",
+                  "api-reference/endpoints/events/update-a-batch-of-events",
+                  "api-reference/endpoints/events/delete-a-batch-of-events",
+                  {
+                    "group": "Image",
+                    "icon": "image",
+                    "pages": [
+                      "api-reference/endpoints/events-image/get-a-list-of-images",
+                      "api-reference/endpoints/events-image/create-image",
+                      "api-reference/endpoints/events-image/search-images",
+                      "api-reference/endpoints/events-image/get-image",
+                      "api-reference/endpoints/events-image/update-image",
+                      "api-reference/endpoints/events-image/delete-image",
+                      "api-reference/endpoints/events-image/create-a-batch-of-images",
+                      "api-reference/endpoints/events-image/update-a-batch-of-images",
+                      "api-reference/endpoints/events-image/delete-a-batch-of-images",
+                      "api-reference/endpoints/events-image/associate-image-with-event",
+                      "api-reference/endpoints/events-image/dissociate-image-from-event"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Forms",
+                "icon": "pen-to-square",
+                "pages": [
+                  "api-reference/endpoints/forms/get-a-list-of-forms",
+                  "api-reference/endpoints/forms/create-form",
+                  "api-reference/endpoints/forms/search-forms",
+                  "api-reference/endpoints/forms/get-form",
+                  "api-reference/endpoints/forms/update-form",
+                  "api-reference/endpoints/forms/delete-form",
+                  "api-reference/endpoints/forms/create-a-batch-of-forms",
+                  "api-reference/endpoints/forms/update-a-batch-of-forms",
+                  "api-reference/endpoints/forms/delete-a-batch-of-forms",
+                  {
+                    "group": "Fields",
+                    "icon": "pencil",
+                    "pages": [
+                      "api-reference/endpoints/forms-fields/get-a-list-of-fields",
+                      "api-reference/endpoints/forms-fields/create-field",
+                      "api-reference/endpoints/forms-fields/search-fields",
+                      "api-reference/endpoints/forms-fields/get-field",
+                      "api-reference/endpoints/forms-fields/update-field",
+                      "api-reference/endpoints/forms-fields/delete-field",
+                      "api-reference/endpoints/forms-fields/create-a-batch-of-fields",
+                      "api-reference/endpoints/forms-fields/update-a-batch-of-fields",
+                      "api-reference/endpoints/forms-fields/delete-a-batch-of-fields",
+                      "api-reference/endpoints/forms-fields/attach-fields",
+                      "api-reference/endpoints/forms-fields/detach-fields",
+                      "api-reference/endpoints/forms-fields/sync-fields",
+                      "api-reference/endpoints/forms-fields/toggle-fields",
+                      "api-reference/endpoints/forms-fields/update-pivot"
+                    ]
+                  },
+                  {
+                    "group": "Submissions",
+                    "icon": "folder-open",
+                    "pages": [
+                      "api-reference/endpoints/forms-submissions/get-a-list-of-submissions",
+                      "api-reference/endpoints/forms-submissions/create-submission",
+                      "api-reference/endpoints/forms-submissions/search-submissions",
+                      "api-reference/endpoints/forms-submissions/get-submission",
+                      "api-reference/endpoints/forms-submissions/update-submission",
+                      "api-reference/endpoints/forms-submissions/delete-submission",
+                      "api-reference/endpoints/forms-submissions/create-a-batch-of-submissions",
+                      "api-reference/endpoints/forms-submissions/update-a-batch-of-submissions",
+                      "api-reference/endpoints/forms-submissions/delete-a-batch-of-submissions",
+                      "api-reference/endpoints/forms-submissions/associate-submission-with-form",
+                      "api-reference/endpoints/forms-submissions/dissociate-submission-from-form"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Groups",
+                "icon": "cubes",
+                "pages": [
+                  "api-reference/endpoints/groups/get-a-list-of-groups",
+                  "api-reference/endpoints/groups/create-group",
+                  "api-reference/endpoints/groups/search-groups",
+                  "api-reference/endpoints/groups/get-group",
+                  "api-reference/endpoints/groups/update-group",
+                  "api-reference/endpoints/groups/delete-group",
+                  "api-reference/endpoints/groups/create-a-batch-of-groups",
+                  "api-reference/endpoints/groups/update-a-batch-of-groups",
+                  "api-reference/endpoints/groups/delete-a-batch-of-groups",
+                  {
+                    "group": "Image",
+                    "icon": "image",
+                    "pages": [
+                      "api-reference/endpoints/groups-image/create-image",
+                      "api-reference/endpoints/groups-image/get-image",
+                      "api-reference/endpoints/groups-image/update-image",
+                      "api-reference/endpoints/groups-image/delete-image"
+                    ]
+                  },
+                  {
+                    "group": "Units",
+                    "icon": "house",
+                    "pages": [
+                      "api-reference/endpoints/groups-units/get-a-list-of-units",
+                      "api-reference/endpoints/groups-units/create-unit",
+                      "api-reference/endpoints/groups-units/search-units",
+                      "api-reference/endpoints/groups-units/get-unit",
+                      "api-reference/endpoints/groups-units/update-unit",
+                      "api-reference/endpoints/groups-units/delete-unit",
+                      "api-reference/endpoints/groups-units/create-a-batch-of-units",
+                      "api-reference/endpoints/groups-units/update-a-batch-of-units",
+                      "api-reference/endpoints/groups-units/delete-a-batch-of-units",
+                      "api-reference/endpoints/groups-units/attach-units",
+                      "api-reference/endpoints/groups-units/detach-units",
+                      "api-reference/endpoints/groups-units/sync-units",
+                      "api-reference/endpoints/groups-units/toggle-units",
+                      "api-reference/endpoints/groups-units/update-pivot"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Health",
+                "icon": "heart-pulse",
+                "pages": [
+                  "api-reference/endpoints/health/get-api-health"
+                ]
+              },
+              {
+                "group": "Images",
+                "icon": "image",
+                "pages": [
+                  "api-reference/endpoints/images/get-a-list-of-images",
+                  "api-reference/endpoints/images/create-image",
+                  "api-reference/endpoints/images/search-images",
+                  "api-reference/endpoints/images/get-image",
+                  "api-reference/endpoints/images/update-image",
+                  "api-reference/endpoints/images/delete-image",
+                  "api-reference/endpoints/images/create-a-batch-of-images",
+                  "api-reference/endpoints/images/update-a-batch-of-images",
+                  "api-reference/endpoints/images/delete-a-batch-of-images"
+                ]
+              },
+              {
+                "group": "Issuers",
+                "icon": "building-columns",
+                "pages": [
+                  "api-reference/endpoints/issuers/get-a-list-of-issuers",
+                  "api-reference/endpoints/issuers/create-issuer",
+                  "api-reference/endpoints/issuers/search-issuers",
+                  "api-reference/endpoints/issuers/get-issuer",
+                  "api-reference/endpoints/issuers/update-issuer",
+                  "api-reference/endpoints/issuers/delete-issuer",
+                  "api-reference/endpoints/issuers/create-a-batch-of-issuers",
+                  "api-reference/endpoints/issuers/update-a-batch-of-issuers",
+                  "api-reference/endpoints/issuers/delete-a-batch-of-issuers"
+                ]
+              },
+              {
+                "group": "Messages",
+                "icon": "message",
+                "pages": [
+                  "api-reference/endpoints/messages/get-a-list-of-messages",
+                  "api-reference/endpoints/messages/create-message",
+                  "api-reference/endpoints/messages/search-messages",
+                  "api-reference/endpoints/messages/get-message",
+                  "api-reference/endpoints/messages/update-message",
+                  "api-reference/endpoints/messages/delete-message",
+                  "api-reference/endpoints/messages/create-a-batch-of-messages",
+                  "api-reference/endpoints/messages/update-a-batch-of-messages",
+                  "api-reference/endpoints/messages/delete-a-batch-of-messages"
+                ]
+              },
+              {
+                "group": "Newsfeed",
+                "icon": "newspaper",
+                "pages": [
+                  "api-reference/endpoints/newsfeed/get-a-list-of-activity-log",
+                  {
+                    "group": "Likes",
+                    "icon": "heart",
+                    "pages": [
+                      "api-reference/endpoints/newsfeed-likes/get-a-list-of-users",
+                      "api-reference/endpoints/newsfeed-likes/attach-users",
+                      "api-reference/endpoints/newsfeed-likes/detach-users",
+                      "api-reference/endpoints/newsfeed-likes/sync-users"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Positions",
+                "icon": "address-card",
+                "pages": [
+                  "api-reference/endpoints/positions/get-a-list-of-positions",
+                  "api-reference/endpoints/positions/create-position",
+                  "api-reference/endpoints/positions/search-positions",
+                  "api-reference/endpoints/positions/get-position",
+                  "api-reference/endpoints/positions/update-position",
+                  "api-reference/endpoints/positions/delete-position",
+                  "api-reference/endpoints/positions/create-a-batch-of-positions",
+                  "api-reference/endpoints/positions/update-a-batch-of-positions",
+                  "api-reference/endpoints/positions/delete-a-batch-of-positions"
+                ]
+              },
+              {
+                "group": "Qualifications",
+                "icon": "star",
+                "pages": [
+                  "api-reference/endpoints/qualifications/get-a-list-of-qualifications",
+                  "api-reference/endpoints/qualifications/create-qualification",
+                  "api-reference/endpoints/qualifications/search-qualifications",
+                  "api-reference/endpoints/qualifications/get-qualification",
+                  "api-reference/endpoints/qualifications/update-qualification",
+                  "api-reference/endpoints/qualifications/delete-qualification",
+                  "api-reference/endpoints/qualifications/create-a-batch-of-qualifications",
+                  "api-reference/endpoints/qualifications/update-a-batch-of-qualifications",
+                  "api-reference/endpoints/qualifications/delete-a-batch-of-qualifications",
+                  {
+                    "group": "Image",
+                    "icon": "image",
+                    "pages": [
+                      "api-reference/endpoints/qualifications-image/create-image",
+                      "api-reference/endpoints/qualifications-image/get-image",
+                      "api-reference/endpoints/qualifications-image/update-image",
+                      "api-reference/endpoints/qualifications-image/delete-image"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Ranks",
+                "icon": "angles-up",
+                "pages": [
+                  "api-reference/endpoints/ranks/get-a-list-of-ranks",
+                  "api-reference/endpoints/ranks/create-rank",
+                  "api-reference/endpoints/ranks/search-ranks",
+                  "api-reference/endpoints/ranks/get-rank",
+                  "api-reference/endpoints/ranks/update-rank",
+                  "api-reference/endpoints/ranks/delete-rank",
+                  "api-reference/endpoints/ranks/create-a-batch-of-ranks",
+                  "api-reference/endpoints/ranks/update-a-batch-of-ranks",
+                  "api-reference/endpoints/ranks/delete-a-batch-of-ranks",
+                  {
+                    "group": "Image",
+                    "icon": "image",
+                    "pages": [
+                      "api-reference/endpoints/ranks-image/create-image",
+                      "api-reference/endpoints/ranks-image/get-image",
+                      "api-reference/endpoints/ranks-image/update-image",
+                      "api-reference/endpoints/ranks-image/delete-image"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Records",
+                "icon": "laptop-medical",
+                "pages": [
+                  {
+                    "group": "Assignment Records",
+                    "icon": "layer-group",
+                    "pages": [
+                      "api-reference/endpoints/assignment-records/get-a-list-of-records-assignments",
+                      "api-reference/endpoints/assignment-records/create-records-assignment",
+                      "api-reference/endpoints/assignment-records/search-assignment-records",
+                      "api-reference/endpoints/assignment-records/get-records-assignment",
+                      "api-reference/endpoints/assignment-records/update-records-assignment",
+                      "api-reference/endpoints/assignment-records/delete-records-assignment",
+                      "api-reference/endpoints/assignment-records/create-a-batch-of-records-assignments",
+                      "api-reference/endpoints/assignment-records/update-a-batch-of-records-assignments",
+                      "api-reference/endpoints/assignment-records/delete-a-batch-of-records-assignments"
+                    ]
+                  },
+                  {
+                    "group": "Award Records",
+                    "icon": "trophy",
+                    "pages": [
+                      "api-reference/endpoints/award-records/get-a-list-of-records-awards",
+                      "api-reference/endpoints/award-records/create-records-award",
+                      "api-reference/endpoints/award-records/search-award-records",
+                      "api-reference/endpoints/award-records/get-records-award",
+                      "api-reference/endpoints/award-records/update-records-award",
+                      "api-reference/endpoints/award-records/delete-records-award",
+                      "api-reference/endpoints/award-records/create-a-batch-of-records-awards",
+                      "api-reference/endpoints/award-records/update-a-batch-of-records-awards",
+                      "api-reference/endpoints/award-records/delete-a-batch-of-records-awards"
+                    ]
+                  },
+                  {
+                    "group": "Combat Records",
+                    "icon": "fire",
+                    "pages": [
+                      "api-reference/endpoints/combat-records/get-a-list-of-records-combat",
+                      "api-reference/endpoints/combat-records/create-records-combat",
+                      "api-reference/endpoints/combat-records/search-combat-records",
+                      "api-reference/endpoints/combat-records/get-records-combat",
+                      "api-reference/endpoints/combat-records/update-records-combat",
+                      "api-reference/endpoints/combat-records/delete-records-combat",
+                      "api-reference/endpoints/combat-records/create-a-batch-of-records-combat",
+                      "api-reference/endpoints/combat-records/update-a-batch-of-records-combat",
+                      "api-reference/endpoints/combat-records/delete-a-batch-of-records-combat"
+                    ]
+                  },
+                  {
+                    "group": "Qualification Records",
+                    "icon": "star",
+                    "pages": [
+                      "api-reference/endpoints/qualification-records/get-a-list-of-records-qualifications",
+                      "api-reference/endpoints/qualification-records/create-records-qualification",
+                      "api-reference/endpoints/qualification-records/search-qualification-records",
+                      "api-reference/endpoints/qualification-records/get-records-qualification",
+                      "api-reference/endpoints/qualification-records/update-records-qualification",
+                      "api-reference/endpoints/qualification-records/delete-records-qualification",
+                      "api-reference/endpoints/qualification-records/create-a-batch-of-records-qualifications",
+                      "api-reference/endpoints/qualification-records/update-a-batch-of-records-qualifications",
+                      "api-reference/endpoints/qualification-records/delete-a-batch-of-records-qualifications"
+                    ]
+                  },
+                  {
+                    "group": "Rank Records",
+                    "icon": "angles-up",
+                    "pages": [
+                      "api-reference/endpoints/rank-records/get-a-list-of-records-ranks",
+                      "api-reference/endpoints/rank-records/create-records-rank",
+                      "api-reference/endpoints/rank-records/search-rank-records",
+                      "api-reference/endpoints/rank-records/get-records-rank",
+                      "api-reference/endpoints/rank-records/update-records-rank",
+                      "api-reference/endpoints/rank-records/delete-records-rank",
+                      "api-reference/endpoints/rank-records/create-a-batch-of-records-ranks",
+                      "api-reference/endpoints/rank-records/update-a-batch-of-records-ranks",
+                      "api-reference/endpoints/rank-records/delete-a-batch-of-records-ranks"
+                    ]
+                  },
+                  {
+                    "group": "Service Records",
+                    "icon": "paste",
+                    "pages": [
+                      "api-reference/endpoints/service-records/get-a-list-of-records-service",
+                      "api-reference/endpoints/service-records/create-records-service",
+                      "api-reference/endpoints/service-records/search-service-records",
+                      "api-reference/endpoints/service-records/get-records-service",
+                      "api-reference/endpoints/service-records/update-records-service",
+                      "api-reference/endpoints/service-records/delete-records-service",
+                      "api-reference/endpoints/service-records/create-a-batch-of-records-service",
+                      "api-reference/endpoints/service-records/update-a-batch-of-records-service",
+                      "api-reference/endpoints/service-records/delete-a-batch-of-records-service"
+                    ]
+                  },
+                  {
+                    "group": "Training Records",
+                    "icon": "graduation-cap",
+                    "pages": [
+                      "api-reference/endpoints/training-records/get-a-list-of-records-trainings",
+                      "api-reference/endpoints/training-records/create-records-training",
+                      "api-reference/endpoints/training-records/search-training-records",
+                      "api-reference/endpoints/training-records/get-records-training",
+                      "api-reference/endpoints/training-records/update-records-training",
+                      "api-reference/endpoints/training-records/delete-records-training",
+                      "api-reference/endpoints/training-records/create-a-batch-of-records-trainings",
+                      "api-reference/endpoints/training-records/update-a-batch-of-records-trainings",
+                      "api-reference/endpoints/training-records/delete-a-batch-of-records-trainings",
+                      {
+                        "group": "Competencies",
+                        "icon": "list-check",
+                        "pages": [
+                          "api-reference/endpoints/training-records-competencies/get-a-list-of-competencies",
+                          "api-reference/endpoints/training-records-competencies/create-competency",
+                          "api-reference/endpoints/training-records-competencies/search-competencies",
+                          "api-reference/endpoints/training-records-competencies/get-competency",
+                          "api-reference/endpoints/training-records-competencies/update-competency",
+                          "api-reference/endpoints/training-records-competencies/delete-competency",
+                          "api-reference/endpoints/training-records-competencies/create-a-batch-of-competencies",
+                          "api-reference/endpoints/training-records-competencies/update-a-batch-of-competencies",
+                          "api-reference/endpoints/training-records-competencies/delete-a-batch-of-competencies",
+                          "api-reference/endpoints/training-records-competencies/attach-competencies",
+                          "api-reference/endpoints/training-records-competencies/detach-competencies",
+                          "api-reference/endpoints/training-records-competencies/sync-competencies",
+                          "api-reference/endpoints/training-records-competencies/toggle-competencies",
+                          "api-reference/endpoints/training-records-competencies/update-pivot"
+                        ]
+                      },
+                      {
+                        "group": "Credentials",
+                        "icon": "id-card",
+                        "pages": [
+                          "api-reference/endpoints/training-records-credentials/get-a-list-of-credentials",
+                          "api-reference/endpoints/training-records-credentials/create-credential",
+                          "api-reference/endpoints/training-records-credentials/search-credentials",
+                          "api-reference/endpoints/training-records-credentials/get-credential",
+                          "api-reference/endpoints/training-records-credentials/update-credential",
+                          "api-reference/endpoints/training-records-credentials/delete-credential",
+                          "api-reference/endpoints/training-records-credentials/create-a-batch-of-credentials",
+                          "api-reference/endpoints/training-records-credentials/update-a-batch-of-credentials",
+                          "api-reference/endpoints/training-records-credentials/delete-a-batch-of-credentials",
+                          "api-reference/endpoints/training-records-credentials/attach-credentials",
+                          "api-reference/endpoints/training-records-credentials/detach-credentials",
+                          "api-reference/endpoints/training-records-credentials/sync-credentials",
+                          "api-reference/endpoints/training-records-credentials/toggle-credentials",
+                          "api-reference/endpoints/training-records-credentials/update-pivot"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Roster",
+                "icon": "bars",
+                "pages": [
+                  "api-reference/endpoints/roster/get-a-list-of-groups",
+                  "api-reference/endpoints/roster/get-group"
+                ]
+              },
+              {
+                "group": "Settings",
+                "icon": "gear",
+                "pages": [
+                  "api-reference/endpoints/settings/get-a-list-of-settings"
+                ]
+              },
+              {
+                "group": "Slots",
+                "icon": "table-cells",
+                "pages": [
+                  "api-reference/endpoints/slots/get-a-list-of-slots",
+                  "api-reference/endpoints/slots/create-slot",
+                  "api-reference/endpoints/slots/search-slots",
+                  "api-reference/endpoints/slots/get-slot",
+                  "api-reference/endpoints/slots/update-slot",
+                  "api-reference/endpoints/slots/delete-slot",
+                  "api-reference/endpoints/slots/create-a-batch-of-slots",
+                  "api-reference/endpoints/slots/update-a-batch-of-slots",
+                  "api-reference/endpoints/slots/delete-a-batch-of-slots"
+                ]
+              },
+              {
+                "group": "Specialties",
+                "icon": "briefcase",
+                "pages": [
+                  "api-reference/endpoints/specialties/get-a-list-of-specialties",
+                  "api-reference/endpoints/specialties/create-specialty",
+                  "api-reference/endpoints/specialties/search-specialties",
+                  "api-reference/endpoints/specialties/get-specialty",
+                  "api-reference/endpoints/specialties/update-specialty",
+                  "api-reference/endpoints/specialties/delete-specialty",
+                  "api-reference/endpoints/specialties/create-a-batch-of-specialties",
+                  "api-reference/endpoints/specialties/update-a-batch-of-specialties",
+                  "api-reference/endpoints/specialties/delete-a-batch-of-specialties"
+                ]
+              },
+              {
+                "group": "Specification",
+                "icon": "file-code",
+                "pages": [
+                  "api-reference/endpoints/specification/get-the-openapi-specification"
+                ]
+              },
+              {
+                "group": "Statuses",
+                "icon": "scale-balanced",
+                "pages": [
+                  "api-reference/endpoints/statuses/get-a-list-of-statuses",
+                  "api-reference/endpoints/statuses/create-status",
+                  "api-reference/endpoints/statuses/search-statuses",
+                  "api-reference/endpoints/statuses/get-status",
+                  "api-reference/endpoints/statuses/update-status",
+                  "api-reference/endpoints/statuses/delete-status",
+                  "api-reference/endpoints/statuses/create-a-batch-of-statuses",
+                  "api-reference/endpoints/statuses/update-a-batch-of-statuses",
+                  "api-reference/endpoints/statuses/delete-a-batch-of-statuses"
+                ]
+              },
+              {
+                "group": "Submissions",
+                "icon": "folder-open",
+                "pages": [
+                  "api-reference/endpoints/submissions/get-a-list-of-submissions",
+                  "api-reference/endpoints/submissions/create-submission",
+                  "api-reference/endpoints/submissions/search-submissions",
+                  "api-reference/endpoints/submissions/get-submission",
+                  "api-reference/endpoints/submissions/update-submission",
+                  "api-reference/endpoints/submissions/delete-submission",
+                  "api-reference/endpoints/submissions/create-a-batch-of-submissions",
+                  "api-reference/endpoints/submissions/update-a-batch-of-submissions",
+                  "api-reference/endpoints/submissions/delete-a-batch-of-submissions",
+                  {
+                    "group": "Statuses",
+                    "icon": "scale-balanced",
+                    "pages": [
+                      "api-reference/endpoints/submissions-statuses/get-a-list-of-statuses",
+                      "api-reference/endpoints/submissions-statuses/create-status",
+                      "api-reference/endpoints/submissions-statuses/search-statuses",
+                      "api-reference/endpoints/submissions-statuses/get-status",
+                      "api-reference/endpoints/submissions-statuses/update-status",
+                      "api-reference/endpoints/submissions-statuses/delete-status",
+                      "api-reference/endpoints/submissions-statuses/create-a-batch-of-statuses",
+                      "api-reference/endpoints/submissions-statuses/update-a-batch-of-statuses",
+                      "api-reference/endpoints/submissions-statuses/delete-a-batch-of-statuses",
+                      "api-reference/endpoints/submissions-statuses/attach-statuses",
+                      "api-reference/endpoints/submissions-statuses/detach-statuses",
+                      "api-reference/endpoints/submissions-statuses/sync-statuses",
+                      "api-reference/endpoints/submissions-statuses/toggle-statuses",
+                      "api-reference/endpoints/submissions-statuses/update-pivot"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Tasks",
+                "icon": "square-check",
+                "pages": [
+                  "api-reference/endpoints/tasks/get-a-list-of-tasks",
+                  "api-reference/endpoints/tasks/create-task",
+                  "api-reference/endpoints/tasks/search-tasks",
+                  "api-reference/endpoints/tasks/get-task",
+                  "api-reference/endpoints/tasks/update-task",
+                  "api-reference/endpoints/tasks/delete-task",
+                  "api-reference/endpoints/tasks/create-a-batch-of-tasks",
+                  "api-reference/endpoints/tasks/update-a-batch-of-tasks",
+                  "api-reference/endpoints/tasks/delete-a-batch-of-tasks"
+                ]
+              },
+              {
+                "group": "Units",
+                "icon": "house",
+                "pages": [
+                  "api-reference/endpoints/units/get-a-list-of-units",
+                  "api-reference/endpoints/units/create-unit",
+                  "api-reference/endpoints/units/search-units",
+                  "api-reference/endpoints/units/get-unit",
+                  "api-reference/endpoints/units/update-unit",
+                  "api-reference/endpoints/units/delete-unit",
+                  "api-reference/endpoints/units/create-a-batch-of-units",
+                  "api-reference/endpoints/units/update-a-batch-of-units",
+                  "api-reference/endpoints/units/delete-a-batch-of-units",
+                  {
+                    "group": "Image",
+                    "icon": "image",
+                    "pages": [
+                      "api-reference/endpoints/units-image/create-image",
+                      "api-reference/endpoints/units-image/get-image",
+                      "api-reference/endpoints/units-image/update-image",
+                      "api-reference/endpoints/units-image/delete-image"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Users",
+                "icon": "users",
+                "pages": [
+                  "api-reference/endpoints/users/get-a-list-of-users",
+                  "api-reference/endpoints/users/create-user",
+                  "api-reference/endpoints/users/search-users",
+                  "api-reference/endpoints/users/get-user",
+                  "api-reference/endpoints/users/update-user",
+                  "api-reference/endpoints/users/delete-user",
+                  "api-reference/endpoints/users/create-a-batch-of-users",
+                  "api-reference/endpoints/users/update-a-batch-of-users",
+                  "api-reference/endpoints/users/delete-a-batch-of-users",
+                  {
+                    "group": "Attachments",
+                    "icon": "paperclip",
+                    "pages": [
+                      "api-reference/endpoints/users-attachments/get-a-list-of-attachments",
+                      "api-reference/endpoints/users-attachments/create-attachment",
+                      "api-reference/endpoints/users-attachments/search-attachments",
+                      "api-reference/endpoints/users-attachments/get-attachment",
+                      "api-reference/endpoints/users-attachments/update-attachment",
+                      "api-reference/endpoints/users-attachments/delete-attachment",
+                      "api-reference/endpoints/users-attachments/create-a-batch-of-attachments",
+                      "api-reference/endpoints/users-attachments/update-a-batch-of-attachments",
+                      "api-reference/endpoints/users-attachments/delete-a-batch-of-attachments"
+                    ]
+                  },
+                  {
+                    "group": "Fields",
+                    "icon": "pencil",
+                    "pages": [
+                      "api-reference/endpoints/users-fields/get-a-list-of-fields",
+                      "api-reference/endpoints/users-fields/create-field",
+                      "api-reference/endpoints/users-fields/search-fields",
+                      "api-reference/endpoints/users-fields/get-field",
+                      "api-reference/endpoints/users-fields/update-field",
+                      "api-reference/endpoints/users-fields/delete-field",
+                      "api-reference/endpoints/users-fields/create-a-batch-of-fields",
+                      "api-reference/endpoints/users-fields/update-a-batch-of-fields",
+                      "api-reference/endpoints/users-fields/delete-a-batch-of-fields",
+                      "api-reference/endpoints/users-fields/attach-fields",
+                      "api-reference/endpoints/users-fields/detach-fields",
+                      "api-reference/endpoints/users-fields/sync-fields",
+                      "api-reference/endpoints/users-fields/toggle-fields",
+                      "api-reference/endpoints/users-fields/update-pivot"
+                    ]
+                  },
+                  {
+                    "group": "Position",
+                    "icon": "address-card",
+                    "pages": [
+                      "api-reference/endpoints/users-position/get-position",
+                      "api-reference/endpoints/users-position/update-position",
+                      "api-reference/endpoints/users-position/delete-position",
+                      "api-reference/endpoints/users-position/update-a-batch-of-positions",
+                      "api-reference/endpoints/users-position/delete-a-batch-of-positions"
+                    ]
+                  },
+                  {
+                    "group": "Rank",
+                    "icon": "angles-up",
+                    "pages": [
+                      "api-reference/endpoints/users-rank/get-rank",
+                      "api-reference/endpoints/users-rank/update-rank",
+                      "api-reference/endpoints/users-rank/delete-rank",
+                      "api-reference/endpoints/users-rank/update-a-batch-of-ranks",
+                      "api-reference/endpoints/users-rank/delete-a-batch-of-ranks"
+                    ]
+                  },
+                  {
+                    "group": "Specialty",
+                    "icon": "briefcase",
+                    "pages": [
+                      "api-reference/endpoints/users-specialty/get-specialty",
+                      "api-reference/endpoints/users-specialty/update-specialty",
+                      "api-reference/endpoints/users-specialty/delete-specialty",
+                      "api-reference/endpoints/users-specialty/update-a-batch-of-specialties",
+                      "api-reference/endpoints/users-specialty/delete-a-batch-of-specialties"
+                    ]
+                  },
+                  {
+                    "group": "Status",
+                    "icon": "scale-balanced",
+                    "pages": [
+                      "api-reference/endpoints/users-status/get-status",
+                      "api-reference/endpoints/users-status/update-status",
+                      "api-reference/endpoints/users-status/delete-status",
+                      "api-reference/endpoints/users-status/update-a-batch-of-statuses",
+                      "api-reference/endpoints/users-status/delete-a-batch-of-statuses"
+                    ]
+                  },
+                  {
+                    "group": "Tasks",
+                    "icon": "square-check",
+                    "pages": [
+                      "api-reference/endpoints/users-tasks/get-a-list-of-tasks",
+                      "api-reference/endpoints/users-tasks/create-task",
+                      "api-reference/endpoints/users-tasks/search-tasks",
+                      "api-reference/endpoints/users-tasks/get-task",
+                      "api-reference/endpoints/users-tasks/update-task",
+                      "api-reference/endpoints/users-tasks/delete-task",
+                      "api-reference/endpoints/users-tasks/create-a-batch-of-tasks",
+                      "api-reference/endpoints/users-tasks/update-a-batch-of-tasks",
+                      "api-reference/endpoints/users-tasks/delete-a-batch-of-tasks",
+                      "api-reference/endpoints/users-tasks/attach-tasks",
+                      "api-reference/endpoints/users-tasks/detach-tasks",
+                      "api-reference/endpoints/users-tasks/sync-tasks",
+                      "api-reference/endpoints/users-tasks/toggle-tasks",
+                      "api-reference/endpoints/users-tasks/update-pivot"
+                    ]
+                  },
+                  {
+                    "group": "Unit",
+                    "icon": "house",
+                    "pages": [
+                      "api-reference/endpoints/users-unit/get-unit",
+                      "api-reference/endpoints/users-unit/update-unit",
+                      "api-reference/endpoints/users-unit/delete-unit",
+                      "api-reference/endpoints/users-unit/update-a-batch-of-units",
+                      "api-reference/endpoints/users-unit/delete-a-batch-of-units"
+                    ]
+                  },
+                  {
+                    "group": "Assignment Records",
+                    "icon": "layer-group",
+                    "pages": [
+                      "api-reference/endpoints/users-assignment-records/get-a-list-of-records-assignments",
+                      "api-reference/endpoints/users-assignment-records/create-records-assignment",
+                      "api-reference/endpoints/users-assignment-records/search-assignment-records",
+                      "api-reference/endpoints/users-assignment-records/get-records-assignment",
+                      "api-reference/endpoints/users-assignment-records/update-records-assignment",
+                      "api-reference/endpoints/users-assignment-records/delete-records-assignment",
+                      "api-reference/endpoints/users-assignment-records/create-a-batch-of-records-assignments",
+                      "api-reference/endpoints/users-assignment-records/update-a-batch-of-records-assignments",
+                      "api-reference/endpoints/users-assignment-records/delete-a-batch-of-records-assignments",
+                      "api-reference/endpoints/users-assignment-records/associate-records-assignment-with-user",
+                      "api-reference/endpoints/users-assignment-records/dissociate-records-assignment-from-user"
+                    ]
+                  },
+                  {
+                    "group": "Award Records",
+                    "icon": "trophy",
+                    "pages": [
+                      "api-reference/endpoints/users-award-records/get-a-list-of-records-awards",
+                      "api-reference/endpoints/users-award-records/create-records-award",
+                      "api-reference/endpoints/users-award-records/search-award-records",
+                      "api-reference/endpoints/users-award-records/get-records-award",
+                      "api-reference/endpoints/users-award-records/update-records-award",
+                      "api-reference/endpoints/users-award-records/delete-records-award",
+                      "api-reference/endpoints/users-award-records/create-a-batch-of-records-awards",
+                      "api-reference/endpoints/users-award-records/update-a-batch-of-records-awards",
+                      "api-reference/endpoints/users-award-records/delete-a-batch-of-records-awards",
+                      "api-reference/endpoints/users-award-records/associate-records-award-with-user",
+                      "api-reference/endpoints/users-award-records/dissociate-records-award-from-user"
+                    ]
+                  },
+                  {
+                    "group": "Combat Records",
+                    "icon": "fire",
+                    "pages": [
+                      "api-reference/endpoints/users-combat-records/get-a-list-of-records-combat",
+                      "api-reference/endpoints/users-combat-records/create-records-combat",
+                      "api-reference/endpoints/users-combat-records/search-combat-records",
+                      "api-reference/endpoints/users-combat-records/get-records-combat",
+                      "api-reference/endpoints/users-combat-records/update-records-combat",
+                      "api-reference/endpoints/users-combat-records/delete-records-combat",
+                      "api-reference/endpoints/users-combat-records/create-a-batch-of-records-combat",
+                      "api-reference/endpoints/users-combat-records/update-a-batch-of-records-combat",
+                      "api-reference/endpoints/users-combat-records/delete-a-batch-of-records-combat",
+                      "api-reference/endpoints/users-combat-records/associate-records-combat-with-user",
+                      "api-reference/endpoints/users-combat-records/dissociate-records-combat-from-user"
+                    ]
+                  },
+                  {
+                    "group": "Qualification Records",
+                    "icon": "star",
+                    "pages": [
+                      "api-reference/endpoints/users-qualification-records/get-a-list-of-records-qualifications",
+                      "api-reference/endpoints/users-qualification-records/create-records-qualification",
+                      "api-reference/endpoints/users-qualification-records/search-qualification-records",
+                      "api-reference/endpoints/users-qualification-records/get-records-qualification",
+                      "api-reference/endpoints/users-qualification-records/update-records-qualification",
+                      "api-reference/endpoints/users-qualification-records/delete-records-qualification",
+                      "api-reference/endpoints/users-qualification-records/create-a-batch-of-records-qualifications",
+                      "api-reference/endpoints/users-qualification-records/update-a-batch-of-records-qualifications",
+                      "api-reference/endpoints/users-qualification-records/delete-a-batch-of-records-qualifications",
+                      "api-reference/endpoints/users-qualification-records/associate-records-qualification-with-user",
+                      "api-reference/endpoints/users-qualification-records/dissociate-records-qualification-from-user"
+                    ]
+                  },
+                  {
+                    "group": "Rank Records",
+                    "icon": "angles-up",
+                    "pages": [
+                      "api-reference/endpoints/users-rank-records/get-a-list-of-records-ranks",
+                      "api-reference/endpoints/users-rank-records/create-records-rank",
+                      "api-reference/endpoints/users-rank-records/search-rank-records",
+                      "api-reference/endpoints/users-rank-records/get-records-rank",
+                      "api-reference/endpoints/users-rank-records/update-records-rank",
+                      "api-reference/endpoints/users-rank-records/delete-records-rank",
+                      "api-reference/endpoints/users-rank-records/create-a-batch-of-records-ranks",
+                      "api-reference/endpoints/users-rank-records/update-a-batch-of-records-ranks",
+                      "api-reference/endpoints/users-rank-records/delete-a-batch-of-records-ranks",
+                      "api-reference/endpoints/users-rank-records/associate-records-rank-with-user",
+                      "api-reference/endpoints/users-rank-records/dissociate-records-rank-from-user"
+                    ]
+                  },
+                  {
+                    "group": "Service Records",
+                    "icon": "paste",
+                    "pages": [
+                      "api-reference/endpoints/users-service-records/get-a-list-of-records-service",
+                      "api-reference/endpoints/users-service-records/create-records-service",
+                      "api-reference/endpoints/users-service-records/search-service-records",
+                      "api-reference/endpoints/users-service-records/get-records-service",
+                      "api-reference/endpoints/users-service-records/update-records-service",
+                      "api-reference/endpoints/users-service-records/delete-records-service",
+                      "api-reference/endpoints/users-service-records/create-a-batch-of-records-service",
+                      "api-reference/endpoints/users-service-records/update-a-batch-of-records-service",
+                      "api-reference/endpoints/users-service-records/delete-a-batch-of-records-service",
+                      "api-reference/endpoints/users-service-records/associate-records-service-with-user",
+                      "api-reference/endpoints/users-service-records/dissociate-records-service-from-user"
+                    ]
+                  },
+                  {
+                    "group": "Status Records",
+                    "icon": "scale-balanced",
+                    "pages": [
+                      "api-reference/endpoints/users-status-records/get-a-list-of-statuses",
+                      "api-reference/endpoints/users-status-records/create-status",
+                      "api-reference/endpoints/users-status-records/search-statuses",
+                      "api-reference/endpoints/users-status-records/get-status",
+                      "api-reference/endpoints/users-status-records/update-status",
+                      "api-reference/endpoints/users-status-records/delete-status",
+                      "api-reference/endpoints/users-status-records/create-a-batch-of-statuses",
+                      "api-reference/endpoints/users-status-records/update-a-batch-of-statuses",
+                      "api-reference/endpoints/users-status-records/delete-a-batch-of-statuses",
+                      "api-reference/endpoints/users-status-records/attach-statuses",
+                      "api-reference/endpoints/users-status-records/detach-statuses",
+                      "api-reference/endpoints/users-status-records/sync-statuses",
+                      "api-reference/endpoints/users-status-records/toggle-statuses",
+                      "api-reference/endpoints/users-status-records/update-pivot"
+                    ]
+                  },
+                  {
+                    "group": "Training Records",
+                    "icon": "graduation-cap",
+                    "pages": [
+                      "api-reference/endpoints/users-training-records/get-a-list-of-training-records",
+                      "api-reference/endpoints/users-training-records/create-training-record",
+                      "api-reference/endpoints/users-training-records/search-training-records",
+                      "api-reference/endpoints/users-training-records/get-training-record",
+                      "api-reference/endpoints/users-training-records/update-training-record",
+                      "api-reference/endpoints/users-training-records/delete-training-record",
+                      "api-reference/endpoints/users-training-records/create-a-batch-of-training-records",
+                      "api-reference/endpoints/users-training-records/update-a-batch-of-training-records",
+                      "api-reference/endpoints/users-training-records/delete-a-batch-of-training-records",
+                      "api-reference/endpoints/users-training-records/associate-training-record-with-user",
+                      "api-reference/endpoints/users-training-records/dissociate-training-record-from-user"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
