@@ -1,0 +1,65 @@
+---
+title: "Categories"
+description: "Sort ranks, awards, positions, specialties, qualifications, competencies, documents, and forms into categories."
+---
+
+Categories group long lists so they are easier to scan. A category belongs to one kind of item, so an "Enlisted" category for ranks is separate from a "Campaign" category for awards. Lists that support categories are grouped by them by default, and the **Forms** page members use groups forms by category too.
+
+## What Can Be Categorized
+
+| Kind of item   | Where you pick the category                                        |
+| -------------- | ------------------------------------------------------------------ |
+| Awards         | **Structure** > **Awards**                                         |
+| Competencies   | **Structure** > **Qualifications** > **Competencies**              |
+| Documents      | **Communications** > **Documents**                                 |
+| Forms          | **Records** > **Forms** > **Form Builder**                         |
+| Positions      | **Structure** > **Positions**                                      |
+| Qualifications | **Structure** > **Qualifications**                                 |
+| Ranks          | **Structure** > **Ranks**                                          |
+| Specialties    | **Structure** > **Positions** > **Specialties**                    |
+
+Each item belongs to at most one category.
+
+## Create a Category While Editing an Item
+
+The quickest way is from the item itself:
+
+1. Open the item, such as a rank, and find the **Category** field.
+2. Select the plus button next to the field.
+3. Enter a **Name** and an optional **Description**, then save.
+
+The new category is created for that kind of item and selected for you. Only categories of the same kind appear in the field.
+
+## Manage All Categories
+
+Administrators can see every category in one place.
+
+<Steps>
+  <Step title="Open Categories">
+    Go to **Settings** > **Categories**. The list is grouped by the kind of item each category
+    belongs to, and the **Resource** filter narrows it to one kind.
+  </Step>
+  <Step title="Create a category">
+    Select **New category**, enter a **Name** and optional **Description**, and choose the
+    **Resource** it can be used with.
+  </Step>
+  <Step title="Save">
+    Select **Create**. The category is now offered in the **Category** field of that kind of item.
+  </Step>
+</Steps>
+
+Deleting a category does not delete the items in it; they are simply no longer grouped.
+
+## Categories Through the API
+
+Use the [categories endpoints](/api-reference/endpoints/categories/get-a-list-of-categories) to manage categories. A category's `resource` names the kind of item it belongs to, using the value returned for existing categories (for example, `App\Models\Rank` for ranks).
+
+To see or change the items in a category, use its related endpoints:
+
+- [Awards in a category](/api-reference/endpoints/categories-awards/get-a-list-of-awards)
+- [Documents in a category](/api-reference/endpoints/categories-documents/get-a-list-of-documents)
+- [Forms in a category](/api-reference/endpoints/categories-forms/get-a-list-of-forms)
+- [Qualifications in a category](/api-reference/endpoints/categories-qualifications/get-a-list-of-qualifications)
+- [Ranks in a category](/api-reference/endpoints/categories-ranks/get-a-list-of-ranks)
+
+Positions, specialties, and competencies can be placed in categories in the dashboard but have no category endpoints in the API.

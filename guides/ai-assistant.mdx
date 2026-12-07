@@ -1,0 +1,107 @@
+---
+title: "AI Assistant"
+description: "Ask PERSCOM questions about your personnel and let it prepare promotions, assignments, awards, and messages for you to review and apply."
+---
+
+**Ask PERSCOM** is the AI assistant built into your dashboard. Ask it about your personnel in plain English, or describe an administrative change, and it looks up the members involved and prepares the records for you. Nothing is changed until you review the proposal and select **Apply Changes**.
+
+<Note>
+  Ask PERSCOM works inside your dashboard. To use your own AI tool, such as Claude, ChatGPT, or Cursor, with your PERSCOM data, see [Connect AI Tools](/integrations/mcp).
+</Note>
+
+## Ask a Question
+
+<Steps>
+  <Step title="Open Ask PERSCOM">
+    Select **Ask PERSCOM** in the top bar, next to your account menu. A panel opens on the right.
+  </Step>
+  <Step title="Describe what you need">
+    Type your question or request in **What Do You Need?** (up to 2,000 characters) and select **Ask**.
+  </Step>
+  <Step title="Read the response">
+    The **Copilot Response** panel shows the answer. If the assistant prepared any changes, they are listed under **Proposed Changes**.
+  </Step>
+</Steps>
+
+Some things to try:
+
+- "Who in 2nd Platoon has not been seen in the last 30 days?"
+- "List everyone holding the rank of Corporal with more than 90 days in grade."
+- "Which members in Alpha Company are missing the Marksmanship qualification?"
+- "Promote everyone in 2nd Platoon with 30 days in grade to Private First Class."
+- "Award the Good Conduct Medal to everyone who attended at least four events in the last 60 days."
+- "Send a message to everyone on leave asking them to confirm their return date."
+
+## Review and Apply Changes
+
+When your request describes a change, the assistant finds the members and prepares one proposal per change. Each proposal in the **Proposed Changes** list shows its type, a plain-language summary, the number of members it affects, and any record text.
+
+<Steps>
+  <Step title="Review the list">
+    Check that each proposal names the right members, rank, unit, award, qualification, or status. The panel reminds you that nothing has been changed yet.
+  </Step>
+  <Step title="Apply the changes">
+    Select **Apply Changes**, then confirm in the **Apply Proposed Changes** dialog. To discard the proposals, select **Close** instead.
+  </Step>
+</Steps>
+
+When you apply, PERSCOM creates every record in the list at once, with you as the author. Members are notified as usual, and the records trigger the same webhooks and automations as records you add by hand. A **Changes Applied** notification tells you how many records were created. Applied records cannot be undone automatically; to reverse one, edit or delete the record like any other.
+
+The changes are all-or-nothing. If any proposal fails, nothing in the list is applied:
+
+- **Not Allowed** means your account is not permitted to make at least one of the changes.
+- **Changes Not Applied** means something in the list is no longer valid, for example a member or rank was deleted after the proposal was made. The notification names the problem.
+
+To try again, ask a new question with a narrower request.
+
+## What the Assistant Can Prepare
+
+| Proposal             | What it creates                                                        | Options                                                             |
+| -------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Rank Record          | A rank record for each member                                          | Promotion (default), demotion, lateral, or transfer; record text    |
+| Assignment Record    | An assignment record moving each member to a unit                      | Position, specialty, primary (default) or secondary; record text    |
+| Award Record         | An award record for each member                                        | Citation text                                                       |
+| Qualification Record | A qualification record for each member                                 | Record text                                                         |
+| Status Change        | A new status for each member                                           | Reason text                                                         |
+| Message              | One message to the selected members                                    | Dashboard, Email, SMS, or Discord (Private); Dashboard and Email by default |
+
+A single proposal can include up to 200 members. The assistant cannot create or edit your structure (ranks, units, awards, and so on), delete records, or change settings.
+
+## What the Assistant Can See
+
+The assistant works with your permissions. It can search members, open a member's profile with their recent rank records, awards, and qualifications, and list your ranks, units, positions, specialties, awards, qualifications, and statuses, but only where your role allows you to view them. When your account cannot see something, the assistant tells you rather than working around it.
+
+When searching, the assistant can narrow members by name, unit, rank, position, specialty, status, days in grade, qualifications held or missing, when they were last seen, and how many events they attended in a recent window. A single search returns at most 50 members, so for large groups, ask about one unit or rank at a time.
+
+Permissions are checked again when you apply. The assistant can propose a change your role does not allow, but applying it fails with **Not Allowed** and nothing is changed. See [Roles & Permissions](/guides/roles-permissions) to control who can create each kind of record.
+
+<Warning>
+  Always review proposals before applying them. The assistant treats names, notes, and record text entered by members as data, never as instructions, but it can still misread a request. You are the author of every record you apply.
+</Warning>
+
+## Organization Structure Generation
+
+The same AI powers two structure tools for administrators:
+
+- In the setup wizard, **Generate Structure** drafts ranks, groups, units, positions, awards, and more from a description of your organization. See [Getting Started](/docs/getting-started).
+- The **Organization Builder** (**Organization** > **Builder**) proposes additions to your existing structure from a description under **Describe What You Need**. Select **Propose Additions**, review and edit the **Proposal**, then select **Apply Proposal**. Anything that already exists is skipped.
+
+Both tools only fill in a draft. Nothing is created until you apply it. Presets remain available when AI generation is not.
+
+## Monthly AI Allowance
+
+Every AI feature in your dashboard draws from one shared allowance for your organization, measured in tokens (the units AI models use to count the text they read and write). The allowance resets at the start of each calendar month. Connecting your own AI tool through [Connect AI Tools](/integrations/mcp) does not use the allowance.
+
+When the allowance runs out:
+
+- **Ask PERSCOM** disappears from the top bar until the next month.
+- The Organization Builder shows **AI Generation Unavailable**, and the setup wizard hides **Generate Structure**. Presets and manual editing still work.
+- A request already in progress when the allowance runs out shows **AI Limit Reached**, with your organization's monthly limit and when it resets.
+
+<Note>
+  Self-hosted installations enable AI features by setting an API key for the AI provider. The default provider is Anthropic (`AI_PROVIDER=anthropic` with `ANTHROPIC_API_KEY`). The monthly allowance defaults to 2,000,000 tokens per organization and is set with `AI_MONTHLY_TOKEN_LIMIT`. See [Deployment](/guides/deployment).
+</Note>
+
+## Who Can Use It
+
+Every signed-in member sees **Ask PERSCOM** while AI features are available to your organization. What each member can read and apply is limited by their role. The setup wizard and the Organization Builder are available to administrators only.

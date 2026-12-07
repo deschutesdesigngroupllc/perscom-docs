@@ -1,19 +1,79 @@
 ---
 title: "Introduction"
-description: "Integrate PERSCOM with third-party services using our APIs, SDKs, webhooks, and more."
+description: "Connect PERSCOM to Discord, Slack, SMS, your website, and your own software."
 ---
 
-PERSCOM provides multiple options for integrating your personnel data with external services:
+PERSCOM connects to the tools your organization already uses. Some integrations are a few clicks for an administrator, such as posting notifications to Discord. Others are for developers building on the API.
 
-- **API**: Access and manage your data programmatically
-- **Automations**: Trigger actions automatically based on events
-- **OAuth 2.0**: Enable secure authentication between applications
-- **SDKs**: Build integrations faster with official libraries
-- **Webhooks**: Receive real-time notifications when data changes
-- **Widgets**: Embed personnel data displays on your website
+## Where to Find Integrations
 
-Select an integration from the sidebar to learn more.
+In the sidebar, open **Admin** > **Integrations**. The page groups integrations into two sections:
 
-<Card title="Contribute on GitHub" icon="github" href="https://github.com/deschutesdesigngroupllc/perscom-app">
-  Many PERSCOM products and integrations are open source. If you're interested in software development, explore our repositories and contribute to the future of PERSCOM.
-</Card>
+| Section    | Pages                                                         | Who Uses It                        |
+| ---------- | ------------------------------------------------------------- | ---------------------------------- |
+| Services   | Connected Services, Connect AI Tools                          | Members with the **Admin** role    |
+| Developers | API Keys, OAuth Apps, Webhooks, Widgets, and their logs       | Members with the matching permissions |
+
+**Connected Services** holds the Discord, Slack, Single Sign-On (SSO), and SMS connections. **Automations** have their own page under **Admin**.
+
+## Connected Services
+
+<CardGroup cols={2}>
+  <Card title="Discord" icon="discord" href="/integrations/third-party/discord">
+    Post notifications, sync rank and unit roles, and use slash commands in your server.
+  </Card>
+  <Card title="Slack" icon="slack" href="/integrations/third-party/slack">
+    Post messages, event reminders, and record notifications to a Slack channel.
+  </Card>
+  <Card title="SMS" icon="message-sms" href="/integrations/third-party/sms">
+    Text notifications to members' phones.
+  </Card>
+  <Card title="AI Tools" icon="robot" href="/integrations/mcp">
+    Connect Claude, ChatGPT, and other AI tools to your organization.
+  </Card>
+</CardGroup>
+
+## Sign-In
+
+<CardGroup cols={2}>
+  <Card title="Social Sign-In" icon="right-to-bracket" href="/integrations/social-login">
+    Let members sign in with Google, Discord, or GitHub.
+  </Card>
+  <Card title="Sign In With PERSCOM" icon="openid" href="/integrations/sso/oidc">
+    Let your website or app sign members in with OpenID Connect.
+  </Card>
+</CardGroup>
+
+## Automate and Embed
+
+<CardGroup cols={2}>
+  <Card title="Automations" icon="bolt" href="/integrations/automations">
+    Send webhooks and messages, or update members, when something changes.
+  </Card>
+  <Card title="Webhooks" icon="webhook" href="/integrations/webhooks">
+    Receive signed HTTP requests when records change.
+  </Card>
+  <Card title="Widgets" icon="browser" href="/integrations/widgets">
+    Embed your roster, calendar, forms, and more on your website.
+  </Card>
+  <Card title="Forums" icon="comments" href="/integrations/forums">
+    Run a community forum connected to PERSCOM with Forumify.
+  </Card>
+</CardGroup>
+
+## Build With the API
+
+<CardGroup cols={2}>
+  <Card title="API Reference" icon="code" href="/api-reference/introduction">
+    Read and manage your data programmatically.
+  </Card>
+  <Card title="OAuth 2.0" icon="key" href="/integrations/oauth">
+    Access the API on behalf of your members.
+  </Card>
+  <Card title="PHP SDK" icon="php" href="/integrations/sdk/php">
+    Build integrations faster with the official PHP library.
+  </Card>
+  <Card title="Contribute on GitHub" icon="github" href="https://github.com/deschutesdesigngroupllc/perscom-app">
+    Many PERSCOM products and integrations are open source.
+  </Card>
+</CardGroup>

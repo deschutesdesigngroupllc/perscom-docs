@@ -1,0 +1,116 @@
+---
+title: "Documents, Attachments, and Comments"
+description: "Store policies, orders, and templates as documents with content tags, attach files to events, tasks, and records, and discuss records with comments."
+---
+
+PERSCOM gives you three ways to keep supporting material with your records and events:
+
+- **Documents** are rich-text pages you write in PERSCOM, such as orders, citations, or policies. A document attached to a record fills in details about that record and member.
+- **Attachments** are uploaded files, such as PDFs, images, or spreadsheets, linked to an event, task, record, or member.
+- **Comments** are discussion threads on records, form submissions, and events.
+
+## Documents
+
+### Create a Document
+
+<Steps>
+  <Step title="Open Documents">
+    In the sidebar, select **Communications** > **Documents**, then select **New document**.
+  </Step>
+  <Step title="Fill in the details">
+    | Field       | Description                                                                 |
+    | ----------- | --------------------------------------------------------------------------- |
+    | Name        | Required. The name of the document.                                         |
+    | Category    | Optional. One category, used to group documents in the list.                |
+    | Description | A brief description of the document.                                        |
+    | Content     | Required. The body of the document. Supports formatting and content tags.   |
+    | Author      | Required. Defaults to you.                                                  |
+  </Step>
+  <Step title="Save">
+    Select **Create**.
+  </Step>
+</Steps>
+
+### Attach a Document to a Record
+
+Every record type has an optional **Document** field. Choose a document there to attach it, for example a promotion citation on a rank record or orders on an assignment record.
+
+In record lists and on a member's profile, the document's name appears on the record. Select it to read the document with its content tags filled in for that record and member.
+
+<Tip>
+  Write one document as a template, such as a promotion citation, and attach it to every rank record. Content tags fill in the member's name, the new rank, and the date for each one.
+</Tip>
+
+### Content Tags
+
+Content tags are placeholders in curly braces that PERSCOM replaces with real values when the content is shown or sent. They work in document content and in the subject and message of announcement and record [notifications](/guides/operations/notifications#content-tags-in-notifications). Select **Content Tags** beside the **Content** field for the full list inside PERSCOM.
+
+Member tags describe the member the content is about: the member a record belongs to, or the member reading it.
+
+| Tag                            | Replaced with                                              |
+| ------------------------------ | ---------------------------------------------------------- |
+| `{user_name}`                  | The member's name                                          |
+| `{user_email}`                 | The member's email                                         |
+| `{user_email_verified_at}`     | When the member verified their email                       |
+| `{user_status}`                | The member's status                                        |
+| `{user_online}`                | Whether the member is online (`True` or `False`)           |
+| `{user_rank}`                  | The member's current rank                                  |
+| `{user_rank_abbreviation}`     | The member's current rank abbreviation                     |
+| `{user_assignment_position}`   | The member's current position                              |
+| `{user_assignment_specialty}`  | The member's current specialty                             |
+| `{user_assignment_unit}`       | The member's current unit                                  |
+| `{user_discord_tag}`           | A mention of the member's linked Discord account           |
+| `{author_resource_name}`       | The name of the record's author                            |
+
+Record tags describe the record the content is attached to. Each record type has a text tag and a date tag, such as `{rank_record_text}` and `{rank_record_date}`, plus these:
+
+| Record type   | Tags                                                                                                                                           |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Assignment    | `{assignment_record_status}`, `{assignment_record_unit}`, `{assignment_record_position}`, `{assignment_record_speciality}`, `{assignment_record_type}` |
+| Award         | `{award_record_award}`, `{award_record_award_image}`                                                                                           |
+| Qualification | `{qualification_record_qualification}`, `{qualification_record_qualification_image}`                                                           |
+| Rank          | `{rank_record_rank}`, `{rank_record_rank_abbreviation}`, `{rank_record_rank_image}`, `{rank_record_type}`                                      |
+| Training      | `{training_record_credentials}`, `{training_record_instructor_name}`                                                                           |
+
+Combat and service records have only their text and date tags. A tag with no value, such as a unit tag on a member without a unit, or a record tag in content that is not attached to that kind of record, stays in the text unchanged.
+
+<Note>
+  The assignment specialty tag is spelled `{assignment_record_speciality}`. Use that spelling exactly.
+</Note>
+
+## Attachments
+
+Attachments link uploaded files to the things they support.
+
+### Add an Attachment
+
+From the item itself: events, tasks, and every record type have an **Attachments** table on their page. Add the file there and it is linked automatically.
+
+From the attachments list:
+
+1. In the sidebar, select **Data & Files** > **Attachments**, then select **New attachment**.
+2. Enter a **Name** and upload the **File**.
+3. On the **Resource** tab, choose what the file belongs to: a task, an event, or an assignment, award, combat, qualification, rank, or service record.
+4. Select **Create**.
+
+The **Attachments** list shows each file's name, original filename, URL, and the resource it belongs to, with a **Download** action on each row.
+
+<Warning>
+  Attachment files are stored with a public URL. Anyone who has the link can open the file, so do not upload anything that must stay private.
+</Warning>
+
+## Comments
+
+Comments let people discuss a record or submission in place.
+
+- **Records and submissions** have a **Comments** table on their page.
+- **Events** have a **Discussion** section on the event page. Type in **Add to the discussion...** and select **Post Comment**. You can edit or delete your own comments from the comment's menu.
+
+Posting a comment requires permission to create comments. The default **User** role does not include it, so grant it to the roles that should take part. See [Roles and Permissions](/guides/roles-permissions). Members can always edit and delete their own comments.
+
+## Through the API
+
+- Documents: create, read, update, delete, and batch. `name` and `content` are required. See [create a document](/api-reference/endpoints/documents/create-document).
+- Attachments: upload with a `name` and a `file` of up to 10 MB. See [create an attachment](/api-reference/endpoints/attachments/create-attachment) and a member's attachments under [users attachments](/api-reference/endpoints/users-attachments/get-a-list-of-attachments).
+- Comments: create, read, update, delete, and batch. `comment` is required. See [create a comment](/api-reference/endpoints/comments/create-comment).
+- Add `include=attachments` or `include=comments` when reading an event to load its files or discussion.

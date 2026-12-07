@@ -1,0 +1,110 @@
+---
+title: 'Batch Operations'
+description: 'Create, update, or delete many records of the same kind in a single request.'
+---
+
+Most resources have a batch endpoint at the list path followed by `/batch`. Use it to create,
+update, or delete many records in one request instead of one request per record.
+
+| Method   | Path                   | Action                 |
+| -------- | ---------------------- | ---------------------- |
+| `POST`   | `/v2/{resource}/batch` | Create several records |
+| `PATCH`  | `/v2/{resource}/batch` | Update several records |
+| `DELETE` | `/v2/{resource}/batch` | Delete several records |
+
+Every batch request is all or nothing. If any record fails, for example because it does not pass
+validation, nothing in the batch is saved.
+
+## Create a Batch
+
+Send the new records as an array in `resources`. Each record takes the same fields as the
+single create endpoint.
+
+```bash
+curl -X POST "https://api.perscom.io/v2/ranks/batch" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "resources": [
+      { "name": "Private", "abbreviation": "PVT" },
+      { "name": "Corporal", "abbreviation": "CPL" }
+    ]
+  }'
+```
+
+## Update a Batch
+
+Send `resources` as an object whose keys are the IDs of the records to update and whose values are
+the fields to change. Each record takes the same fields as the single update endpoint.
+
+```bash
+curl -X PATCH "https://api.perscom.io/v2/ranks/batch" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "resources": {
+      "1": { "name": "Private First Class" },
+      "2": { "abbreviation": "CPL" }
+    }
+  }'
+```
+
+## Delete a Batch
+
+Send the IDs of the records to delete as an array in `resources`.
+
+```bash
+curl -X DELETE "https://api.perscom.io/v2/ranks/batch" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{ "resources": [1, 2] }'
+```
+
+## Response
+
+A successful batch request returns `200 OK` with the affected records in `data`. Deleted records
+are returned as they were before they were deleted.
+
+```json
+{
+  "data": [
+    { "id": 1, "name": "Private First Class", "abbreviation": "PVT" },
+    { "id": 2, "name": "Corporal", "abbreviation": "CPL" }
+  ]
+}
+```
+
+IDs in an update or delete batch that do not exist are skipped. Compare the IDs in `data` with
+the IDs you sent to see which records were changed.
+
+## Validation Errors
+
+When a record fails validation, the API returns `422 Unprocessable Entity` and saves nothing. Each
+error is keyed by the record's position or ID in `resources`:
+
+```json
+{
+  "error": {
+    "message": "The resources.1.name field is required.",
+    "type": "ValidationException",
+    "errors": {
+      "resources.1.name": ["The resources.1.name field is required."]
+    },
+    "request_id": "550e8400-e29b-41d4-a716-446655440000",
+    "trace_id": "6ba7b810-9dad-11d1-80b4-00c04fd430c8"
+  }
+}
+```
+
+## Scopes
+
+A batch request needs the same scope as the single request: `create` for a batch create, `update`
+for a batch update, and `delete` for a batch delete. See [Authorization](/api-reference/authorization).
+
+<Tip>
+  Creating many records can send many notifications. Add the `X-Perscom-Notifications: false`
+  header to skip them during an import.
+</Tip>

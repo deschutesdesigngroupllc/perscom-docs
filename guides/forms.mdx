@@ -1,109 +1,181 @@
 ---
 title: "Forms"
-description: "Create custom forms to collect information from your personnel."
+description: "Build forms, share them with members or the public, get notified of new submissions, and review each one through to a decision."
 ---
 
-Forms allow you to collect structured data from users through customizable input fields. Use forms for applications, requests, surveys, feedback, and any other data collection needs.
+Forms collect structured information from members and the public: applications, leave requests, after action reports, and anything else your organization processes. You build a form from [custom fields](/guides/custom-fields), members fill it out, and reviewers work through the submissions, setting a status on each one.
 
-## Use Cases
+Forms live under **Records** > **Forms** in the sidebar:
 
-- **Applications** — Enlistment, transfer, or leave request forms
-- **Requests** — Equipment requests, time-off requests, or support tickets
-- **Surveys** — Feedback forms, after-action reviews, or polls
-- **Reports** — Incident reports, activity logs, or status updates
+| Item             | Who uses it   | What it is for                                  |
+| ---------------- | ------------- | ----------------------------------------------- |
+| **Forms**        | Members       | Browse your forms and submit them               |
+| **Form Builder** | Administrators | Create and configure forms                      |
+| **Submissions**  | Reviewers     | Read, discuss, and decide on what was submitted |
 
-## Create A Form
+## Create a Form
 
-1. In the sidebar, select **Forms**.
-2. Select **New form**.
-3. Configure the form settings:
-   - **Name** — The form title displayed to users
-   - **Slug** — URL-friendly identifier (auto-generated from name)
-   - **Category** — Optional grouping for organization
-   - **Description** — Brief explanation of the form's purpose
-   - **Instructions** — Guidance for users filling out the form
-   - **Public** — Enable to allow submissions from guests (non-logged-in users)
-4. Select **Create**.
+<Steps>
+  <Step title="Open the Form Builder">
+    Go to **Records** > **Forms** > **Form Builder** and select **New form**.
+  </Step>
+  <Step title="Describe the form">
+    On the **Form** tab, enter a **Name**. PERSCOM fills in the **Slug**, which is used in the form's
+    public address; it can contain letters, numbers, and hyphens and must be unique. Optionally choose
+    a **Category**, and write a **Description** and **Instructions**.
+  </Step>
+  <Step title="Decide who can submit">
+    Turn on **Public** to let people without an account submit the form. Leave it off for
+    members-only forms.
+  </Step>
+  <Step title="Set what happens on submit">
+    On the **Submission** tab, choose the **Status** new submissions start in, and write the
+    **Message** shown after someone submits.
+  </Step>
+  <Step title="Save">
+    Select **Create**, then add questions.
+  </Step>
+</Steps>
 
-## Add Fields To A Form
+| Setting      | Tab        | What it does                                                                        |
+| ------------ | ---------- | ----------------------------------------------------------------------------------- |
+| Name         | Form       | The form's title                                                                    |
+| Slug         | Form       | The form's address on the public form page                                          |
+| Category     | Form       | Groups the form on the **Forms** page; see [Categories](/guides/organization/categories) |
+| Description  | Form       | Shown under the form's title                                                        |
+| Instructions | Form       | Guidance shown on the public form and in the embedded forms widget                  |
+| Public       | Form       | Allows submissions from people who are not signed in                                |
+| Status       | Submission | The status every new submission starts with                                         |
+| Message      | Submission | Shown after a successful submission                                                 |
 
-Forms use [custom fields](/guides/custom-fields) to define their input structure. After creating a form:
+## Add Questions
 
-1. Select the form to open it.
-2. Select the **Fields** tab.
-3. Select **Add field** and choose existing fields, or select **New field** to create one.
-4. Drag fields to reorder them as needed.
+A form's questions are custom fields. You can reuse the same field on several forms.
 
-> **Tip:** Create reusable fields in **Settings** > **Resources** > **Fields** to use across multiple forms. See the [Custom Fields](/guides/custom-fields) guide for details on field types and configuration.
+1. Edit the form in the **Form Builder**.
+2. In the **Fields** section below the form, select **Add Field**, choose one or more fields, and select **Add**.
+3. Drag fields into the order members should see them.
 
-## Configure Submission Settings
+If the field you need does not exist yet, create it in **Settings** > **Custom Fields** first; when a form has no fields, **New Field** opens that page in a new tab. Use the **Text** component type to add headings or guidance between questions. See [Custom Fields](/guides/custom-fields) for field types, options, and validation.
 
-Control what happens when users submit the form:
+To take a question off the form, select **Remove Field**. The field itself is not deleted.
 
-1. Edit the form and select the **Submission** tab.
-2. Configure the settings:
-   - **Status** — The default status assigned to new submissions (e.g., "Pending Review")
-   - **Message** — Success message displayed after submission
+## Get Notified of New Submissions
 
-### Submission Statuses
+<Steps>
+  <Step title="Turn on notifications">
+    Edit the form, open the **Notifications** tab, and turn on notifications.
+  </Step>
+  <Step title="Choose recipients">
+    On the **Recipients** tab, choose any mix of **Groups**, **Units**, and **Users**. Everyone in a
+    selected group or unit is notified. At least one recipient is required.
+  </Step>
+  <Step title="Write the notification">
+    On the **Notification** tab, enter a **Subject** and **Message**. Select **Content Tags** to see
+    the tags you can use to insert details from the submission.
+  </Step>
+  <Step title="Choose channels">
+    Pick the **Channels** to send on. Only channels your organization has set up are offered.
+  </Step>
+  <Step title="Save">
+    Select **Save changes**.
+  </Step>
+</Steps>
 
-Create statuses to track submission progress through your workflow:
+| Channel           | Delivers to                                                                  |
+| ----------------- | ---------------------------------------------------------------------------- |
+| Live              | An instant notification in the recipient's dashboard                         |
+| Dashboard         | The recipient's notification list, to review later                           |
+| Email             | The recipient's email address                                                |
+| SMS               | The recipient's phone number, when they have one                             |
+| Discord (Private) | The recipient's private Discord channel                                      |
+| Discord (Public)  | Your Discord server, once per submission regardless of the number of recipients |
+| Slack             | Your connected Slack channel                                                  |
 
-1. Navigate to **Statuses** and create statuses like "Pending", "Approved", or "Denied".
-2. Assign a default status to your form.
-3. Update submission statuses as you process them.
+To act on submissions in other systems, subscribe to the submission events with [webhooks](/integrations/webhooks).
 
-## Configure Notifications
+## How Members Submit a Form
 
-Send notifications when forms are submitted:
+Members open **Records** > **Forms**, which lists every form grouped by category, select a form, fill it in, and select **Submit**. The form's **Message**, or a default confirmation, appears when it is saved.
 
-1. Edit the form and select the **Notifications** tab.
-2. Enable notifications and configure:
-   - **Channels** — Email, Discord, SMS, or in-app notifications
-   - **Recipients** — Who receives the notification
+Members need the **Forms** and **Submit Form** page permissions, which the default **User** role includes. See [Roles and Permissions](/guides/roles-permissions#pages).
 
-## Manage Submissions
+## Share a Public Form
 
-View and process form submissions:
-
-1. In the sidebar, select **Submissions**.
-2. Select a submission to view its details.
-3. Update the status, add comments, or take action as needed.
-
-### Submission Details
-
-Each submission includes:
-
-- **User** — Who submitted the form (or "Guest" for public submissions)
-- **Form** — Which form was submitted
-- **Status** — Current workflow status
-- **Data** — All field responses
-- **Comments** — Discussion thread for reviewers
-- **Timestamps** — When submitted and last updated
-
-## Embed Forms
-
-Share forms with your organization:
-
-### Internal Forms
-
-Users access forms through the PERSCOM dashboard. Link directly to a form using its URL:
+When **Public** is on, the form also has a page anyone can open without signing in:
 
 ```
-https://your-organization.perscom.io/forms/{slug}
+https://<your-organization-domain>/public/forms/<slug>
 ```
 
-### Public Forms
+In the **Form Builder**, select **Public URL** on the form's row to open it. The public page shows the form's description and instructions and asks visitors to pass a quick human check. Each visitor can submit up to five times a minute.
 
-Enable the **Public** toggle to allow guest submissions. Share the public URL for access without login.
+<Note>
+  Public submissions are not linked to a member. Use public forms for recruitment applications and
+  other forms that people outside your organization fill out.
+</Note>
 
-> **Note:** Public forms don't associate submissions with user accounts. Use them for anonymous feedback or external applications.
+You can also embed a form on your own website with the [forms widget](/integrations/widgets#show-a-single-form).
 
-## Best Practices
+## Review Submissions
 
-- **Use clear names** — Choose descriptive form names that indicate their purpose
-- **Write instructions** — Help users understand what information you need
-- **Organize with categories** — Group related forms for easier navigation
-- **Set default statuses** — Establish a consistent starting point for your workflow
-- **Configure notifications** — Ensure the right people are alerted to new submissions
-- **Reuse fields** — Create fields once and attach them to multiple forms for consistency
+Open **Records** > **Forms** > **Submissions**. The sidebar badge counts unread submissions, and unread rows are bold.
+
+<Steps>
+  <Step title="Find a submission">
+    Filter by **Read**, **Form**, **Current Status**, or **Member**. The list is grouped by the form's
+    category.
+  </Step>
+  <Step title="Open it">
+    Select **View**. Opening a submission marks it as read. It shows who submitted it, the form, and
+    every answer.
+  </Step>
+  <Step title="Discuss it">
+    Use the **Comments** section to talk it over with other reviewers.
+  </Step>
+  <Step title="Decide">
+    Select **Change Status**, choose a **Status**, and add an optional **Note**, then select **Update
+    Status**.
+  </Step>
+  <Step title="Move on">
+    Select **Next Unread** to open the oldest unread submission.
+  </Step>
+</Steps>
+
+### Status History
+
+A submission keeps every status it has been given. Its current status is the most recent one, shown as a badge on the submission and in the list. Changing the status adds to the history rather than replacing it, and each entry keeps its note. The **Statuses** section on the submission lists the history, where you can also **Set Status** or **Remove** an entry.
+
+The **Change Status** action only appears for reviewers who can update submissions, and only once at least one status exists. Create statuses such as "Pending Review", "Approved", and "Denied" in **Structure** > **Statuses**; see [Positions, Ranks, and More](/guides/organization/positions-ranks-awards#statuses).
+
+### Mark a Submission as Unread
+
+Edit the submission and choose **Mark As Unread** from the actions menu to put it back in the unread queue.
+
+### Add a Submission Yourself
+
+To record a submission on someone's behalf, select **New submission** on the **Submissions** page, choose the **Form** and **Member**, fill in the answers, and select **Create**.
+
+### Export Submissions
+
+Select submissions in the list and choose **Export** from the bulk actions.
+
+## Who Can Do What
+
+| Task                           | Permissions needed                                        |
+| ------------------------------ | --------------------------------------------------------- |
+| Submit forms                   | **Forms** and **Submit Form** pages                       |
+| Build forms                    | Form: View Any, View, Create, Update                      |
+| Read submissions               | Submission: View Any, View                                |
+| Change a submission's status   | Submission: Update                                        |
+| Delete submissions             | Submission: Delete                                        |
+
+See [Roles and Permissions](/guides/roles-permissions).
+
+## Forms Through the API
+
+- [Forms](/api-reference/endpoints/forms/get-a-list-of-forms) and their [fields](/api-reference/endpoints/forms-fields/get-a-list-of-fields)
+- [Submissions](/api-reference/endpoints/submissions/get-a-list-of-submissions), or a form's [submissions](/api-reference/endpoints/forms-submissions/get-a-list-of-submissions)
+- A submission's [status history](/api-reference/endpoints/submissions-statuses/get-a-list-of-statuses), and [attach a status](/api-reference/endpoints/submissions-statuses/attach-statuses) to record a decision
+
+When you create a submission, send each answer keyed by its field's slug, alongside `form_id` and `user_id`. Answers are validated against the form's field rules, and they are returned at the top level of the submission. Set `submission_status_id` on a form to choose its starting status.

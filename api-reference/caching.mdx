@@ -1,0 +1,54 @@
+---
+title: 'Caching'
+description: 'How the API caches responses, how the cache stays fresh, and how to purge it when data looks out of date.'
+---
+
+The API serves read requests through a worldwide content delivery network, so responses reach you
+quickly wherever your integration runs. `GET` responses are cached. Requests that change data,
+and searches, always go straight to PERSCOM.
+
+## How the Cache Stays Fresh
+
+When a record is created, updated, or deleted, whether in PERSCOM or through the API, PERSCOM
+removes the cached responses that contain it. The next request fetches the current data. This
+usually happens within moments, but it can take a few minutes to reach every location.
+
+Cached responses are kept separate for each credential, so one integration never receives
+another's response.
+
+## Purge the Cache
+
+If the API returns data that is out of date, purge your organization's cache. Every cached
+response is removed, and the next requests fetch fresh data. A purge can take a few minutes to
+reach every location.
+
+<Tabs>
+  <Tab title="In PERSCOM">
+    <Steps>
+      <Step title="Open API Keys">
+        In the sidebar, select **Integrations**, then **API Keys**.
+      </Step>
+      <Step title="Purge the cache">
+        Select **Purge API Cache**, then confirm with **Purge cache**.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Through the API">
+    Send a `POST` request to `/v2/cache` with a credential that has the `clear:cache` scope:
+
+    ```bash
+    curl -X POST "https://api.perscom.io/v2/cache" \
+      -H "Authorization: Bearer YOUR_API_KEY" \
+      -H "Accept: application/json"
+    ```
+
+    ```json
+    { "status": "okay" }
+    ```
+  </Tab>
+</Tabs>
+
+<Note>
+  You should rarely need to purge the cache. If you purge often, contact support so we can look
+  into why the data goes stale.
+</Note>

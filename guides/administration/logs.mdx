@@ -1,0 +1,106 @@
+---
+title: "Logs"
+description: "Review API requests, webhook deliveries, and automation runs to troubleshoot integrations."
+---
+
+PERSCOM keeps three logs that help you see what your integrations are doing: one for API
+requests, one for webhook deliveries, and one for automation runs. Each is read-only and lives
+next to the feature it records.
+
+| Log                 | Where to Find It                                  | Permissions Needed                           |
+| ------------------- | ------------------------------------------------- | -------------------------------------------- |
+| **API logs**        | **Integrations** > **API Keys** > **Logs**        | `view_any_api_log`, `view_api_log`           |
+| **Webhook logs**    | **Integrations** > **Webhooks** > **Logs**        | `view_any_webhook_log`, `view_webhook_log`   |
+| **Automation logs** | **Automations** > **Logs**, or on each automation | `view_any_automation_log`, `view_automation_log` |
+
+Members with the **Admin** role can see every log. To let someone else review logs, give one of
+their roles the matching permission. See [Roles & Permissions](/guides/roles-permissions).
+
+## API Logs
+
+Every request made to the PERSCOM API with one of your organization's credentials is logged. Use
+the API log to confirm what an integration sent and what PERSCOM returned.
+
+The list shows each request's **Log ID**, **Request ID**, **Log**, **Author**, **Method**,
+**Endpoint**, **Status**, **Duration**, and when it was **Requested**. The **Log** column says how
+the request was authenticated:
+
+- **API**: an API key created in PERSCOM.
+- **OAuth**: a third-party application connected through OAuth.
+
+Filter the list by **Author**, **Log**, or **Method**, or build a query on **Request ID**,
+**Trace ID**, **Endpoint**, **Status**, or **Requested**. Select a request to see its details:
+
+| Tab          | What It Shows                                                                  |
+| ------------ | ------------------------------------------------------------------------------ |
+| **Client**   | Request ID, Trace ID, Author, Duration, when it was requested, and IP Address   |
+| **Request**  | Method, Endpoint, Headers, and the request Body                                |
+| **Response** | Status, Headers, and the response Content                                      |
+
+Credentials are never shown: the `Authorization` header and similar sensitive headers are hidden.
+Very large responses are stored in part, and the **Response** tab is marked **Truncated**.
+
+### Find a Specific Request
+
+Every API response includes two headers you can search for:
+
+| Header                  | What It Identifies                          |
+| ----------------------- | ------------------------------------------- |
+| `X-Perscom-Request-Id`  | The individual request                      |
+| `X-Perscom-Trace-Id`    | The trace the request belongs to            |
+
+Have your integration record these values. To find a request later, paste either value into the
+search box on the API log, or into the global search at the top of the page. Include the request
+ID when you contact [support](/docs/support) about an API problem.
+
+<Note>
+  API logs are kept for 30 days on PERSCOM's hosted service.
+</Note>
+
+See [API](/integrations/api) and [Authentication](/api-reference/authentication) for how to create
+credentials.
+
+## Webhook Logs
+
+Every webhook PERSCOM sends is logged. Use the webhook log to confirm that an event fired and to
+inspect exactly what was delivered.
+
+The list shows each delivery's **Request ID**, **Resource** (the record that triggered it), the
+**Webhook**, the **Event**, the **Status**, and when it was **Sent**. Filter by **Event**, or build
+a query on **Request ID**, **Trace ID**, or **Sent**. Select a delivery to see its details on the
+**Webhook** tab and the full JSON on the **Payload** tab.
+
+To remove old entries, select them and use the delete bulk action. See
+[Webhooks](/integrations/webhooks) to set webhooks up.
+
+## Automation Logs
+
+Every time an event triggers an automation, PERSCOM logs the run, including runs where the
+condition stopped the action. Scheduled automations are the exception: a scheduled run whose
+condition is not met is not logged. Open the log from **Automations** > **Logs** to see every automation, or open
+one automation to see only its runs.
+
+The list shows the **Automation**, **Trigger**, **Status**, **Subject**, execution **Time**, and
+when it was **Executed**. Filter by **Status** or **Trigger**.
+
+| Status               | Meaning                                                     |
+| -------------------- | ----------------------------------------------------------- |
+| **Executed**         | The condition passed and the action ran                     |
+| **Condition Failed** | The condition evaluated to false, so no action was taken    |
+| **Failed**           | An error stopped the run; see the error message for details |
+
+The **Status** filter also lists **Pending** and **Skipped**. A run skipped because the automation
+reached its run limit is not written to the log.
+
+Select a run to see its details:
+
+| Tab               | What It Shows                                                       |
+| ----------------- | ------------------------------------------------------------------- |
+| **Overview**      | Automation, Trigger, Status, Execution Time, Executed At, and any Error Message |
+| **Subject**       | The record that triggered the run, and who triggered it             |
+| **Condition**     | The condition's Expression and its Result                           |
+| **Context**       | The data the automation had available                               |
+| **Action Result** | What the action sent or created                                     |
+
+To remove old entries, select them and use the delete bulk action. See
+[Automations](/integrations/automations) to build and debug automations.

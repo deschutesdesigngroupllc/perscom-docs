@@ -1,0 +1,132 @@
+---
+title: "Manage Members"
+description: "Add, invite, approve, update, archive, and delete the members of your organization."
+---
+
+Members are managed from **People** > **Members** in the sidebar. This guide covers the full member lifecycle, from adding someone to removing them.
+
+## Add a Member
+
+Use **New member** when you want to create a profile yourself, for example when bringing over personnel from another system. The member starts with a rank, assignment, and status already in their service history.
+
+<Steps>
+  <Step title="Open the wizard">
+    Go to **Members** and select **New member**. The **Add Member** wizard opens.
+  </Step>
+  <Step title="Identity">
+    Enter the member's **Name** and **Email**. Leave **Send Them an Invitation** on to email them a link to set a password and sign in. You can turn it off and send one later from their profile.
+  </Step>
+  <Step title="Placement">
+    Choose where they serve. What you see depends on your roster mode:
+
+    - **Automatic roster**: choose a **Unit**, and optionally a **Position** and **Specialty**.
+    - **Manual roster**: choose a **Slot**. The member also takes the slot's unit and any position or specialty set on the slot.
+
+    Optionally choose a starting **Rank** and **Status**.
+  </Step>
+  <Step title="Create">
+    Select **Create**. PERSCOM adds the member and opens their profile.
+  </Step>
+</Steps>
+
+Behind the scenes, PERSCOM records the placement as real records rather than just setting fields:
+
+- The unit or slot becomes a **primary assignment record**.
+- The rank becomes a **promotion** rank record.
+- The status is added to the member's status history.
+
+<Note>
+  A position or specialty is only recorded together with a unit or slot. If you pick a position without a unit, it is not saved. Each placement field only appears if you have permission to create that kind of record.
+</Note>
+
+Members you add this way are approved automatically.
+
+## Invite People to Join
+
+To let people create their own accounts instead, select **Invite** on the **Members** page. Enter up to 50 email addresses, one per line or separated by commas. Each person receives an email to create their own account and profile.
+
+## Send an Invitation to an Existing Profile
+
+If you added a member without sending an invitation, you can send one later. The **Send Invite** action appears on a member's profile and in the members table while the profile has no password.
+
+1. Open the member's profile and select **Send Invite**.
+2. Confirm or change the **Email**. If you change it, the profile's email is updated once the invitation is accepted.
+3. Select **Send Invite**.
+
+Sending a new invitation revokes any earlier invitation for the same profile.
+
+## Approve New Members
+
+When people register themselves, you can require an administrator to approve each account before it can sign in.
+
+<Steps>
+  <Step title="Turn on approval">
+    Go to **Settings** > **Registration** and check **Admin Approval Required**.
+  </Step>
+  <Step title="Review pending members">
+    New registrations are held until approved. The person sees a message that their account is waiting for approval, and administrators receive a notification. The **Members** item in the sidebar shows a badge with the number of members awaiting approval, and each pending member is marked with a warning icon in the table.
+  </Step>
+  <Step title="Approve">
+    In the members table, select **Approve** on the member's row. The member receives a notification that their account was approved and can now sign in.
+  </Step>
+</Steps>
+
+To find everyone awaiting approval, use the **Approved** filter on the members table.
+
+You can also revoke access for an existing member: edit their profile, open the **Status** tab, and turn off **Approved**. Turning it back on approves them again. Only users with permission to approve members see the **Approve** action and the **Approved** toggle.
+
+## Update a Member
+
+Select **Edit** on a member's profile. The edit form has these tabs:
+
+| Tab          | What you can change                                                             |
+| ------------ | ------------------------------------------------------------------------------- |
+| Demographics | Profile photo, name, email, and cover photo                                     |
+| Assignment   | Current position, specialty, and unit                                           |
+| Fields       | Values for the custom fields attached to members                                |
+| Details      | Created date (used for time in service), last online, and email verified date   |
+| Notes        | Private notes about the member                                                  |
+| Rank         | Current rank                                                                    |
+| Status       | Current status, and whether the account is approved                             |
+
+<Warning>
+  Changing rank, unit, position, specialty, or status on the edit form updates the member immediately but does **not** create a record. To keep a history of the change, add a record instead. See [Records](/guides/personnel/records).
+</Warning>
+
+Setting **Email Verified** to a date lets a member skip email verification. Changing **Created** changes the start date used for time in service and for promotion requirements based on days in service.
+
+## Find Members
+
+The members table supports search by name and email, sorting, grouping, and these filters: **Approved**, **Awards**, **Credentials**, **Position**, **Qualifications**, **Rank**, **Roles**, **Specialty**, **Status**, and **Unit**.
+
+### Act on Several Members at Once
+
+Select members in the table to:
+
+- **Promote**, **Award**, **Assign**, or **Qualify** them. Each opens a short form and creates one record for every selected member.
+- **Record Training**, **Record Combat**, or **Record Service**. These open the full record form with all selected members filled in.
+- **Export** them to a file.
+- **Delete** them.
+
+## Archive a Member
+
+When someone leaves, archive them instead of deleting them. Archiving keeps their profile and full service history and only changes their status.
+
+1. Open the member's profile, select **More**, then **Archive**.
+2. Choose the **New Status**, such as Discharged or Retired. PERSCOM suggests a status whose name suggests the person has left, if you have one.
+3. Optionally add a **Note**. It is saved with the status change.
+4. Select **Archive Member**.
+
+You can change the status back at any time. The **Archive** action only appears if at least one status exists. See [Organization Structure](/guides/organization-structure#statuses) to create statuses.
+
+## Delete a Member
+
+Deleting permanently removes the member's profile and every record in their service history. It cannot be undone.
+
+1. Open the member's profile, select **More**, then **Delete**.
+2. The confirmation shows how many records will be deleted. Type the member's name exactly to confirm.
+3. Select **Delete Member**.
+
+## Manage Members Through the API
+
+Members are available through the API as users. See the [Users endpoints](/api-reference/endpoints/users/get-a-list-of-users), including the `approved` field for approval workflows, and [Status Records](/api-reference/endpoints/users-status-records/get-a-list-of-statuses) for a member's status history.

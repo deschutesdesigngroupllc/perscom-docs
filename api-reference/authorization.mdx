@@ -1,240 +1,288 @@
 ---
 title: "Authorization"
-description: "Learn how to authorize requests to the PERSCOM API."
+description: "How scopes control what an API key, OAuth app, or SSO token can do, and which scope each endpoint needs."
 ---
 
-The PERSCOM API uses scopes to control what actions an API key can perform. Scopes let you grant the minimum permissions necessary for each integration.
-
-## How Scopes Work
-
-Each API key has a set of assigned scopes that determine which endpoints and operations it can access. When you make a request, the API checks whether your key has the required scope for that endpoint.
-
-If the key lacks the required scope, the API returns a `403 Forbidden` response.
+Authentication proves who is calling. Authorization decides what that caller may do. In the PERSCOM
+API, that decision is made by **scopes**: each credential carries a list of scopes, and each
+endpoint needs one. When the credential lacks the scope, the request fails with
+`403 Forbidden`.
 
 ## Scope Format
 
-Scopes follow the format `action:resource`:
+A scope is an action and a resource joined by a colon: `action:resource`.
 
-- **action** — The operation type: `view`, `create`, `update`, or `delete`
-- **resource** — The resource being accessed, such as `user`, `rank`, or `assignmentrecord`
+- **action** is `view`, `create`, `update`, or `delete`.
+- **resource** is the resource name in lowercase with no spaces, such as `user`, `rank`, or
+  `assignmentrecord`.
 
-For example:
-- `view:user` — Read user data
-- `create:rank` — Create new ranks
-- `update:assignmentrecord` — Modify assignment records
-- `delete:award` — Remove awards
+For example, `view:user` lets a credential read users, and `create:awardrecord` lets it create
+award records. The scope `*` grants every scope.
 
-## Configuring Scopes
+## Which Scope an Endpoint Needs
 
-When creating an API key, you can either grant all scopes or select specific ones:
+The action comes from what the request does:
 
-1. Navigate to **Integrations** > **API Keys**.
-2. Select **New API key**.
-3. Choose one of the following:
-   - **All scopes** — Grants full access to all resources and operations
-   - **Specific scopes** — Select only the scopes your integration needs
+| Request                   | Action   |
+| ------------------------- | -------- |
+| List, get, or search      | `view`   |
+| Create, or create a batch | `create` |
+| Update, or update a batch | `update` |
+| Delete, or delete a batch | `delete` |
 
-> **Important:** Follow the principle of least privilege. Only grant the scopes your integration actually requires.
+The resource is the kind of record the endpoint works on. Listing ranks needs `view:rank`, and
+deleting a batch of service records needs `delete:servicerecord`.
+
+### Related Resources
+
+Endpoints under a parent resource, such as `/v2/users/{user}/award-records`, check more than one
+scope:
+
+| Request                                         | Scopes Needed                                  |
+| ----------------------------------------------- | ---------------------------------------------- |
+| List or search related records                  | `view` on the parent and on the related record |
+| Get, create, update, or delete a related record | The action on the related record               |
+| Attach, detach, sync, or toggle linked records  | `update` on the parent                         |
+| Update the fields stored with a link            | `update` on the related record                 |
+
+For example, listing a user's award records needs both `view:user` and `view:awardrecord`, and
+attaching awards to a category needs `update:category`. See
+[Relationships](/api-reference/relationships).
+
+<Note>
+  `GET /v2/me`, which returns the member the credential belongs to, needs no scope.
+</Note>
+
+## Scopes, Not Roles
+
+The API checks only the credential's scopes. It does not check the roles and permissions of the
+member who created the key. An API key with **All Scopes** can do anything the API allows, even if
+its creator could not do the same in PERSCOM.
+
+<Warning>
+  Give each credential the fewest scopes its integration needs, and treat a key with all scopes as
+  an administrator credential.
+</Warning>
+
+## Choose Scopes
+
+You choose scopes when you create a credential:
+
+- **API keys**: on the **New API key** form, leave **All Scopes** selected or clear it and pick
+  **Scopes**. See [Create an API Key](/api-reference/authentication#create-an-api-key).
+- **OAuth apps**: select the scopes the app may request when you register it. A token can only
+  hold scopes the app allows. See [OAuth 2.0](/integrations/oauth).
+- **SSO tokens**: list the scopes in the token's `scopes` claim. See
+  [SSO Tokens](/api-reference/authentication#sso-tokens).
+
+An API key's scopes cannot be changed after it is created. To change them, create a new key and
+delete the old one.
 
 ## Available Scopes
 
 <Tabs>
   <Tab title="Personnel">
-    | Scope | Description |
-    |-------|-------------|
-    | `view:user` | View user profiles |
-    | `create:user` | Create new users |
-    | `update:user` | Update user information |
-    | `delete:user` | Delete users |
+    | Scope                 | Description                |
+    | --------------------- | -------------------------- |
+    | `view:user`           | Can view a user            |
+    | `create:user`         | Can create a user          |
+    | `update:user`         | Can update a user          |
+    | `delete:user`         | Can delete a user          |
+    | `view:status`         | Can view a status          |
+    | `create:status`       | Can create a status        |
+    | `update:status`       | Can update a status        |
+    | `delete:status`       | Can delete a status        |
+    | `view:statusrecord`   | Can view a status record   |
+    | `create:statusrecord` | Can create a status record |
+    | `update:statusrecord` | Can update a status record |
+    | `delete:statusrecord` | Can delete a status record |
   </Tab>
 
   <Tab title="Organization">
-    | Scope | Description |
-    |-------|-------------|
-    | `view:group` | View groups |
-    | `create:group` | Create groups |
-    | `update:group` | Update groups |
-    | `delete:group` | Delete groups |
-    | `view:unit` | View units |
-    | `create:unit` | Create units |
-    | `update:unit` | Update units |
-    | `delete:unit` | Delete units |
-    | `view:position` | View positions |
-    | `create:position` | Create positions |
-    | `update:position` | Update positions |
-    | `delete:position` | Delete positions |
-    | `view:rank` | View ranks |
-    | `create:rank` | Create ranks |
-    | `update:rank` | Update ranks |
-    | `delete:rank` | Delete ranks |
-    | `view:specialty` | View specialties |
-    | `create:specialty` | Create specialties |
-    | `update:specialty` | Update specialties |
-    | `delete:specialty` | Delete specialties |
-    | `view:status` | View statuses |
-    | `create:status` | Create statuses |
-    | `update:status` | Update statuses |
-    | `delete:status` | Delete statuses |
+    | Scope              | Description            |
+    | ------------------ | ---------------------- |
+    | `view:group`       | Can view a group       |
+    | `create:group`     | Can create a group     |
+    | `update:group`     | Can update a group     |
+    | `delete:group`     | Can delete a group     |
+    | `view:unit`        | Can view a unit        |
+    | `create:unit`      | Can create a unit      |
+    | `update:unit`      | Can update a unit      |
+    | `delete:unit`      | Can delete a unit      |
+    | `view:position`    | Can view a position    |
+    | `create:position`  | Can create a position  |
+    | `update:position`  | Can update a position  |
+    | `delete:position`  | Can delete a position  |
+    | `view:specialty`   | Can view a specialty   |
+    | `create:specialty` | Can create a specialty |
+    | `update:specialty` | Can update a specialty |
+    | `delete:specialty` | Can delete a specialty |
+    | `view:rank`        | Can view a rank        |
+    | `create:rank`      | Can create a rank      |
+    | `update:rank`      | Can update a rank      |
+    | `delete:rank`      | Can delete a rank      |
+    | `view:slot`        | Can view a slot        |
+    | `create:slot`      | Can create a slot      |
+    | `update:slot`      | Can update a slot      |
+    | `delete:slot`      | Can delete a slot      |
   </Tab>
 
   <Tab title="Records">
-    | Scope | Description |
-    |-------|-------------|
-    | `view:assignmentrecord` | View assignment records |
-    | `create:assignmentrecord` | Create assignment records |
-    | `update:assignmentrecord` | Update assignment records |
-    | `delete:assignmentrecord` | Delete assignment records |
-    | `view:awardrecord` | View award records |
-    | `create:awardrecord` | Create award records |
-    | `update:awardrecord` | Update award records |
-    | `delete:awardrecord` | Delete award records |
-    | `view:combatrecord` | View combat records |
-    | `create:combatrecord` | Create combat records |
-    | `update:combatrecord` | Update combat records |
-    | `delete:combatrecord` | Delete combat records |
-    | `view:qualificationrecord` | View qualification records |
-    | `create:qualificationrecord` | Create qualification records |
-    | `update:qualificationrecord` | Update qualification records |
-    | `delete:qualificationrecord` | Delete qualification records |
-    | `view:rankrecord` | View rank records |
-    | `create:rankrecord` | Create rank records |
-    | `update:rankrecord` | Update rank records |
-    | `delete:rankrecord` | Delete rank records |
-    | `view:servicerecord` | View service records |
-    | `create:servicerecord` | Create service records |
-    | `update:servicerecord` | Update service records |
-    | `delete:servicerecord` | Delete service records |
-    | `view:statusrecord` | View status records |
-    | `create:statusrecord` | Create status records |
-    | `update:statusrecord` | Update status records |
-    | `delete:statusrecord` | Delete status records |
-    | `view:trainingrecord` | View training records |
-    | `create:trainingrecord` | Create training records |
-    | `update:trainingrecord` | Update training records |
-    | `delete:trainingrecord` | Delete training records |
+    | Scope                        | Description                       |
+    | ---------------------------- | --------------------------------- |
+    | `view:assignmentrecord`      | Can view an assignment record     |
+    | `create:assignmentrecord`    | Can create an assignment record   |
+    | `update:assignmentrecord`    | Can update an assignment record   |
+    | `delete:assignmentrecord`    | Can delete an assignment record   |
+    | `view:awardrecord`           | Can view an award record          |
+    | `create:awardrecord`         | Can create an award record        |
+    | `update:awardrecord`         | Can update an award record        |
+    | `delete:awardrecord`         | Can delete an award record        |
+    | `view:combatrecord`          | Can view a combat record          |
+    | `create:combatrecord`        | Can create a combat record        |
+    | `update:combatrecord`        | Can update a combat record        |
+    | `delete:combatrecord`        | Can delete a combat record        |
+    | `view:qualificationrecord`   | Can view a qualification record   |
+    | `create:qualificationrecord` | Can create a qualification record |
+    | `update:qualificationrecord` | Can update a qualification record |
+    | `delete:qualificationrecord` | Can delete a qualification record |
+    | `view:rankrecord`            | Can view a rank record            |
+    | `create:rankrecord`          | Can create a rank record          |
+    | `update:rankrecord`          | Can update a rank record          |
+    | `delete:rankrecord`          | Can delete a rank record          |
+    | `view:servicerecord`         | Can view a service record         |
+    | `create:servicerecord`       | Can create a service record       |
+    | `update:servicerecord`       | Can update a service record       |
+    | `delete:servicerecord`       | Can delete a service record       |
+    | `view:trainingrecord`        | Can view a training record        |
+    | `create:trainingrecord`      | Can create a training record      |
+    | `update:trainingrecord`      | Can update a training record      |
+    | `delete:trainingrecord`      | Can delete a training record      |
   </Tab>
 
-  <Tab title="Awards & Qualifications">
-    | Scope | Description |
-    |-------|-------------|
-    | `view:award` | View awards |
-    | `create:award` | Create awards |
-    | `update:award` | Update awards |
-    | `delete:award` | Delete awards |
-    | `view:qualification` | View qualifications |
-    | `create:qualification` | Create qualifications |
-    | `update:qualification` | Update qualifications |
-    | `delete:qualification` | Delete qualifications |
+  <Tab title="Awards and Qualifications">
+    | Scope                  | Description                |
+    | ---------------------- | -------------------------- |
+    | `view:award`           | Can view an award          |
+    | `create:award`         | Can create an award        |
+    | `update:award`         | Can update an award        |
+    | `delete:award`         | Can delete an award        |
+    | `view:qualification`   | Can view a qualification   |
+    | `create:qualification` | Can create a qualification |
+    | `update:qualification` | Can update a qualification |
+    | `delete:qualification` | Can delete a qualification |
+    | `view:competency`      | Can view a competency      |
+    | `create:competency`    | Can create a competency    |
+    | `update:competency`    | Can update a competency    |
+    | `delete:competency`    | Can delete a competency    |
+    | `view:credential`      | Can view a credential      |
+    | `create:credential`    | Can create a credential    |
+    | `update:credential`    | Can update a credential    |
+    | `delete:credential`    | Can delete a credential    |
+    | `view:issuer`          | Can view an issuer         |
+    | `create:issuer`        | Can create an issuer       |
+    | `update:issuer`        | Can update an issuer       |
+    | `delete:issuer`        | Can delete an issuer       |
   </Tab>
 
   <Tab title="Forms">
-    | Scope | Description |
-    |-------|-------------|
-    | `view:form` | View forms |
-    | `create:form` | Create forms |
-    | `update:form` | Update forms |
-    | `delete:form` | Delete forms |
-    | `view:field` | View form fields |
-    | `create:field` | Create form fields |
-    | `update:field` | Update form fields |
-    | `delete:field` | Delete form fields |
-    | `view:submission` | View form submissions |
-    | `create:submission` | Create form submissions |
-    | `update:submission` | Update form submissions |
-    | `delete:submission` | Delete form submissions |
+    | Scope               | Description                  |
+    | ------------------- | ---------------------------- |
+    | `view:form`         | Can view a form              |
+    | `create:form`       | Can create a form            |
+    | `update:form`       | Can update a form            |
+    | `delete:form`       | Can delete a form            |
+    | `view:field`        | Can view a field             |
+    | `create:field`      | Can create a field           |
+    | `update:field`      | Can update a field           |
+    | `delete:field`      | Can delete a field           |
+    | `view:submission`   | Can view a form submission   |
+    | `create:submission` | Can create a form submission |
+    | `update:submission` | Can update a form submission |
+    | `delete:submission` | Can delete a form submission |
   </Tab>
 
-  <Tab title="Calendars & Events">
-    | Scope | Description |
-    |-------|-------------|
-    | `view:calendar` | View calendars |
-    | `create:calendar` | Create calendars |
-    | `update:calendar` | Update calendars |
-    | `delete:calendar` | Delete calendars |
-    | `view:event` | View events |
-    | `create:event` | Create events |
-    | `update:event` | Update events |
-    | `delete:event` | Delete events |
+  <Tab title="Calendars and Events">
+    | Scope             | Description           |
+    | ----------------- | --------------------- |
+    | `view:calendar`   | Can view a calendar   |
+    | `create:calendar` | Can create a calendar |
+    | `update:calendar` | Can update a calendar |
+    | `delete:calendar` | Can delete a calendar |
+    | `view:event`      | Can view an event     |
+    | `create:event`    | Can create an event   |
+    | `update:event`    | Can update an event   |
+    | `delete:event`    | Can delete an event   |
   </Tab>
 
   <Tab title="Content">
-    | Scope | Description |
-    |-------|-------------|
-    | `view:announcement` | View announcements |
-    | `create:announcement` | Create announcements |
-    | `update:announcement` | Update announcements |
-    | `delete:announcement` | Delete announcements |
-    | `view:newsfeed` | View newsfeed items |
-    | `create:newsfeed` | Create newsfeed items |
-    | `update:newsfeed` | Update newsfeed items |
-    | `delete:newsfeed` | Delete newsfeed items |
-    | `view:document` | View documents |
-    | `create:document` | Create documents |
-    | `update:document` | Update documents |
-    | `delete:document` | Delete documents |
+    | Scope                 | Description                |
+    | --------------------- | -------------------------- |
+    | `view:announcement`   | Can view an announcement   |
+    | `create:announcement` | Can create an announcement |
+    | `update:announcement` | Can update an announcement |
+    | `delete:announcement` | Can delete an announcement |
+    | `view:newsfeed`       | Can view a newsfeed item   |
+    | `create:newsfeed`     | Can create a newsfeed item |
+    | `update:newsfeed`     | Can update a newsfeed item |
+    | `delete:newsfeed`     | Can delete a newsfeed item |
+    | `view:document`       | Can view a document        |
+    | `create:document`     | Can create a document      |
+    | `update:document`     | Can update a document      |
+    | `delete:document`     | Can delete a document      |
+    | `view:comment`        | Can view a comment         |
+    | `create:comment`      | Can create a comment       |
+    | `update:comment`      | Can update a comment       |
+    | `delete:comment`      | Can delete a comment       |
+    | `view:message`        | Can view a message         |
+    | `create:message`      | Can create a message       |
+    | `update:message`      | Can update a message       |
+    | `delete:message`      | Can delete a message       |
+    | `view:task`           | Can view a task            |
+    | `create:task`         | Can create a task          |
+    | `update:task`         | Can update a task          |
+    | `delete:task`         | Can delete a task          |
   </Tab>
 
-  <Tab title="Tasks">
-    | Scope | Description |
-    |-------|-------------|
-    | `view:task` | View tasks |
-    | `create:task` | Create tasks |
-    | `update:task` | Update tasks |
-    | `delete:task` | Delete tasks |
-  </Tab>
-
-  <Tab title="Other">
-    | Scope | Description |
-    |-------|-------------|
-    | `view:attachment` | View attachments |
-    | `create:attachment` | Create attachments |
-    | `update:attachment` | Update attachments |
-    | `delete:attachment` | Delete attachments |
-    | `view:category` | View categories |
-    | `create:category` | Create categories |
-    | `update:category` | Update categories |
-    | `delete:category` | Delete categories |
-    | `view:comment` | View comments |
-    | `create:comment` | Create comments |
-    | `update:comment` | Update comments |
-    | `delete:comment` | Delete comments |
-    | `view:competency` | View competencies |
-    | `create:competency` | Create competencies |
-    | `update:competency` | Update competencies |
-    | `delete:competency` | Delete competencies |
-    | `view:credential` | View credentials |
-    | `create:credential` | Create credentials |
-    | `update:credential` | Update credentials |
-    | `delete:credential` | Delete credentials |
-    | `view:image` | View images |
-    | `create:image` | Create images |
-    | `update:image` | Update images |
-    | `delete:image` | Delete images |
-    | `view:issuer` | View issuers |
-    | `create:issuer` | Create issuers |
-    | `update:issuer` | Update issuers |
-    | `delete:issuer` | Delete issuers |
-    | `view:message` | View messages |
-    | `create:message` | Create messages |
-    | `update:message` | Update messages |
-    | `delete:message` | Delete messages |
-    | `view:slot` | View slots |
-    | `create:slot` | Create slots |
-    | `update:slot` | Update slots |
-    | `delete:slot` | Delete slots |
+  <Tab title="Files and Categories">
+    | Scope               | Description              |
+    | ------------------- | ------------------------ |
+    | `view:attachment`   | Can view an attachment   |
+    | `create:attachment` | Can create an attachment |
+    | `update:attachment` | Can update an attachment |
+    | `delete:attachment` | Can delete an attachment |
+    | `view:image`        | Can view an image        |
+    | `create:image`      | Can create an image      |
+    | `update:image`      | Can update an image      |
+    | `delete:image`      | Can delete an image      |
+    | `view:category`     | Can view a category      |
+    | `create:category`   | Can create a category    |
+    | `update:category`   | Can update a category    |
+    | `delete:category`   | Can delete a category    |
   </Tab>
 
   <Tab title="System">
-    | Scope | Description |
-    |-------|-------------|
-    | `view:settings` | View application settings |
-    | `clear:cache` | Clear the API cache |
+    | Scope           | Description                   |
+    | --------------- | ----------------------------- |
+    | `view:settings` | Can view application settings |
+    | `clear:cache`   | Can clear the cache           |
   </Tab>
 </Tabs>
 
+### Sign-In and AI Scopes
+
+These scopes appear in the scope list but do not unlock API endpoints:
+
+| Scope     | Description                                                      |
+| --------- | ---------------------------------------------------------------- |
+| `openid`  | Sign members in with OpenID Connect and receive an ID token      |
+| `profile` | Read the signed-in member's profile through OpenID Connect       |
+| `email`   | Read the signed-in member's email address through OpenID Connect |
+| `mcp:use` | Connect AI tools to PERSCOM                                      |
+
 ## Authorization Errors
 
-If your API key lacks the required scope, the API returns a `403 Forbidden` response:
+When a credential lacks the scope an endpoint needs, the API returns `403 Forbidden`:
 
 ```json
 {
@@ -247,17 +295,18 @@ If your API key lacks the required scope, the API returns a `403 Forbidden` resp
 }
 ```
 
-To resolve this error:
+To fix it:
 
-1. Check which scope the endpoint requires (refer to the endpoint documentation)
-2. Navigate to **Integrations** > **API Keys**
-3. Create a new API key with the required scope, or use a key that already has it
-
-> **Note:** You cannot modify scopes on an existing API key. Create a new key with the correct scopes instead.
+1. Work out the scopes the endpoint needs from the tables above.
+2. For an API key, create a new key with those scopes and switch your integration to it.
+3. For an OAuth app, add the scopes to the app, then have the member authorize the app again so
+   the new token carries them.
+4. For an SSO token, add the scopes to the `scopes` claim.
 
 ## Best Practices
 
-- **Use specific scopes** — Avoid granting all scopes unless necessary
-- **Create separate keys** — Use different API keys for different integrations
-- **Review regularly** — Audit your API keys and revoke unused ones
-- **Document your keys** — Use descriptive names to track what each key is used for
+- **Grant only what is needed.** A key that only reads the roster needs `view` scopes, not
+  `create`, `update`, or `delete`.
+- **Use a separate credential for each integration**, so each has only its own scopes and can be
+  revoked on its own.
+- **Review credentials regularly** and delete the ones you no longer use.

@@ -1,282 +1,211 @@
 ---
-title: "Roles & Permissions"
-description: "Control access to PERSCOM features using roles and permissions."
+title: "Roles and Permissions"
+description: "Control what each member can see and do in the PERSCOM dashboard with roles and permissions."
 ---
 
-PERSCOM uses role-based access control (RBAC) to manage what users can see and do within the application. Assign roles to users to grant them specific permissions across the system.
-
-## How It Works
-
-The permission system has three main components:
-
-- **Permissions** — Individual actions users can perform (e.g., "view users", "create ranks")
-- **Roles** — Collections of permissions grouped together (e.g., "Admin", "Recruiter", "Member")
-- **Users** — Have one or more roles assigned, granting them all permissions from those roles
+PERSCOM decides what each member can see and do in the dashboard from their roles and permissions. A **permission** allows one action, such as viewing members or creating rank records. A **role** is a named set of permissions, such as "Recruiter", that you give to members.
 
 ```
-User → Role(s) → Permission(s) → Access
+Member → Roles → Permissions → What they can see and do
 ```
 
-## Default Roles
+A member has every permission from every role they hold, plus any permission given to them directly. Permissions only add access; nothing takes a permission away.
 
-PERSCOM includes one built-in role:
+<Note>
+  Roles control the dashboard. API access is controlled separately, by the scopes granted to an API
+  key or OAuth app. See [Authorization](/api-reference/authorization).
+</Note>
 
-| Role | Description |
-|------|-------------|
-| **Admin** | Full access to all features and settings. Cannot be modified or deleted. |
+## Built-In Roles
 
-The Admin role is a "super admin" that automatically has all permissions. At least one user should always have this role.
+Every organization starts with two roles:
+
+| Role  | Purpose                                         | Can you change it? |
+| ----- | ----------------------------------------------- | ------------------ |
+| Admin | Full access to everything, including Settings   | No                 |
+| User  | The default role for members                    | Yes                |
+
+### Admin
+
+The **Admin** role passes every permission check. It is also the only role that can open **Settings**, so only Admins can manage roles, registration, custom fields, categories, the Organization Builder, and billing. Under **Integrations**, only Admins can open **Connected Services** and **Connect AI Tools**; API keys, OAuth apps, webhooks, and widgets follow their own permissions, so you can delegate them to other roles. The Admin role cannot be edited or deleted. Keep at least one trusted member in it at all times.
+
+### User
+
+The **User** role is given to new members by default. It lets a member:
+
+- See the dashboard widgets for their profile, upcoming events, the calendar, recent records, recent announcements, recent news, and organization information.
+- Open the **Roster**, the **Calendar**, and your custom pages.
+- View members, announcements, events, and the newsfeed.
+- Open the **Forms** page and submit forms.
+
+Edit the **User** role to change what every member can do by default.
+
+## Create a Role
+
+<Steps>
+  <Step title="Open Roles">
+    Go to **Settings** > **Roles** and select **New role**.
+  </Step>
+  <Step title="Name it">
+    Enter a **Name** that says what the role is for, such as "Recruiter" or "Training Officer".
+    Role names must be unique.
+  </Step>
+  <Step title="Choose permissions">
+    Work through the **Resources**, **Pages**, and **Widgets** tabs and check what the role should
+    allow. Each section has a **Select all** shortcut.
+  </Step>
+  <Step title="Save">
+    Select **Create**.
+  </Step>
+</Steps>
+
+The **Roles** list shows how many permissions each role has. Select **View** to review a role without editing it.
 
 ## Permission Types
 
-Permissions are automatically generated for three categories:
+### Resources
 
-### Resource Permissions
+Each kind of record, such as members, ranks, or assignment records, has its own section on the **Resources** tab with these permissions:
 
-Control access to data and records. Each resource has multiple permission levels:
+| Permission       | Allows                                                             |
+| ---------------- | ------------------------------------------------------------------ |
+| View Any         | Opening the list of these records in the sidebar                   |
+| View             | Opening a single record                                            |
+| Create           | Creating records                                                   |
+| Update           | Editing records                                                    |
+| Delete           | Deleting records                                                   |
+| Reorder          | Dragging records into a new order, where the list supports it      |
+| Restore          | Restoring a deleted record, where supported                        |
+| Force Delete     | Permanently deleting a record, where supported                     |
+| Replicate        | Duplicating a record, where supported                              |
+| Restore Any      | Restoring deleted records in bulk, where supported                 |
+| Force Delete Any | Permanently deleting records in bulk, where supported              |
 
-| Permission | Description |
-|------------|-------------|
-| `view_any` | View the list of records |
-| `view` | View individual record details |
-| `create` | Create new records |
-| `update` | Edit existing records |
-| `delete` | Delete records |
-| `restore` | Restore soft-deleted records |
-| `force_delete` | Permanently delete records |
-| `reorder` | Change the order of records |
+Roles and invitations only have **View Any**, **View**, **Create**, **Update**, and **Delete**. Members have one more, **Approve**, which shows the **Approve** action and the **Approved** toggle used for [new member approval](/guides/personnel/members#approve-new-members).
 
-**Example:** A user with `view_any_user` and `view_user` can browse and view user profiles, but cannot create, edit, or delete users.
+Permission names combine the action and the record, such as `view_any_user`, `create_rank_record`, or `update_submission`.
 
-### Page Permissions
+### Pages
 
-Control access to specific pages in the application:
+Pages that are not lists of records have one permission each:
 
-| Permission | Description |
-|------------|-------------|
-| `view_calendar` | Access the calendar page |
-| `view_roster` | Access the roster page |
-| `view_forms` | Access the forms page |
-| `view_widgets` | Access the widgets page |
+| Page        | Permission      |
+| ----------- | --------------- |
+| Calendar    | `view_calendar` |
+| Forms       | `view_forms`    |
+| Submit Form | `view_submit`   |
+| Roster      | `view_roster`   |
+| Widgets     | `view_widgets`  |
+| Custom page | `view_page`     |
 
-### Widget Permissions
+To let members fill out forms, give them both **Forms** and **Submit Form**.
 
-Control which dashboard widgets users can see:
+<Note>
+  The **Calendar** page permission and the permission to view a single calendar share the name
+  `view_calendar`, so granting one grants the other.
+</Note>
 
-| Permission | Description |
-|------------|-------------|
-| `view_calendar_widget` | See the calendar widget |
-| `view_recent_records_widget` | See recent records widget |
-| `view_organization_info_widget` | See organization info widget |
+Some pages follow the permissions of the records they show instead of having their own:
 
-## Create A Custom Role
+| Page            | Who can open it                                                         |
+| --------------- | ----------------------------------------------------------------------- |
+| Promotion Board | Members with **View Any** on rank records                               |
+| Readiness       | Members with **View Any** on qualification records or training records  |
+| Records         | Members with **View Any** on at least one kind of record                |
+| Settings        | Members with the Admin role only                                        |
 
-1. Navigate to **Settings** > **Users** > **Roles**.
-2. Select **New role**.
-3. Enter a **Name** for the role (e.g., "Recruiter", "Training Officer").
-4. Configure permissions in each tab:
-   - **Resources** — Data access permissions
-   - **Pages** — Page access permissions
-   - **Widgets** — Widget visibility permissions
-5. Select **Create**.
+### Widgets
 
-### Permission Selection
+Each dashboard widget has a permission, so you can tailor the dashboard by role:
 
-When creating or editing a role, permissions are organized by category. For each resource, you can:
+| Widget                  | Permission                         |
+| ----------------------- | ---------------------------------- |
+| Calendar                | `view_calendar_widget`             |
+| Organization info       | `view_organization_info_widget`    |
+| Recent announcements    | `view_recent_announcements`        |
+| Recent news             | `view_recent_news`                 |
+| Recent records          | `view_recent_records_widget`       |
+| Upcoming events         | `view_upcoming_events_widget`      |
+| Member profile          | `view_user_profile_widget`         |
+| Members overview        | `view_users_overview`              |
 
-- **Select All** — Grant all permissions for that resource
-- **Select Individual** — Choose specific permissions (view, create, update, etc.)
-
-> **Tip:** Start with minimal permissions and add more as needed. It's easier to grant additional access than to revoke it.
+A page that shows a widget also needs that widget's permission. For example, a member who can open the **Calendar** page also needs the calendar widget permission to see the calendar on it.
 
 ## Example Roles
 
-Here are common role configurations:
+These are starting points. Adjust them to how your organization works.
 
-### Recruiter
+<AccordionGroup>
+  <Accordion title="Recruiter">
+    Processes applications that arrive as form submissions and adds the new members.
 
-A role for users who process new applications:
+    - **Members**: View Any, View, Create, Update, Approve
+    - **Invites**: View Any, View, Create, Update
+    - **Submissions**: View Any, View, Update
+    - **Forms**: View Any, View
+  </Accordion>
+  <Accordion title="Training Officer">
+    Records training and qualifications.
 
-**Resources:**
-- Users: `view_any`, `view`, `create`, `update`
-- Submissions: `view_any`, `view`, `update`, `delete`
-- Forms: `view_any`, `view`
+    - **Members**: View Any, View
+    - **Training Records**: View Any, View, Create, Update, Delete
+    - **Qualification Records**: View Any, View, Create, Update, Delete
+    - **Qualifications**: View Any, View, Create, Update
+  </Accordion>
+  <Accordion title="Personnel Officer">
+    Places members and promotes them.
 
-**Pages:**
-- Forms: `view`
+    - **Members**: View Any, View, Update
+    - **Assignment Records**: View Any, View, Create, Update
+    - **Rank Records**: View Any, View, Create, Update
 
-### Training Officer
+    **View Any** on rank records also opens the **Promotion Board**.
+  </Accordion>
+</AccordionGroup>
 
-A role for users who manage training records:
+## Give Members Roles
 
-**Resources:**
-- Users: `view_any`, `view`
-- Training Records: `view_any`, `view`, `create`, `update`, `delete`
-- Qualifications: `view_any`, `view`, `create`, `update`
-- Qualification Records: `view_any`, `view`, `create`, `update`, `delete`
+1. Open **People** > **Members** and edit the member.
+2. In the **Roles** section below the form, select **Attach**, choose a role, and confirm.
+3. To take a role away, select **Detach** on its row.
 
-### Read-Only Member
+Role changes apply on the member's next page load. To find everyone with a role, filter the **Members** list by role.
 
-A basic role for members who can only view information:
+## Set Default Roles for New Members
 
-**Resources:**
-- Users: `view_any`, `view`
-- Ranks: `view_any`, `view`
-- Units: `view_any`, `view`
-- Positions: `view_any`, `view`
-- Awards: `view_any`, `view`
-- Announcements: `view_any`, `view`
+<Steps>
+  <Step title="Open the defaults">
+    Go to **Settings** > **Permissions** and open the **Defaults** tab.
+  </Step>
+  <Step title="Choose defaults">
+    Choose the **Role(s)** every new member receives, and optionally individual **Permission(s)** to
+    give them directly.
+  </Step>
+  <Step title="Save">
+    Select **Save changes**.
+  </Step>
+</Steps>
 
-**Pages:**
-- Roster: `view`
-- Calendar: `view`
+Defaults apply to every new account, whether the person registers, accepts an invitation, is added from the dashboard, or is created through the API. Changing the defaults does not change existing members.
 
-## Assign Roles To Users
+## Edit or Delete a Role
 
-### Assign During User Creation
+Open **Settings** > **Roles** and select **Edit** or **Delete** on the role's row. The **Admin** role has neither action.
 
-1. Navigate to **Users** and select **New user**.
-2. In the user form, select the **Roles** to assign.
-3. Complete the form and select **Create**.
-
-### Assign To Existing Users
-
-1. Navigate to **Users** and select a user.
-2. Select **Edit**.
-3. Select the **Roles** tab.
-4. Select **Add role** to attach roles to the user.
-5. Select **Save**.
-
-### Remove Roles
-
-1. Navigate to the user's profile and select **Edit**.
-2. Select the **Roles** tab.
-3. Select the delete icon next to the role to remove it.
-4. Select **Save**.
-
-## Configure Default Roles
-
-Set roles that are automatically assigned to new users:
-
-1. Navigate to **Settings** > **Users** > **Permissions**.
-2. In the **Defaults** tab, select the **Role(s)** to assign to new users.
-3. Optionally, select individual **Permission(s)** to grant directly.
-4. Select **Save**.
-
-> **Note:** Default roles apply to users created through registration or the dashboard. API-created users may need roles assigned separately.
-
-## Permission Inheritance
-
-Users inherit all permissions from their assigned roles:
-
-- A user with **Role A** (10 permissions) and **Role B** (5 permissions) has all 15 permissions
-- Permissions are additive — there's no way to "deny" a permission
-- The Admin role automatically includes all permissions
-
-## Settings Access
-
-Access to settings pages requires specific permissions:
-
-| Settings Section | Required Permission |
-|------------------|---------------------|
-| Dashboard Settings | `view_settings_dashboard` |
-| Registration Settings | `view_settings_registration` |
-| Organization Settings | `view_settings_organization` |
-| Permission Settings | Admin role only |
-| Role Management | `view_any_role`, `view_role` |
-
-## Resource Permissions Reference
-
-<Tabs>
-  <Tab title="Personnel">
-    | Resource | Permissions |
-    |----------|-------------|
-    | Users | `view_any_user`, `view_user`, `create_user`, `update_user`, `delete_user` |
-    | Assignment Records | `view_any_assignment_record`, `view_assignment_record`, `create_assignment_record`, `update_assignment_record`, `delete_assignment_record` |
-    | Award Records | `view_any_award_record`, `view_award_record`, `create_award_record`, `update_award_record`, `delete_award_record` |
-    | Rank Records | `view_any_rank_record`, `view_rank_record`, `create_rank_record`, `update_rank_record`, `delete_rank_record` |
-    | Service Records | `view_any_service_record`, `view_service_record`, `create_service_record`, `update_service_record`, `delete_service_record` |
-    | Training Records | `view_any_training_record`, `view_training_record`, `create_training_record`, `update_training_record`, `delete_training_record` |
-    | Combat Records | `view_any_combat_record`, `view_combat_record`, `create_combat_record`, `update_combat_record`, `delete_combat_record` |
-    | Qualification Records | `view_any_qualification_record`, `view_qualification_record`, `create_qualification_record`, `update_qualification_record`, `delete_qualification_record` |
-  </Tab>
-
-  <Tab title="Organization">
-    | Resource | Permissions |
-    |----------|-------------|
-    | Groups | `view_any_group`, `view_group`, `create_group`, `update_group`, `delete_group` |
-    | Units | `view_any_unit`, `view_unit`, `create_unit`, `update_unit`, `delete_unit` |
-    | Positions | `view_any_position`, `view_position`, `create_position`, `update_position`, `delete_position` |
-    | Ranks | `view_any_rank`, `view_rank`, `create_rank`, `update_rank`, `delete_rank` |
-    | Specialties | `view_any_specialty`, `view_specialty`, `create_specialty`, `update_specialty`, `delete_specialty` |
-    | Statuses | `view_any_status`, `view_status`, `create_status`, `update_status`, `delete_status` |
-    | Slots | `view_any_slot`, `view_slot`, `create_slot`, `update_slot`, `delete_slot` |
-  </Tab>
-
-  <Tab title="Content">
-    | Resource | Permissions |
-    |----------|-------------|
-    | Announcements | `view_any_announcement`, `view_announcement`, `create_announcement`, `update_announcement`, `delete_announcement` |
-    | Documents | `view_any_document`, `view_document`, `create_document`, `update_document`, `delete_document` |
-    | Forms | `view_any_form`, `view_form`, `create_form`, `update_form`, `delete_form` |
-    | Submissions | `view_any_submission`, `view_submission`, `create_submission`, `update_submission`, `delete_submission` |
-    | Awards | `view_any_award`, `view_award`, `create_award`, `update_award`, `delete_award` |
-    | Qualifications | `view_any_qualification`, `view_qualification`, `create_qualification`, `update_qualification`, `delete_qualification` |
-  </Tab>
-
-  <Tab title="Calendars">
-    | Resource | Permissions |
-    |----------|-------------|
-    | Calendars | `view_any_calendar`, `view_calendar`, `create_calendar`, `update_calendar`, `delete_calendar` |
-    | Events | `view_any_event`, `view_event`, `create_event`, `update_event`, `delete_event` |
-  </Tab>
-
-  <Tab title="System">
-    | Resource | Permissions |
-    |----------|-------------|
-    | Roles | `view_any_role`, `view_role`, `create_role`, `update_role`, `delete_role` |
-    | Categories | `view_any_category`, `view_category`, `create_category`, `update_category`, `delete_category` |
-    | Fields | `view_any_field`, `view_field`, `create_field`, `update_field`, `delete_field` |
-  </Tab>
-</Tabs>
-
-## Best Practices
-
-### Role Design
-
-- **Use descriptive names** — "Recruiter" is better than "Role 1"
-- **Follow least privilege** — Only grant permissions users actually need
-- **Create role hierarchies** — Build roles that progressively add permissions (Member → NCO → Officer → Admin)
-- **Document your roles** — Keep notes on what each role is intended for
-
-### User Management
-
-- **Assign multiple roles** — Combine roles for users with multiple responsibilities
-- **Review periodically** — Audit user roles regularly to ensure they're still appropriate
-- **Use default roles** — Configure defaults to ensure new users have basic access
-
-### Security
-
-- **Limit Admin access** — Only trusted users should have the Admin role
-- **Separate duties** — Different people should manage users vs. manage roles when possible
-- **Audit changes** — Review the activity log for permission-related changes
+<Warning>
+  Deleting a role takes its permissions away from every member who holds it, immediately. Make sure
+  those members have another role that gives them the access they still need.
+</Warning>
 
 ## Troubleshooting
 
-### User Can't Access A Feature
+### A Member Cannot See a Page or Action
 
-1. Check which roles the user has assigned
-2. Verify the role includes the required permission
-3. Ensure the user has refreshed their browser after role changes
+1. Check the member's **Roles** section to see which roles they hold.
+2. Check those roles for the permission the page or action needs. A list needs **View Any**, and its actions need **Create**, **Update**, or **Delete**.
+3. For a page that embeds a widget, check the widget permission too.
+4. Have the member reload the page.
 
-### Permission Changes Not Taking Effect
+### A Member Can See More Than Expected
 
-1. Have the user log out and log back in
-2. Clear the application cache if using Redis or file caching
-3. Verify the role was saved correctly
-
-### Can't Delete A Role
-
-- The Admin role cannot be deleted
-- Roles with users assigned cannot be deleted — remove users first
-- Ensure you have the `delete_role` permission
+Permissions add up across roles. Check every role the member holds, the default roles in **Settings** > **Permissions**, and whether the member holds the **Admin** role.

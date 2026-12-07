@@ -1,0 +1,62 @@
+---
+title: "Administration Overview"
+description: "Where PERSCOM's administrative tools live and who can use them."
+---
+
+Administration covers the settings that shape how your whole organization works in PERSCOM: who
+can join, what members see, which notifications go out by default, and how you get your data out.
+This page explains where those tools live and who can reach them.
+
+## Who Can Administer PERSCOM
+
+Your organization's **Admin** role is PERSCOM's full-access role. Members with it can use every
+feature, including every page under **Settings** and **Billing**. The person who registers the
+organization receives this role.
+
+Most other administrative tools, such as the API, webhook, and automation logs, are controlled by
+ordinary permissions, so you can delegate them to a custom role without handing over full access.
+See [Roles & Permissions](/guides/roles-permissions).
+
+<Note>
+  The pages under **Settings** are available only to members with the **Admin** role. Granting
+  individual permissions to another role does not open them.
+</Note>
+
+## Where Administrative Tools Live
+
+Administrative tools are grouped under **Admin** in the sidebar.
+
+| Sidebar Item     | What You Do There                                                        |
+| ---------------- | ------------------------------------------------------------------------ |
+| **Settings**     | Configure your organization, members, notifications, and data            |
+| **Integrations** | Manage API keys, OAuth apps, webhooks, and connected services, with logs |
+| **Automations**  | Build automations and review their logs                                  |
+
+### Settings Pages
+
+The **Settings** area has its own navigation, grouped into three sections.
+
+| Section          | Pages                                                                              |
+| ---------------- | ---------------------------------------------------------------------------------- |
+| **General**      | Organization, Builder, Dashboard, Notifications, Billing, and Backups              |
+| **Users**        | Registration, Permissions, and Roles                                               |
+| **Data & Files** | Field Defaults                                                                     |
+
+Every page and field is described in the [Settings Reference](/guides/administration/settings).
+
+## Common Administrative Tasks
+
+<CardGroup cols={2}>
+  <Card title="Control Who Can Join" icon="user-plus" href="/guides/administration/registration-and-access">
+    Open or close self-registration, require approval, and require multi-factor authentication.
+  </Card>
+  <Card title="Set Record Notification Defaults" icon="bell" href="/guides/administration/record-notifications">
+    Choose who else is notified when a record is created.
+  </Card>
+  <Card title="Export Data and Download Backups" icon="download" href="/guides/administration/exports-and-backups">
+    Export records to a spreadsheet or download a database backup.
+  </Card>
+  <Card title="Review Logs" icon="list" href="/guides/administration/logs">
+    Inspect API requests, webhook deliveries, and automation runs.
+  </Card>
+</CardGroup>

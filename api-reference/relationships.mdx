@@ -1,0 +1,154 @@
+---
+title: 'Relationships'
+description: 'Work with related records through their parent: list and create them, link and unlink existing records, and move records between parents.'
+---
+
+Many records are related to others: a user has award records, a category holds awards, and a group
+holds units. The API reaches related records through their parent, with paths such as
+`/v2/users/{user}/award-records` and `/v2/categories/{category}/awards`.
+
+Most relationship endpoints support the usual list, search, get, create, update, delete, and
+batch operations, limited to records related to that parent. A few, such as a user's rank or a
+newsfeed item's likes, support fewer. Some relationships add endpoints for
+linking existing records, described below. Each endpoint's page lists exactly which operations it
+supports.
+
+## Linked Records
+
+Some records can be linked to many parents at once. An award can sit in several categories, and a
+unit can belong to several groups. For these relationships, link and unlink existing records
+without creating or deleting them.
+
+| Method   | Path                                             | Action                                                  |
+| -------- | ------------------------------------------------ | ------------------------------------------------------- |
+| `POST`   | `/v2/categories/{category}/awards/attach`        | Link records                                            |
+| `DELETE` | `/v2/categories/{category}/awards/detach`        | Unlink records                                          |
+| `PATCH`  | `/v2/categories/{category}/awards/sync`          | Make the linked records exactly the ones you send       |
+| `PATCH`  | `/v2/categories/{category}/awards/toggle`        | Link the records that are unlinked, and unlink the rest |
+| `PATCH`  | `/v2/categories/{category}/awards/{award}/pivot` | Update the fields stored with one link                  |
+
+### Attach
+
+Link the awards with IDs 1 and 2 to category 5:
+
+```bash
+curl -X POST "https://api.perscom.io/v2/categories/5/awards/attach" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{ "resources": [1, 2] }'
+```
+
+```json
+{ "attached": [1, 2] }
+```
+
+Records that are already linked are left alone. Set `"duplicates": true` to link them again.
+
+### Detach
+
+```bash
+curl -X DELETE "https://api.perscom.io/v2/categories/5/awards/detach" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{ "resources": [2] }'
+```
+
+```json
+{ "detached": [2] }
+```
+
+Detaching only removes the link. The award itself is not deleted.
+
+### Sync
+
+Sync makes the linked records match the list you send: it links the ones that are missing and
+unlinks the ones you leave out.
+
+```bash
+curl -X PATCH "https://api.perscom.io/v2/categories/5/awards/sync" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{ "resources": [1, 3] }'
+```
+
+```json
+{ "attached": [3], "detached": [2], "updated": [] }
+```
+
+Set `"detaching": false` to only add the missing links, keeping every existing link.
+
+### Toggle
+
+Toggle links each record you send that is not linked yet, and unlinks each one that is.
+
+```json
+{ "attached": [4], "detached": [1] }
+```
+
+### Fields Stored With a Link
+
+Some links store extra fields alongside them. To set them when linking, send `resources` as an
+object whose keys are the IDs and whose values are the fields:
+
+```json
+{
+  "resources": {
+    "1": { "order": 1 },
+    "2": { "order": 2 }
+  }
+}
+```
+
+To change the fields on an existing link, send them in `pivot` to the link's `pivot` endpoint:
+
+```bash
+curl -X PATCH "https://api.perscom.io/v2/categories/5/awards/1/pivot" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{ "pivot": { "order": 3 } }'
+```
+
+```json
+{ "updated": [1] }
+```
+
+Each relationship's endpoint page lists the fields it stores, if any. Other fields are ignored.
+
+## Owned Records
+
+Other records belong to exactly one parent. A user's award records, for example, each belong to
+one user. For these relationships, move an existing record to a parent or remove it from its
+parent:
+
+| Method   | Path                                                       | Action                                 |
+| -------- | ---------------------------------------------------------- | -------------------------------------- |
+| `POST`   | `/v2/users/{user}/award-records/associate`                 | Give an existing record to this parent |
+| `DELETE` | `/v2/users/{user}/award-records/{award_record}/dissociate` | Remove a record from this parent       |
+
+Associate the award record with ID 12 to user 3:
+
+```bash
+curl -X POST "https://api.perscom.io/v2/users/3/award-records/associate" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{ "related_key": 12 }'
+```
+
+Both endpoints return the record in `data`.
+
+## Scopes
+
+| Request                              | Scopes Needed                                   |
+| ------------------------------------ | ----------------------------------------------- |
+| Attach, detach, sync, or toggle      | `update` on the parent                          |
+| Update the fields stored with a link | `update` on the linked record                   |
+| Associate                            | `view` on the parent and `update` on the record |
+| Dissociate                           | `update` on the record                          |
+
+For example, attaching awards to a category needs `update:category`. See
+[Authorization](/api-reference/authorization).

@@ -1,85 +1,216 @@
 ---
 title: "OAuth 2.0"
-description: "Enable secure authentication between your applications and PERSCOM."
+description: "Register an OAuth app, request access tokens, and sign members in with OpenID Connect."
 ---
 
-OAuth 2.0 is an industry-standard authorization framework that allows third-party applications to access user data without requiring users to share their passwords. PERSCOM supports OAuth 2.0 and OpenID Connect (OIDC) for secure application integration.
+OAuth 2.0 lets an application call the PERSCOM API without handling a member's password. PERSCOM
+is an OAuth 2.0 authorization server and an OpenID Connect provider, so you can also use it to
+sign members in to your own site.
 
-## Use Cases
+Use OAuth when you need to:
 
-OAuth 2.0 enables you to:
+- Build an application that members sign in to with their PERSCOM account.
+- Call the API on behalf of the signed-in member, limited to what they approve.
+- Give a server its own credentials, without tying them to a member.
+- Add single sign-on (SSO) to another platform.
 
-- Build applications that authenticate users with their PERSCOM credentials
-- Access the PERSCOM API on behalf of users
-- Create single sign-on (SSO) experiences across your services
-- Integrate PERSCOM with third-party platforms
+For a script or integration you run yourself, an [API key](/api-reference/authentication#api-keys)
+is simpler.
 
-## Client Types
+## App Types
 
-PERSCOM supports four OAuth 2.0 grant types. Select the type that matches your application:
+Choose the type that matches how your application runs. You cannot change the type after you
+create the app.
 
-| Type | Use case |
-|------|----------|
-| Regular Web Application | Server-side applications where users are redirected to authorize access. Uses the authorization code grant. |
-| Single Page / Native Application | Client-side applications like SPAs or mobile apps. Uses the implicit grant. |
-| Machine-to-Machine | Server applications that access resources without user involvement. Uses the client credentials grant. |
-| Resource Owner | Trusted applications where users provide credentials directly. Uses the password grant. |
+| Type                                                | Grant Type         | Use For                                                      |
+| --------------------------------------------------- | ------------------ | ------------------------------------------------------------ |
+| Regular Web Application                             | Authorization code | Server-side apps that redirect members to PERSCOM to sign in |
+| Single Page Web Applications or Native Applications | Implicit           | Browser and mobile apps that cannot keep a secret            |
+| Machine-to-Machine                                  | Client credentials | Servers that call the API with no member involved            |
+| Resource Owner                                      | Password           | Trusted apps that collect the member's email and password    |
 
-## Create An OAuth Client
+## Register an App
 
-1. In the sidebar, select **Integrations** > **Clients**.
-2. Select **New client**.
-3. Enter a **Name** to identify the client.
-4. Select the **Type** that matches your application.
-5. For web applications, enter the **Redirect URL** where users return after authorization.
-6. (Optional) Enter a **Description** for the client.
-7. Configure **Scopes** to limit what data the client can access, or select **All scopes** for full access.
-8. Select **Create**.
+<Steps>
+  <Step title="Open OAuth Apps">
+    In the sidebar, select **Integrations**, then **OAuth Apps**.
+  </Step>
+  <Step title="Start a new app">
+    Select **New client**.
+  </Step>
+  <Step title="Describe the app">
+    Enter a **Name**, and optionally a **Description**. Members see both when they are asked to
+    approve the app.
+  </Step>
+  <Step title="Choose the type">
+    Select the **Type** from the table above.
+  </Step>
+  <Step title="Add redirect URLs">
+    For a Regular Web Application or a Single Page Web Application, add each URL PERSCOM may send
+    members back to after they approve the app with **Add Redirect URL**.
+  </Step>
+  <Step title="Choose scopes">
+    Leave **All Scopes** selected, or clear it and pick the **Scopes** the app may request. A token
+    can only hold scopes the app allows. See [Authorization](/api-reference/authorization).
+  </Step>
+  <Step title="Create and save the secret">
+    Select **Create**. PERSCOM shows the **Client Secret** once. Copy it and store it somewhere
+    safe.
+  </Step>
+</Steps>
 
-After creating the client, you receive a **Client ID** and **Client Secret**. Store the client secret securely—it cannot be retrieved later.
+The app's page shows its **Client ID**. If you lose the secret, select **Regenerate Secret** to
+create a new one. The old secret stops working immediately.
 
-> **Important:** Keep your client secret confidential. Never expose it in client-side code or public repositories.
+<Warning>
+  Keep the client secret on your server. Never put it in browser or mobile app code, or in a
+  public repository.
+</Warning>
 
 ## Endpoints
 
-After creating a client, view the **Endpoints** tab to find the URLs for your integration:
+The OAuth endpoints live on your organization's PERSCOM address, not on `api.perscom.io`. Open the
+app and select the **Endpoints** tab to copy the exact URLs. They follow this pattern. The JSON
+Web Key Set is not listed on the tab, but the discovery endpoint links to it:
 
-| Endpoint | Description |
-|----------|-------------|
-| Discovery Endpoint | OpenID Connect discovery document with configuration details |
-| Authorization Endpoint | Redirect users here to begin the authorization flow |
-| Token Endpoint | Exchange authorization codes for access tokens |
-| Logout Endpoint | End user sessions |
-| User Info Endpoint | Retrieve authenticated user information |
+| Endpoint               | Path                                |
+| ---------------------- | ----------------------------------- |
+| Discovery Endpoint     | `/.well-known/openid-configuration` |
+| Authorization Endpoint | `/oauth/authorize`                  |
+| Token Endpoint         | `/oauth/token`                      |
+| User Info Endpoint     | `/oauth/userinfo`                   |
+| Logout Endpoint        | `/oauth/logout`                     |
+| JSON Web Key Set       | `/.well-known/jwks.json`            |
+
+For example, if your organization's address is `https://yourorg.perscom.io`, the token endpoint is
+`https://yourorg.perscom.io/oauth/token`. OpenID Connect libraries can configure themselves from
+the discovery endpoint.
 
 ## Authorization Code Flow
 
-For server-side web applications, use the authorization code flow:
+Use this flow for a Regular Web Application.
 
-1. Redirect users to the **Authorization Endpoint** with your client ID, redirect URI, and requested scopes.
-2. Users authenticate with PERSCOM and approve access.
-3. PERSCOM redirects users back to your redirect URI with an authorization code.
-4. Exchange the authorization code for an access token at the **Token Endpoint**.
-5. Use the access token to make API requests on behalf of the user.
+<Steps>
+  <Step title="Send the member to PERSCOM">
+    Redirect the member's browser to the authorization endpoint:
 
-## Scopes
+    ```
+    https://yourorg.perscom.io/oauth/authorize
+      ?client_id=YOUR_CLIENT_ID
+      &redirect_uri=https://example.com/callback
+      &response_type=code
+      &scope=view:user view:event
+      &state=RANDOM_STRING
+    ```
 
-Scopes limit what data and actions a client can access. When creating a client, you can select specific scopes or grant access to all scopes.
+    Separate scopes with spaces, and URL-encode the query string. Store `state` and check it when
+    the member returns.
+  </Step>
+  <Step title="The member approves the app">
+    The member signs in to PERSCOM if needed and approves the scopes. PERSCOM redirects back to
+    your `redirect_uri` with `code` and `state` in the query string.
+  </Step>
+  <Step title="Exchange the code for a token">
+    From your server, post the code to the token endpoint:
 
-Common scopes include:
+    ```bash
+    curl -X POST "https://yourorg.perscom.io/oauth/token" \
+      -H "Accept: application/json" \
+      -d grant_type=authorization_code \
+      -d client_id=YOUR_CLIENT_ID \
+      -d client_secret=YOUR_CLIENT_SECRET \
+      -d redirect_uri=https://example.com/callback \
+      -d code=CODE_FROM_PERSCOM
+    ```
 
-- `view:users` - Read user data
-- `create:users` - Create new users
-- `update:users` - Modify user data
-- `delete:users` - Remove users
+    The response holds an `access_token`, a `refresh_token`, and `expires_in`, the token's
+    lifetime in seconds. When you request the `openid` scope, it also holds an `id_token`.
+  </Step>
+  <Step title="Call the API">
+    Send the access token as a Bearer token:
 
-For a complete list of available scopes, see the scope selector when creating or editing a client.
+    ```bash
+    curl "https://api.perscom.io/v2/me" \
+      -H "Authorization: Bearer ACCESS_TOKEN" \
+      -H "Accept: application/json"
+    ```
+  </Step>
+</Steps>
+
+### Refresh a Token
+
+Before an access token expires, exchange the refresh token for a new one:
+
+```bash
+curl -X POST "https://yourorg.perscom.io/oauth/token" \
+  -H "Accept: application/json" \
+  -d grant_type=refresh_token \
+  -d client_id=YOUR_CLIENT_ID \
+  -d client_secret=YOUR_CLIENT_SECRET \
+  -d refresh_token=REFRESH_TOKEN
+```
+
+## Client Credentials Flow
+
+Use this flow for a Machine-to-Machine app. The token belongs to the app, not to a member, so it
+can do exactly what the app's scopes allow.
+
+```bash
+curl -X POST "https://yourorg.perscom.io/oauth/token" \
+  -H "Accept: application/json" \
+  -d grant_type=client_credentials \
+  -d client_id=YOUR_CLIENT_ID \
+  -d client_secret=YOUR_CLIENT_SECRET \
+  -d "scope=view:user view:rank"
+```
+
+A client credentials token does not say which organization it belongs to, so every API request
+made with it must also send your PERSCOM ID in the `X-Perscom-Id` header:
+
+```bash
+curl "https://api.perscom.io/v2/users" \
+  -H "Authorization: Bearer ACCESS_TOKEN" \
+  -H "X-Perscom-Id: YOUR_PERSCOM_ID" \
+  -H "Accept: application/json"
+```
+
+## Implicit and Password Flows
+
+- **Implicit**: redirect to the authorization endpoint with `response_type=token`. PERSCOM returns
+  the access token in the URL fragment of your redirect URL. Use it only when your app cannot keep
+  a secret.
+- **Password**: post `grant_type=password` with `client_id`, `client_secret`, `username` (the
+  member's email address), `password`, and `scope` to the token endpoint. Use it only for apps you
+  fully trust.
+
+## Sign Members In With OpenID Connect
+
+Add the `openid` scope to an authorization request to receive an ID token that says who the member
+is. Add `profile`, `email`, or both to include more about them. The ID token is signed with
+`RS256`; verify it with the keys from the JSON Web Key Set endpoint.
+
+| Claim                | Scope     | Contains                                    |
+| -------------------- | --------- | ------------------------------------------- |
+| `sub`                | `openid`  | The member's ID                             |
+| `email`              | `email`   | The member's email address                  |
+| `email_verified`     | `email`   | Whether the member has verified their email |
+| `name`               | `profile` | The member's name                           |
+| `preferred_username` | `profile` | The member's email address                  |
+| `picture`            | `profile` | The URL of the member's profile photo       |
+| `phone_number`       | `profile` | The member's phone number                   |
+| `profile`            | `profile` | The URL of the member's profile             |
+| `roles`              | `profile` | The names of the member's roles             |
+| `tenant`             | `profile` | Your organization's PERSCOM ID              |
+| `locale`             | `profile` | The member's language                       |
+| `zoneinfo`           | `profile` | The member's time zone                      |
+| `updated_at`         | `profile` | When the member's account last changed      |
+
+To read the same details later, call the user info endpoint with an access token that has the
+`openid` scope. To sign the member out of PERSCOM, send them to the logout endpoint with a
+`post_logout_redirect_uri` to return to.
 
 ## Revoke Access
 
-To revoke a client's access:
-
-1. In the sidebar, select **Integrations** > **Clients**.
-2. Find the client and toggle the **Revoked** switch.
-
-Revoking a client immediately invalidates all access tokens issued to that client.
+To stop an app from calling the API, open **OAuth Apps** and switch on **Revoked** for the app.
+Every token issued to it stops working. Switch it off to restore access, or delete the app to
+remove it permanently.

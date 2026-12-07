@@ -1,0 +1,87 @@
+---
+title: "Dashboard"
+description: "What each card on the PERSCOM dashboard shows, who sees it, and how to control it."
+---
+
+The dashboard is the first page members see after signing in. Its title is your organization's name, and each member is greeted by their first name. Below that, a stack of cards shows what matters to the person signed in: their own service record and schedule for members, and setup and to-do lists for administrators.
+
+## Member Cards
+
+These cards describe the signed-in member and your organization's latest news. The default **User** role sees all of them.
+
+| Card                     | What it shows                                                                                         |
+| ------------------------ | ----------------------------------------------------------------------------------------------------- |
+| Current Rank             | The member's rank and how long they have held it                                                      |
+| Current Assignment       | The member's position and unit, and how long they have been assigned                                  |
+| Ribbon Rack              | The member's awards                                                                                    |
+| Next Promotion           | Progress toward the next rank's requirements, when the next rank has requirements                     |
+| Recent records           | The member's latest rank, assignment, award, qualification, combat, and service records               |
+| Up Next                  | Events in the next 7 days, with the member's RSVP and RSVP buttons                                    |
+| Recent Announcements     | The latest five announcements                                                                         |
+| Recent News              | The latest five newsfeed items                                                                        |
+| Calendar                 | A calendar of upcoming events                                                                         |
+
+Selecting a card's link opens the matching tab of the member's profile, the full calendar, or the full list. Record cards only link to tabs the member is allowed to see, and record types your organization hides from profiles are left out.
+
+### Up Next
+
+**Up Next** features the event happening now, or the next one, with its time, location, link, and who is going. Members can RSVP with **Going**, **Maybe**, or **Can't Go** right from the card, and a **Check In** button appears while check-in is open. The rest of the week is listed by day below.
+
+At the bottom of the card, **Open Calendar** opens the [Calendar](/guides/operations/calendar-events#the-calendar-page) page, and **Subscribe** adds PERSCOM events to the member's own calendar app. See [Calendar Subscriptions and Feeds](/guides/operations/calendar-subscriptions).
+
+### Recent Announcements and Recent News
+
+Select any post to read it in full. **View All Announcements** and **View All News** open the full lists for members who can manage them, and the **RSS** link gives each member a private feed. See [Announcements and Newsfeed](/guides/operations/announcements-newsfeed).
+
+## Administrator Cards
+
+| Card                 | Who sees it                                          | What it shows                                                              |
+| -------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------- |
+| Launch Plan          | Members with the **Admin** role                       | A checklist for getting your organization ready                            |
+| Needs Attention      | Anyone who can act on at least one item              | Counts of items waiting on someone, each linking to where it is handled    |
+| Connect an AI tool   | Members with the **Admin** role                       | How to connect an AI assistant to PERSCOM through MCP                      |
+| Organization info    | Members with the **Admin** role and permission       | Your plan, the PERSCOM version, and **Resume Setup Wizard**                |
+| New users            | Roles with permission                                | New members this month, quarter, and year                                  |
+
+### Launch Plan
+
+The **Launch Plan** checks off each step on its own as your organization completes it:
+
+1. **Build your structure**: ranks, units, and positions exist.
+2. **Complete your profile**: you have a real name, a rank, and a unit.
+3. **Add your first 5 members**: by inviting them or adding them yourself.
+4. **Record a promotion, award or assignment.**
+5. **Choose your PERSCOM URL.**
+6. **Connect Discord or Slack.**
+
+Select **Hide** to dismiss the plan. Hiding it only affects your own dashboard. The plan disappears for everyone once every step is done.
+
+### Needs Attention
+
+Each item shows a count and links to the page where it is handled. Items with nothing waiting are hidden, and each only appears to members who can act on it.
+
+| Item                   | Counts                                                             |
+| ---------------------- | ------------------------------------------------------------------ |
+| Awaiting Approval      | New members waiting for an administrator before they can sign in  |
+| Unread Submissions     | Form submissions nobody has opened yet                             |
+| Eligible for Promotion | Members who meet every requirement for their next rank             |
+| Expiring in 30 Days    | Qualifications and credentials that need renewal soon              |
+| Pending Invitations    | Invitations sent but not yet accepted                              |
+
+The promotion count can take up to ten minutes to catch up after a promotion.
+
+### Connect an AI Tool
+
+This card, headed **Ask Your AI About Your Personnel**, shows your organization's MCP server address and a command for connecting Claude Code. Dismiss it with the close button; it also goes away once you connect an AI tool. See [MCP](/integrations/mcp).
+
+## Control Who Sees Each Card
+
+Most cards are controlled by role permissions named after the widget, such as **view_upcoming_events_widget** for **Up Next**. Remove a permission from a role to hide that card from its members. See [Roles and Permissions](/guides/roles-permissions).
+
+A card's permission only decides whether the card appears. What is inside still follows the member's other permissions: for example, **Up Next** stays empty for a member who cannot view events.
+
+The **Launch Plan**, **Needs Attention**, and **Connect an AI tool** cards decide for themselves, as described above, and are not affected by role permissions.
+
+## The PERSCOM ID
+
+On PERSCOM's hosted service, the **PERSCOM ID** button at the top of the dashboard copies your organization's ID. Support and some integrations ask for it.

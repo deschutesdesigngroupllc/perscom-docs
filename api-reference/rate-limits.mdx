@@ -1,0 +1,58 @@
+---
+title: 'Rate Limits'
+description: 'How many requests you can send, how to see where you stand, and what to do when you hit the limit.'
+---
+
+The API limits how many requests you can send each minute, so one integration cannot slow down
+the service for everyone else. The limit resets every minute.
+
+## Check Your Limit
+
+Every response reports your limit and how much of it is left:
+
+| Header                  | Value                                             |
+| ----------------------- | ------------------------------------------------- |
+| `X-RateLimit-Limit`     | The number of requests allowed per minute         |
+| `X-RateLimit-Remaining` | The number of requests left in the current minute |
+
+```
+HTTP/1.1 200 OK
+X-RateLimit-Limit: 100
+X-RateLimit-Remaining: 87
+```
+
+Read these headers rather than hard-coding a number, since the limit that applies to you is the
+one they report. Requests that PERSCOM cannot tie to a member, such as unauthenticated requests,
+are limited to 100 per minute for each IP address.
+
+## When You Exceed the Limit
+
+Once you use up the limit, the API answers with `429 Too Many Requests` until the minute is over:
+
+```json
+{
+  "error": {
+    "message": "You have exceeded the API rate limit. Please wait a minute before trying again.",
+    "type": "ThrottleRequestsException",
+    "request_id": "550e8400-e29b-41d4-a716-446655440000",
+    "trace_id": "6ba7b810-9dad-11d1-80b4-00c04fd430c8"
+  }
+}
+```
+
+Wait until the next minute begins, then retry. If you retry automatically, wait longer after each
+failed attempt.
+
+## Stay Within the Limit
+
+- **Watch `X-RateLimit-Remaining`** and slow down as it approaches zero.
+- **Request bigger pages.** Raise `limit` to fetch more records per request. See
+  [Pagination](/api-reference/pagination).
+- **Use batch endpoints** to create, update, or delete many records in one request. See
+  [Batch Operations](/api-reference/batch-operations).
+- **Include related records** instead of fetching each one separately. See
+  [Including Related Resources](/api-reference/includes).
+- **Use search** to fetch only the records you need. See
+  [Searching, Filtering, and Sorting](/api-reference/searching-filtering-sorting).
+- **Cache data you read often** in your own application, and use [webhooks](/integrations/webhooks)
+  to learn when it changes instead of polling.

@@ -1,0 +1,90 @@
+---
+title: "Registration and Invitations"
+description: "Decide who can create an account, require approval for new members, track invitations, and require multi-factor authentication."
+---
+
+People join your organization in two ways: they register on their own, or you invite them. This guide covers the settings that control both, the **Invites** page where you track invitations, and the sign-in security setting. To add, invite, or approve individual members, see [Manage Members](/guides/personnel/members).
+
+The settings on this page are under **Settings**, which only members with the **Admin** role can open.
+
+## Open or Close Registration
+
+<Steps>
+  <Step title="Open the settings">
+    Go to **Settings** > **Registration**.
+  </Step>
+  <Step title="Choose who can register">
+    Leave **Enabled** checked to let anyone create an account from your sign-in page, or uncheck it
+    to close registration.
+  </Step>
+  <Step title="Require approval (optional)">
+    Check **Admin Approval Required** to hold every new account until an administrator approves it.
+  </Step>
+  <Step title="Save">
+    Select **Save changes**.
+  </Step>
+</Steps>
+
+| Setting                 | Default   | When on                                                                     |
+| ----------------------- | --------- | --------------------------------------------------------------------------- |
+| Enabled                 | Checked   | Anyone can register by email or with a connected social sign-in provider    |
+| Admin Approval Required | Unchecked | New accounts cannot sign in until approved                                  |
+
+When registration is closed, the sign-in page no longer offers a way to sign up, and new people can only join through an invitation or by being added by an administrator.
+
+### How Approval Works
+
+When **Admin Approval Required** is on, every account created without already being approved is held, including accounts created through the API. The new member is told their account is waiting for approval, and every member with the **Admin** role receives a notification. Approve them from the **Members** list; see [Approve New Members](/guides/personnel/members#approve-new-members).
+
+Members you add yourself with **New member** are approved automatically.
+
+## What New Members Receive
+
+Every new account, however it is created, automatically receives:
+
+- **The default roles and permissions** set in **Settings** > **Permissions** on the **Defaults** tab. New organizations start with the **User** role as the default. See [Roles and Permissions](/guides/roles-permissions#set-default-roles-for-new-members).
+- **The default member custom fields** set in **Settings** > **Field Defaults** on the **Users** tab. See [Custom Fields](/guides/custom-fields#add-fields-to-every-member).
+
+## Track Invitations
+
+Every invitation you send appears on **People** > **Members** > **Invites**. The sidebar shows a badge with the number of pending invitations.
+
+| Column     | What it shows                                                           |
+| ---------- | ----------------------------------------------------------------------- |
+| Email      | Where the invitation was sent                                           |
+| Name       | The invitee's name, when known                                          |
+| Type       | **New Profile** or **Claim Profile**                                    |
+| Status     | **Pending**, **Accepted**, **Expired**, or **Revoked**                  |
+| Profile    | The member profile the invitation created or claims                     |
+| Invited By | Who sent it, or **System**                                              |
+| Sent       | When it was sent                                                        |
+| Expires    | When the link stops working                                             |
+| Accepted   | When it was accepted                                                    |
+
+- **New Profile** invitations let the recipient create a brand new profile. You send these with **Invite** on the **Members** page.
+- **Claim Profile** invitations let the recipient take ownership of a profile you already created. You send these with **Send Invite** on the member's profile, or when adding a member with **Send Them an Invitation** turned on.
+
+Invitation links expire 7 days after they are sent. Use the **Type** and **Status** filters to find invitations that need attention.
+
+### Resend an Invitation
+
+Select **Resend** on the invitation's row and confirm. A new link is emailed and the earlier link stops working. **Resend** is not offered once an invitation is accepted, or for a **Claim Profile** invitation whose profile has already been claimed.
+
+### Revoke an Invitation
+
+Select **Revoke** on a pending invitation and confirm. The link stops working immediately. To remove an invitation from the list entirely, select **Delete**.
+
+Sending and managing invitations requires the invite permissions described in [Roles and Permissions](/guides/roles-permissions).
+
+## Require Multi-Factor Authentication
+
+<Steps>
+  <Step title="Open the settings">
+    Go to **Settings** > **Permissions** and open the **Security** tab.
+  </Step>
+  <Step title="Turn it on">
+    Turn on **Require Multi-Factor Authentication** and select **Save changes**.
+  </Step>
+</Steps>
+
+Once it is on, every member must set up an authenticator app or email code before they can use the dashboard. Members who have not set it up yet are sent to the setup screen the next time they open the dashboard.

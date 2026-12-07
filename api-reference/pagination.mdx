@@ -1,0 +1,154 @@
+---
+title: 'Pagination'
+description: 'Page through list and search results with the page and limit parameters.'
+---
+
+Endpoints that return a list, such as `GET /v2/users` and `POST /v2/users/search`, return one page
+of results at a time. Use the `page` and `limit` query parameters to choose which page you get and
+how big it is.
+
+## Parameters
+
+<ParamField query="page" type="integer" default="1">
+  The page to return, starting at 1.
+</ParamField>
+
+<ParamField query="limit" type="integer" default="15">
+  The number of results per page.
+</ParamField>
+
+```bash
+curl "https://api.perscom.io/v2/users?page=2&limit=50" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Accept: application/json"
+```
+
+Search endpoints take the same parameters in the query string:
+
+```bash
+curl -X POST "https://api.perscom.io/v2/users/search?page=1&limit=50" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{"search": {"value": "Doe"}}'
+```
+
+## Response
+
+A list response has three parts: the results in `data`, links to other pages in `links`, and
+details about the current page in `meta`.
+
+```json
+{
+  "data": [
+    { "id": 16, "name": "Jane Smith" }
+  ],
+  "links": {
+    "first": "https://api.perscom.io/v2/users?page=1",
+    "last": "https://api.perscom.io/v2/users?page=4",
+    "prev": "https://api.perscom.io/v2/users?page=1",
+    "next": "https://api.perscom.io/v2/users?page=3"
+  },
+  "meta": {
+    "current_page": 2,
+    "from": 16,
+    "last_page": 4,
+    "links": [
+      { "url": "https://api.perscom.io/v2/users?page=1", "label": "1", "page": 1, "active": false },
+      { "url": "https://api.perscom.io/v2/users?page=2", "label": "2", "page": 2, "active": true }
+    ],
+    "path": "https://api.perscom.io/v2/users",
+    "per_page": 15,
+    "to": 30,
+    "total": 52
+  }
+}
+```
+
+<ResponseField name="links.next" type="string | null">
+  The URL of the next page, or `null` on the last page. Like every URL in `links` and
+  `meta.links`, it carries only the `page` parameter.
+</ResponseField>
+
+<ResponseField name="links.prev" type="string | null">
+  The URL of the previous page, or `null` on the first page.
+</ResponseField>
+
+<ResponseField name="meta.current_page" type="integer">
+  The page you received.
+</ResponseField>
+
+<ResponseField name="meta.last_page" type="integer">
+  The number of the last page.
+</ResponseField>
+
+<ResponseField name="meta.per_page" type="integer">
+  The number of results per page.
+</ResponseField>
+
+<ResponseField name="meta.total" type="integer">
+  The number of results across all pages.
+</ResponseField>
+
+<ResponseField name="meta.from" type="integer | null">
+  The position of the first result on this page, or `null` when the page is empty.
+</ResponseField>
+
+<ResponseField name="meta.to" type="integer | null">
+  The position of the last result on this page, or `null` when the page is empty.
+</ResponseField>
+
+<ResponseField name="meta.links" type="array">
+  One entry per page link, with `url`, `label`, `page`, and `active`, for building page
+  navigation.
+</ResponseField>
+
+## Fetch Every Page
+
+The URLs in `links` carry only the `page` parameter. They drop `limit`, `include`, and any other
+query parameters you sent, so following `links.next` as-is falls back to 15 results per page and
+can repeat records. Instead, request each page number yourself with the same parameters until you
+pass `meta.last_page`:
+
+<CodeGroup>
+  ```js JavaScript
+  const users = []
+  let page = 1
+  let lastPage = 1
+
+  do {
+    const response = await fetch(`https://api.perscom.io/v2/users?limit=100&page=${page}`, {
+      headers: { Authorization: `Bearer ${apiKey}`, Accept: 'application/json' }
+    })
+    const body = await response.json()
+
+    users.push(...body.data)
+    lastPage = body.meta.last_page
+    page++
+  } while (page <= lastPage)
+  ```
+
+  ```python Python
+  import requests
+
+  headers = {'Authorization': f'Bearer {api_key}', 'Accept': 'application/json'}
+  users = []
+  page = 1
+  last_page = 1
+
+  while page <= last_page:
+      body = requests.get(
+          'https://api.perscom.io/v2/users',
+          headers=headers,
+          params={'limit': 100, 'page': page},
+      ).json()
+      users.extend(body['data'])
+      last_page = body['meta']['last_page']
+      page += 1
+  ```
+</CodeGroup>
+
+<Tip>
+  A larger `limit` means fewer requests, which helps you stay within the
+  [rate limit](/api-reference/rate-limits).
+</Tip>

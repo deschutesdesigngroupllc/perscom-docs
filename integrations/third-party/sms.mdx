@@ -1,0 +1,32 @@
+---
+title: "SMS"
+description: "Send PERSCOM notifications to members' phones as text messages."
+---
+
+PERSCOM can deliver notifications as SMS text messages. Text messages are sent by PERSCOM's own messaging service, so there is no account to set up: turn SMS on, and members who add a phone number start receiving texts.
+
+## Turn On SMS
+
+You need the **Admin** role.
+
+1. In the sidebar, open **Admin** > **Integrations** and select **Connected Services**.
+2. Select the **SMS** tab and turn on **Enabled**.
+3. Select **Save changes**.
+
+Once SMS is on, **SMS** appears as a channel wherever you choose how a notification is delivered: messages, event notifications, record notifications in **Admin** > **Settings** > **Notifications**, and [automations](/integrations/automations#send-message).
+
+## Members' Phone Numbers
+
+A member receives texts only if they have a phone number on file. Members add or remove their own number on the **Profile** tab of their profile, under **Phone Number**. Removing the number stops all text messages to that member.
+
+Members without a phone number simply don't receive the SMS copy of a notification; the other channels still deliver it.
+
+## Daily Limit
+
+Each organization can send up to **50** text messages per day. Messages over the limit that day are not sent. The **Daily SMS Limit** on the **SMS** tab shows the limit. To raise it, [contact support](/docs/support).
+
+Because one notification sent to 20 members uses 20 messages, save SMS for urgent notifications and use email or dashboard notifications for everything else.
+
+## Message Format
+
+Text messages are plain text. Formatting in the notification is removed, and the text is shortened to 255 characters.

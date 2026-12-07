@@ -1,0 +1,152 @@
+---
+title: 'Errors'
+description: 'The shape of an error response, what each status code means, and how to fix it.'
+---
+
+The API uses standard HTTP status codes. A `2xx` status means the request succeeded. Any other
+status means it failed, and the body explains why.
+
+## Error Response
+
+Every error response has the same shape, an `error` object:
+
+```json
+{
+  "error": {
+    "message": "The requested resource or endpoint could not be found.",
+    "type": "NotFoundHttpException",
+    "request_id": "550e8400-e29b-41d4-a716-446655440000",
+    "trace_id": "6ba7b810-9dad-11d1-80b4-00c04fd430c8"
+  }
+}
+```
+
+<ResponseField name="error.message" type="string" required>
+  A description of what went wrong.
+</ResponseField>
+
+<ResponseField name="error.type" type="string" required>
+  The name of the error. Use the status code, not this value, to decide how to handle an error.
+</ResponseField>
+
+<ResponseField name="error.errors" type="object">
+  Only on `422` responses: each invalid field with the list of rules it failed.
+</ResponseField>
+
+<ResponseField name="error.request_id" type="string" required>
+  A unique ID for the request. The same value is in the `X-Perscom-Request-Id` response header.
+</ResponseField>
+
+<ResponseField name="error.trace_id" type="string" required>
+  An ID that traces the request across PERSCOM's services. The same value is in the
+  `X-Perscom-Trace-Id` response header.
+</ResponseField>
+
+<Tip>
+  Include the `request_id` and `trace_id` when you contact support about a failed request.
+</Tip>
+
+## Status Codes
+
+| Status | Meaning               | Common Cause                                            |
+| ------ | --------------------- | ------------------------------------------------------- |
+| `200`  | OK                    | The request succeeded                                   |
+| `201`  | Created               | The record was created                                  |
+| `400`  | Bad Request           | The API version in the path is not valid                |
+| `401`  | Unauthorized          | The credential is missing, invalid, expired, or revoked |
+| `402`  | Payment Required      | Your organization has no active subscription or trial   |
+| `403`  | Forbidden             | The credential lacks the scope the request needs        |
+| `404`  | Not Found             | The record or endpoint does not exist                   |
+| `405`  | Method Not Allowed    | The endpoint does not accept that HTTP method           |
+| `422`  | Unprocessable Entity  | The request body or parameters are not valid            |
+| `429`  | Too Many Requests     | You have sent too many requests in the last minute      |
+| `500`  | Internal Server Error | Something went wrong on PERSCOM's side                  |
+| `503`  | Service Unavailable   | The API is down for maintenance                         |
+
+### 400 Bad Request
+
+The version in the path is not one the API offers. The message lists the valid versions:
+
+```json
+{
+  "error": {
+    "message": "The provided API version is not valid. The currently available versions are: v1, v2",
+    "type": "HttpException",
+    "request_id": "550e8400-e29b-41d4-a716-446655440000",
+    "trace_id": "6ba7b810-9dad-11d1-80b4-00c04fd430c8"
+  }
+}
+```
+
+See [Versioning](/api-reference/versioning).
+
+### 401 Unauthorized
+
+PERSCOM could not authenticate the request. Check that:
+
+- The `Authorization` header is present and starts with `Bearer `.
+- The API key has not expired or been deleted, and the token has not expired or been revoked.
+- Requests made with a machine-to-machine OAuth token send the `X-Perscom-Id` header.
+- The member the credential belongs to has been approved by an administrator.
+
+See [Authentication](/api-reference/authentication).
+
+### 402 Payment Required
+
+Your organization's subscription or trial has ended. An administrator can renew it from PERSCOM.
+Requests succeed again as soon as the subscription is active.
+
+### 403 Forbidden
+
+The credential is valid but lacks the scope the endpoint needs. See
+[Authorization](/api-reference/authorization) to find the scope and add it.
+
+### 404 Not Found
+
+The record does not exist, or the path is wrong. Check the ID and the spelling of the path, which
+uses hyphens, such as `/v2/award-records`.
+
+### 422 Unprocessable Entity
+
+The request failed validation. `message` summarizes the first problem, and `errors` lists every
+field that failed, with each rule it broke:
+
+```json
+{
+  "error": {
+    "message": "The name field is required. (and 1 more error)",
+    "type": "ValidationException",
+    "errors": {
+      "name": ["The name field is required."],
+      "email": ["The email field must be a valid email address."]
+    },
+    "request_id": "550e8400-e29b-41d4-a716-446655440000",
+    "trace_id": "6ba7b810-9dad-11d1-80b4-00c04fd430c8"
+  }
+}
+```
+
+Fix the fields named in `errors` and send the request again. Searches also return `422` for a
+field, operator, scope, or relation the endpoint does not accept.
+
+### 429 Too Many Requests
+
+You have used up the rate limit for the current minute. Wait, then retry. See
+[Rate Limits](/api-reference/rate-limits).
+
+### 500 Internal Server Error
+
+Something went wrong on PERSCOM's side. Retry the request after a short wait. If it keeps failing,
+contact support with the `request_id` and `trace_id`.
+
+### 503 Service Unavailable
+
+The API is down for maintenance. Retry later.
+
+## Retrying Requests
+
+- **Retry** `429`, `500`, and `503`, waiting longer between each attempt.
+- **Do not retry** `400`, `401`, `402`, `403`, `404`, or `422` without changing the request or
+  your credential first. They fail the same way every time.
+- **Before retrying a create**, check whether the first attempt created the record, so you do not
+  create it twice.

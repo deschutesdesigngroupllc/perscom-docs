@@ -1,0 +1,86 @@
+---
+title: "Calendar Subscriptions and Feeds"
+description: "Subscribe to PERSCOM events from Google Calendar, Apple Calendar, or Outlook, add a single event to your calendar, and follow announcements and news in a feed reader."
+---
+
+Members can see PERSCOM events in the calendar app they already use, and follow announcements and news in any RSS reader. Each member gets their own private links, so a feed only ever shows what that member is allowed to see.
+
+## Subscribe to the Calendar
+
+A subscription keeps your calendar app in step with PERSCOM: new events appear, changed events update, and cancelled dates disappear on their own.
+
+<Steps>
+  <Step title="Open the subscription window">
+    On the **Calendar** page, select **Subscribe**. You can also select **Subscribe** at the bottom of the **Up Next** widget on your dashboard.
+  </Step>
+  <Step title="Choose what to subscribe to">
+    Under **Calendar**, keep **All my events** for every event you can view, or choose one calendar.
+  </Step>
+  <Step title="Add it to your calendar app">
+    <Tabs>
+      <Tab title="Google Calendar">
+        Select **Google**. Google Calendar opens and asks you to confirm the new calendar.
+      </Tab>
+      <Tab title="Apple Calendar">
+        Select **Apple** on the device you want to subscribe from. On a phone, you can also scan the QR code with your camera.
+      </Tab>
+      <Tab title="Outlook">
+        Select **Outlook**. Outlook on the web opens with the subscription filled in.
+      </Tab>
+      <Tab title="Any other app">
+        Select **Copy** beside **Subscription Link** and paste the link into any calendar app that can subscribe to a calendar by URL.
+      </Tab>
+    </Tabs>
+  </Step>
+</Steps>
+
+What the feed includes:
+
+- Every event you can view on the chosen calendars, filtered by your permissions.
+- One-time events that ended in the last 90 days or later, and repeating events whose series has not ended.
+- Repeating events as a single repeating entry. Cancelled dates are removed, and a date with its own notes or end time appears with those changes.
+- The event's link, or a link back to the event in PERSCOM, and its description as plain text.
+
+Calendar apps decide how often they check a subscription for changes. Google Calendar in particular can take several hours to show an update.
+
+<Warning>
+  Keep your subscription link private. Anyone with the link can see the events in it without signing in.
+</Warning>
+
+## Add a Single Event
+
+To add one event without subscribing, open the event and select **Add to Calendar**:
+
+- **Download .ics** downloads the event as a calendar file that any calendar app can import.
+- **Google Calendar** opens a new Google Calendar event with the details filled in.
+
+For a repeating event, both options add the date currently selected on the event page.
+
+## Follow Announcements and News in a Feed Reader
+
+The **Recent Announcements** and **Recent News** dashboard widgets each have an **RSS** link. Copy it into any feed reader to follow the latest 25 announcements or newsfeed items. Feed items link back to your PERSCOM dashboard.
+
+You only see the **RSS** link for content your role can view.
+
+## Reset Your Links
+
+If a link was shared by mistake, reset it:
+
+1. On the **Calendar** page, select **Subscribe**.
+2. Select **Reset Link**, then confirm.
+
+Resetting replaces your private token. **Every** calendar subscription and RSS link you have stops working at once, and you need to subscribe again with the new links. Other members' links are not affected.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="My calendar app shows an error or no events">
+    The link may have been reset, or your role may no longer allow you to view events. Open **Subscribe** again and use the current link.
+  </Accordion>
+  <Accordion title="An event changed in PERSCOM but not in my calendar">
+    Your calendar app has not refreshed yet. Most apps let you refresh a subscribed calendar by hand; Google Calendar refreshes on its own schedule.
+  </Accordion>
+  <Accordion title="Times are off by an hour">
+    Repeating events are published in your organization's time zone so they keep the same local time across daylight saving changes. Check that your calendar app's time zone is set correctly.
+  </Accordion>
+</AccordionGroup>

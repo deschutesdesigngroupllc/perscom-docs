@@ -1,0 +1,101 @@
+---
+title: 'Including Related Resources'
+description: "Load related records, such as a user's rank and unit, in the same request with the include parameter."
+---
+
+By default, a response holds only the requested record's own fields. A user, for example, comes
+back with `rank_id` but not the rank itself. Add the `include` query parameter to load related
+records in the same request, instead of making one request per related record.
+
+## Include Related Records
+
+Pass a comma-separated list of relations:
+
+```bash
+curl "https://api.perscom.io/v2/users/1?include=rank,unit,position" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Accept: application/json"
+```
+
+Each included relation appears as a field on the record. A relation to one record is an object,
+and a relation to many records is an array:
+
+```json
+{
+  "data": {
+    "id": 1,
+    "name": "John Doe",
+    "rank_id": 4,
+    "rank": { "id": 4, "name": "Sergeant", "abbreviation": "SGT" },
+    "unit": { "id": 2, "name": "Alpha Company" },
+    "position": { "id": 7, "name": "Squad Leader" }
+  }
+}
+```
+
+`include` works on list, get, create, update, delete, and search endpoints.
+
+<ParamField query="include" type="string">
+  A comma-separated list of relations to load, such as `rank,unit`. Each endpoint lists the
+  relations it accepts.
+</ParamField>
+
+## Include Nested Relations
+
+Use dot notation to load a relation of a relation. For example, `award_records.award` loads each
+of a user's award records together with the award it was for:
+
+```
+GET /v2/users/1?include=award_records,award_records.award
+```
+
+An endpoint lists the nested relations it accepts. An entry ending in `.*`, such as `rank.*`,
+means any relation of that record can be included.
+
+## Include Related Records in a Search
+
+A [search](/api-reference/searching-filtering-sorting) can include relations in the request body
+instead of the query string, using `includes`:
+
+```json
+{
+  "includes": [
+    { "relation": "rank" },
+    { "relation": "unit" }
+  ]
+}
+```
+
+<ParamField body="includes[].relation" type="string" required>
+  The relation to load.
+</ParamField>
+
+<ParamField body="includes[].filters" type="array">
+  Filters that limit which related records are loaded. They work like
+  [search filters](/api-reference/searching-filtering-sorting#filters).
+</ParamField>
+
+### Filter Included Records
+
+Filters on an include limit the related records that come back, without removing the parent
+record from the results. Name each field with the relation first, such as `rank.name`. The field
+must be one the endpoint can filter on.
+
+```json
+{
+  "includes": [
+    {
+      "relation": "rank",
+      "filters": [
+        { "field": "rank.name", "operator": "like", "value": "Sergeant%" }
+      ]
+    }
+  ]
+}
+```
+
+## Errors
+
+Asking for a relation the endpoint does not accept returns `422 Unprocessable Entity`. Check the
+endpoint's list of accepted relations and the spelling, which uses underscores, such as
+`award_records`.

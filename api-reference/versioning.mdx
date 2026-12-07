@@ -1,0 +1,46 @@
+---
+title: 'Versioning'
+description: 'Which API versions are available, how to choose one, and how they differ.'
+---
+
+Every API path starts with a version, such as `/v2/users`. The version decides the shape of some
+responses, so an integration keeps working the same way until you choose to move it to a newer
+version.
+
+## Available Versions
+
+| Version | Status  |
+| ------- | ------- |
+| `v2`    | Current |
+| `v1`    | Legacy  |
+
+Use `v2` for new integrations. Both versions offer the same endpoints and accept the same request
+bodies.
+
+A path with any other version fails with `400 Bad Request`, and the message lists the versions you
+can use:
+
+```json
+{
+  "error": {
+    "message": "The provided API version is not valid. The currently available versions are: v1, v2",
+    "type": "HttpException",
+    "request_id": "550e8400-e29b-41d4-a716-446655440000",
+    "trace_id": "6ba7b810-9dad-11d1-80b4-00c04fd430c8"
+  }
+}
+```
+
+## Differences in v1
+
+`v1` returns two extra status fields for older integrations. Wherever a status appears, on its own
+or included in a user, assignment record, or form submission, `v1` adds two fields that both
+repeat the status's `color`:
+
+| Field        | Value                     |
+| ------------ | ------------------------- |
+| `text_color` | The same value as `color` |
+| `bg_color`   | The same value as `color` |
+
+`v2` returns `color` only. To move an integration from `v1` to `v2`, read `color` wherever you
+read `text_color` or `bg_color`, then change the version in your base URL.

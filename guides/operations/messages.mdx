@@ -1,0 +1,76 @@
+---
+title: "Messages"
+description: "Send messages to everyone or to specific members by email, SMS, Discord, Slack, and the dashboard, now, later, or on a repeating schedule."
+---
+
+Messages reach members wherever they are: in their inbox, on their phone, in Discord or Slack, or on their PERSCOM dashboard. Use them for call-ups, schedule changes, and recurring reminders such as a weekly operations brief.
+
+## Send a Message
+
+<Steps>
+  <Step title="Start a new message">
+    In the sidebar, select **Communications** > **Messages**, then select **New message**.
+  </Step>
+  <Step title="Message">
+    Write the message. It supports formatting and links.
+  </Step>
+  <Step title="Channels">
+    Check each channel the message should go out on. Only channels your organization has set up are listed. See [Notification Channels](/guides/operations/notifications).
+  </Step>
+  <Step title="Recipients">
+    Under **Send To**, choose **Everyone**, which shows how many members that is, or **Specific members** and pick them under **Members**.
+  </Step>
+  <Step title="Schedule">
+    Leave **Send At** blank to send now, or set a date and time to send later. To send on a schedule instead, turn on **Repeats**. See [Repeating Messages](#repeating-messages).
+  </Step>
+  <Step title="Create">
+    Select **Create**. A message without a repeat schedule is queued for delivery right away, or held until its **Send At** time.
+  </Step>
+</Steps>
+
+<Tip>
+  To send a message automatically when something happens, such as welcoming a member when they are approved, use [Automations](/integrations/automations) instead.
+</Tip>
+
+## Repeating Messages
+
+Turn on **Repeats** on the **Schedule** step to send the same message on a schedule.
+
+| Field       | Description                                                                                      |
+| ----------- | ------------------------------------------------------------------------------------------------ |
+| Start       | Required. When the schedule begins, and the time of day each message is sent.                    |
+| Interval    | How many units of the frequency pass between messages.                                           |
+| Frequency   | **Day(s)**, **Week(s)**, **Month(s)**, or **Year(s)**.                                           |
+| On          | Weekly: the days of the week. Monthly: the days of the month. Yearly: the months.                |
+| Ends        | **Never**, **On** a date (**End Date**), or **After** a number of messages (**Occurrences**).    |
+
+A summary under the fields describes the pattern in plain words. A repeating message is not sent when you create it; each one goes out at its scheduled time.
+
+## Manage Messages
+
+The **Messages** list shows each message with its channels, when it is set to **Send**, and when it was **Sent**. A blank **Send** time means the message was sent immediately. Filter the list by channel or by **Repeats**, and group it by whether messages repeat.
+
+Each row has **View** and **Delete**. Deleting a repeating message stops its future sends.
+
+## Who Receives What
+
+- **Everyone** means every member in PERSCOM at the time the message is sent.
+- **Dashboard**, **Live**, and **Email** go to each recipient.
+- **SMS** reaches recipients who have a phone number on their profile.
+- **Discord (Private)** reaches recipients who have connected their Discord account.
+- **Discord (Public)** and **Slack** post the message once to your organization's channel, however many recipients you chose.
+
+## Messages Through the API
+
+Messages have create, read, update, delete, and batch endpoints. See [create a message](/api-reference/endpoints/messages/create-message) and [list messages](/api-reference/endpoints/messages/get-a-list-of-messages).
+
+- `message` and `channels` are required.
+- `channels` is an array of channel values: `broadcast` (Live), `database` (Dashboard), `discord_private`, `discord_public`, `mail` (Email), `sms`, and `slack`.
+- `recipients` is an array of member IDs. Leave it out to send to everyone.
+- `send_at` schedules the message for later.
+
+<Warning>
+  The API does not currently accept `channels` as an array, and a request that includes `send_at` fails with a server error. Until this is fixed, send messages from PERSCOM, or use an [automation](/integrations/automations) to send them for you.
+</Warning>
+
+Message changes are available as [webhooks](/integrations/webhooks) and [automation](/integrations/automations) triggers: `message.created`, `message.updated`, and `message.deleted`.

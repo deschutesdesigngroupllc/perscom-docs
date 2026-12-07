@@ -1,0 +1,106 @@
+---
+title: "Registration and Access"
+description: "Control who can create an account, approve new members, set default roles, and require multi-factor authentication."
+---
+
+These settings decide how people get into your organization and what they can do on their first
+sign-in. You need the **Admin** role to change them.
+
+## Open or Close Self-Registration
+
+By default, anyone with your PERSCOM address can create their own account, with an email and
+password or through any social sign-in your organization offers.
+
+<Steps>
+  <Step title="Open Registration">
+    Go to **Settings** > **Registration**.
+  </Step>
+  <Step title="Change Enabled">
+    Uncheck **Enabled** to stop people from creating their own accounts. Check it to allow them
+    again.
+  </Step>
+  <Step title="Save">
+    Select **Save**.
+  </Step>
+</Steps>
+
+When registration is closed, the registration page is no longer available and the sign-in page no
+longer offers to create an account. You can still add members yourself or invite them. See
+[Manage Members](/guides/personnel/members).
+
+## Require Approval for New Accounts
+
+Turn on approval when you want to review each person who registers before they can use PERSCOM.
+
+<Steps>
+  <Step title="Turn On Approval">
+    Go to **Settings** > **Registration**, check **Admin Approval Required**, and select **Save**.
+  </Step>
+  <Step title="Review New Registrations">
+    Each new account is held until it is approved. The person sees a page explaining that an
+    administrator must approve their account, and every member with the **Admin** role is
+    notified.
+  </Step>
+  <Step title="Approve the Member">
+    Go to **Members** and select **Approve** on the member's row. They are notified and can sign in
+    right away.
+  </Step>
+</Steps>
+
+Members you add yourself are approved automatically. For finding pending members and approving
+them, see [Approve New Members](/guides/personnel/members#approve-new-members).
+
+<Note>
+  Approval is enforced only while **Admin Approval Required** is on. If you turn it off, members who
+  were never approved can sign in, and so can members whose **Approved** setting was turned off.
+</Note>
+
+While approval is required, API requests made with an unapproved member's credentials are refused
+with a `401 Unauthorized` response.
+
+## Set Default Roles and Permissions
+
+Every new member receives the roles and permissions you choose here, however their account is
+created: through registration, by an administrator, by invitation, or through the API.
+
+<Steps>
+  <Step title="Open Permissions">
+    Go to **Settings** > **Permissions** and open the **Defaults** tab.
+  </Step>
+  <Step title="Choose Defaults">
+    Select one or more **Role(s)**. Optionally, select individual **Permission(s)** to grant on top
+    of the roles.
+  </Step>
+  <Step title="Save">
+    Select **Save**. The defaults apply to members created from now on. Existing members keep their
+    current roles.
+  </Step>
+</Steps>
+
+To create or change roles, see [Roles & Permissions](/guides/roles-permissions).
+
+## Require Multi-Factor Authentication
+
+Multi-factor authentication asks members for a second code when they sign in. Members can always
+turn it on for themselves; this setting makes it mandatory.
+
+<Steps>
+  <Step title="Open Permissions">
+    Go to **Settings** > **Permissions** and open the **Security** tab.
+  </Step>
+  <Step title="Turn It On">
+    Turn on **Require Multi-Factor Authentication** and select **Save**.
+  </Step>
+</Steps>
+
+From then on, a member who has not set up multi-factor authentication must do so before they can
+reach the dashboard. They can choose either method:
+
+- **Authenticator app**: a code from an app such as Google Authenticator or 1Password. Members
+  receive recovery codes they can use if they lose their device.
+- **Email code**: a code sent to the member's email address each time they sign in.
+
+<Tip>
+  Turn on multi-factor authentication for your own account before you require it, so you can
+  confirm the setup works for your members.
+</Tip>

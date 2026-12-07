@@ -1,29 +1,278 @@
 ---
 title: 'Getting Started'
-description: 'Learn how to get started with PERSCOM.'
+description: 'Create your organization, sign in for the first time, build your structure, invite members, and add your first records.'
 ---
 
-Start using PERSCOM with a free 7-day trial. No credit card required.
+This tutorial takes you from signing up to a working roster. It takes about half an hour, and you can
+stop at any point and pick up where you left off: the dashboard keeps a checklist of what is left.
 
-<CardGroup cols={2}>
-  <Card title="Start Free Trial" icon="rocket" href="https://perscom.io/register">
-    Register for a 7-day free trial.
-  </Card>
-  <Card title="View Demo" icon="desktop" href="https://demo.perscom.io">
-    See PERSCOM in action before signing up.
-  </Card>
-</CardGroup>
+You will:
 
-## What To Expect
+1. Register your organization and verify your email.
+2. Set your password and sign in.
+3. Build your structure of ranks, units, and positions.
+4. Complete your own profile.
+5. Invite your members.
+6. Add your first records.
 
-During your trial, you have full access to the platform to explore its features and evaluate how PERSCOM fits your organization's needs.
+<Note>
+  Signing up starts a free trial and does not ask for a credit card. See [Pricing](/docs/pricing) for
+  what happens when the trial ends.
+</Note>
 
-After the 7-day trial period ends, subscribe to a plan to continue using PERSCOM. Visit the [Pricing](/docs/pricing) page to compare subscription options.
+## Register Your Organization
+
+<Steps>
+  <Step title="Open the registration page">
+    Go to [perscom.io/register](https://perscom.io/register).
+  </Step>
+  <Step title="Fill in the form">
+    | Field                 | What to enter                                                       |
+    | --------------------- | ------------------------------------------------------------------- |
+    | Organization          | Your organization's name. Required.                                 |
+    | Type of Organization  | Optional. Choosing a type gives you a starter structure.            |
+    | Your PERSCOM URL      | Optional. The web address your members will use.                    |
+    | Your Name             | Your full name. It becomes the name on your profile. Required.      |
+    | Email Address         | Where PERSCOM sends your verification and sign-in emails. Required. |
+
+    **Type of Organization** offers *Military or milsim unit*, *Fire or EMS department*,
+    *Law enforcement agency*, and *Something else*. The first three start you with a matching set of
+    ranks, units, and positions. *Something else*, or leaving the field empty, starts you with an
+    empty structure and a setup wizard instead.
+
+    **Your PERSCOM URL** is the part before `.perscom.io`. It must be 3 to 63 characters of lowercase
+    letters, numbers, and dashes, and it must start and end with a letter or number. A few names,
+    such as `admin`, `api`, `app`, and `www`, are reserved. Leave it empty to get a random address
+    for now; you can choose one later.
+
+    <Note>
+      An organization name and an email address can each be registered only once. If either is
+      already in use, the form tells you so.
+    </Note>
+  </Step>
+  <Step title="Agree to the policies and submit">
+    Check the box to agree to the Acceptable Use Policy, Cookie Policy, Privacy Policy, and Terms of
+    Service, then select **Create My Organization**.
+  </Step>
+  <Step title="Verify your email">
+    PERSCOM sends an email titled **Please verify your organization registration**. Select
+    **Verify Email Address** within 24 hours.
+
+    If the email does not arrive within a few minutes, check your spam or promotions folder. If the
+    link has expired, submit the registration form again with the same email address to get a new
+    one.
+  </Step>
+</Steps>
+
+After you verify, PERSCOM builds your organization. This usually takes under a minute.
+
+## Set Your Password and Sign In
+
+<Steps>
+  <Step title="Open the welcome email">
+    When your organization is ready, PERSCOM sends an email titled **[Your organization] is ready on
+    PERSCOM**. It shows your PERSCOM URL and the email address you signed up with.
+  </Step>
+  <Step title="Choose a password">
+    Select **Set Your Password**. On the page that opens, confirm your name, enter a password twice,
+    and select **Claim profile**.
+
+    The link works once and expires after 7 days. If it has expired, go to your PERSCOM URL and use
+    **Forgot password** on the sign-in page.
+  </Step>
+  <Step title="Sign in">
+    Sign in at your PERSCOM URL with your email address and new password. Bookmark this address; it
+    is where you and your members will sign in from now on.
+  </Step>
+</Steps>
+
+<Tip>
+  The dashboard shows your organization's **PERSCOM ID** at the top of the page. Have it ready when
+  you contact [support](/docs/support).
+</Tip>
+
+You are signed in as your organization's **Admin**, the role with full access to everything,
+including settings and billing.
+
+## Build Your Structure
+
+Your structure is the set of ranks, groups and units, positions, specialties, statuses, awards, and
+qualifications that every member and record refers to. Read
+[Organization Structure](/guides/organization-structure) to learn how these pieces relate.
+
+What you see first depends on the type you chose when you registered.
+
+<Tabs>
+  <Tab title="You chose a type">
+    Your organization already has a starter structure for that type, and the dashboard shows the
+    **Launch Plan**, a checklist for getting ready for members.
+
+    Review what was created under **Structure** in the sidebar: rename, reorder, or delete anything
+    that does not match your organization, and add what is missing.
+  </Tab>
+  <Tab title="You chose Something else or no type">
+    The **setup wizard** opens the first time you sign in. Work through its steps:
+
+    1. **Describe Your Organization.** Under **Start From**, pick a preset (Fire Service, Law
+       Enforcement, or Military) and select **Use Preset**, or keep **Start Blank**. If AI
+       generation is available for your organization, you can instead write a few sentences about
+       your organization in **Description** and select **Generate Structure** to get a draft.
+    2. **Build Your Structure.** Review and edit the draft across the Ranks, Groups & Units,
+       Positions, Specialties, Statuses, Awards, and Qualifications tabs, or add your own entries.
+       Nothing is created until you finish the wizard.
+    3. **Add Your First Member.** Optionally enter a name and email address and choose a unit,
+       position, rank, and status. Fields you leave empty use the first entry in your structure.
+    4. **Finish.** Select **Complete Setup** to create everything.
+
+    Every step can be skipped. **Skip For Now** closes the wizard, and it opens again the next time
+    you sign in, until your organization has at least one rank, unit, and position. To stop it
+    opening, select **Don't Show This Setup Wizard Again**. Until you complete the wizard, you can
+    reopen it any time with **Resume Setup Wizard** on the dashboard.
+  </Tab>
+</Tabs>
+
+To add more structure later, go to **Settings** > **Builder** (the **Organization Builder**). There
+you can describe what you want to add, import a preset, or edit a proposal by hand, then select
+**Apply Proposal**. Anything that already exists is skipped. **Export Blueprint** downloads your
+current structure.
+
+## Follow the Launch Plan
+
+The **Launch Plan** on your dashboard tracks six steps and ticks each one off on its own as you
+complete it:
+
+| Step                                    | Done when                                                   |
+| --------------------------------------- | ----------------------------------------------------------- |
+| Build your structure                    | At least one rank, one unit, and one position exist         |
+| Complete your profile                   | Your profile has your real name, a rank, and a unit         |
+| Add your first 5 members                | Members plus pending invitations number more than five      |
+| Record a promotion, award or assignment | At least one rank, award, or assignment record exists       |
+| Choose your PERSCOM URL                 | You have set a custom subdomain                             |
+| Connect Discord or Slack                | A Discord server or Slack workspace is connected            |
+
+Each open step links to the page where you complete it. Select **Hide** to remove the Launch Plan
+from your dashboard. It disappears on its own once every step is done.
+
+## Complete Your Profile
+
+<Steps>
+  <Step title="Open your profile">
+    From the Launch Plan, select **Edit Your Profile**, or open **People** > **Members** and select
+    yourself.
+  </Step>
+  <Step title="Add your details">
+    Make sure your name is your real name, then set your rank and unit so you appear on the roster.
+    Save your changes.
+  </Step>
+</Steps>
+
+## Invite Your Members
+
+Before inviting anyone, decide how people should join.
+
+<Warning>
+  New organizations allow anyone with your PERSCOM URL to register their own account. To turn this
+  off, or to require an administrator to approve each new account before it can sign in, go to
+  **Settings** > **Registration** and change **Enabled** and **Admin Approval Required**.
+</Warning>
+
+There are two ways to bring members in.
+
+<Tabs>
+  <Tab title="Invite by email">
+    Use this when members should set up their own accounts.
+
+    1. Go to **People** > **Members** and select **Invite**.
+    2. In **Email Addresses**, enter up to 50 addresses, one per line or separated by commas.
+    3. Select **Send Invitations**.
+
+    Each person gets an email with a link to create their account and profile. Invitations expire
+    after 7 days. Track them under **People** > **Members** > **Invites**, where you can
+    **Resend** an invitation (the old link stops working) or **Revoke** it.
+  </Tab>
+  <Tab title="Add members yourself">
+    Use this when you want to place members on the roster before they sign in.
+
+    1. Go to **People** > **Members** and select **New member**.
+    2. Under **Identity**, enter their name and email. Turn on **Send Them an Invitation** to email
+       them a link to set a password and sign in.
+    3. Under **Placement**, choose their unit (or slot), position, specialty, rank, and status.
+    4. Create the member.
+
+    PERSCOM creates the matching assignment and rank records for you, so the member's history starts
+    on the day you add them. If you skip the invitation, send one later with **Send Invite** on their
+    profile.
+  </Tab>
+</Tabs>
+
+## Add Your First Records
+
+Records build each member's history and drive their time in grade, promotion eligibility, and
+readiness.
+
+<Steps>
+  <Step title="Find the member">
+    Go to **People** > **Members**, then open the member's profile or use the actions on their row.
+  </Step>
+  <Step title="Choose a record type">
+    Open **Add Record** and choose what happened:
+
+    | Action          | Adds                                          |
+    | --------------- | --------------------------------------------- |
+    | Promote         | A rank record                                 |
+    | Award           | An award record                               |
+    | Assign          | An assignment record                          |
+    | Qualify         | A qualification record                        |
+    | Record Training | A training record, on the full training form  |
+    | Record Combat   | A combat record, on the full combat form      |
+    | Record Service  | A service record, on the full service form    |
+  </Step>
+  <Step title="Save the record">
+    Fill in the form and submit it. The record appears on the member's profile, and the member is
+    notified.
+  </Step>
+</Steps>
+
+<Tip>
+  To record the same thing for several members at once, select them in the **Members** table and use
+  the bulk actions.
+</Tip>
+
+## Finish Setting Up
+
+<AccordionGroup>
+  <Accordion title="Choose your PERSCOM URL" icon="globe">
+    Go to **Settings** > **Dashboard** and open the **Domain** tab. Enter a **Subdomain** and save.
+    You are redirected to the new address, and the old subdomain stops working. The fallback URL shown
+    on the same tab always reaches your dashboard, even if you change or reset your subdomain.
+  </Accordion>
+  <Accordion title="Connect Discord or Slack" icon="discord">
+    Go to **Integrations** > **Connected Services** to connect a Discord server or Slack workspace and
+    post promotions, awards, and event reminders where your members already talk. See
+    [Discord](/integrations/third-party/discord).
+  </Accordion>
+  <Accordion title="Set up roles and permissions" icon="shield-halved">
+    New members get the default **User** role. Give leaders more access with roles. See
+    [Roles & Permissions](/guides/roles-permissions).
+  </Accordion>
+  <Accordion title="Subscribe before your trial ends" icon="credit-card">
+    Open **Billing** from your user menu to subscribe. See [Pricing](/docs/pricing).
+  </Accordion>
+</AccordionGroup>
 
 ## Next Steps
 
-1. **Create your account** at [perscom.io/register](https://perscom.io/register)
-2. **Set up your organization** with basic information
-3. **Add personnel** to start managing your team
-4. **Explore features** like records, forms, and calendars
-5. **Configure integrations** if you need to connect external services
+<CardGroup cols={2}>
+  <Card title="Organization Structure" icon="sitemap" href="/guides/organization-structure">
+    Learn how groups, units, positions, and ranks work together.
+  </Card>
+  <Card title="Custom Fields" icon="input-text" href="/guides/custom-fields">
+    Capture extra information on members and records.
+  </Card>
+  <Card title="Forms" icon="rectangle-list" href="/guides/forms">
+    Collect applications, requests, and reports from members.
+  </Card>
+  <Card title="Integrations" icon="plug" href="/integrations/introduction">
+    Connect PERSCOM to your website and other services.
+  </Card>
+</CardGroup>

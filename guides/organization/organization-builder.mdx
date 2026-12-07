@@ -1,0 +1,73 @@
+---
+title: "Organization Builder"
+description: "Load a preset or describe what you need, review the proposed structure, and create it all at once. Export your current structure as a blueprint."
+---
+
+The Organization Builder creates many parts of your structure in one step: ranks, groups and units, positions, specialties, statuses, awards, and qualifications. You start a proposal from a preset or a plain-language description, edit it, and apply it. Nothing is created until you apply.
+
+Only members with the **Admin** role can open it, from **Settings** > **Organization** > **Builder**.
+
+## Build From a Preset
+
+PERSCOM ships with three presets you can start from:
+
+| Preset          | What it sets up                                                                          |
+| --------------- | ---------------------------------------------------------------------------------------- |
+| Fire Service    | A municipal fire department with stations, companies, ranks, certifications, and forms   |
+| Law Enforcement | A police department with divisions, patrol units, ranks, commendations, and certifications |
+| Military        | A special operations style unit with enlisted ranks, detachments, decorations, and schools |
+
+<Steps>
+  <Step title="Load the preset">
+    Open **Import a Preset**, choose a **Preset**, and select **Import Preset**. The preset replaces
+    whatever is in the proposal.
+  </Step>
+  <Step title="Review the proposal">
+    The **Proposal** section has a tab for each part of the structure. Rename, add, or remove
+    anything you want to change. See [Edit the Proposal](#edit-the-proposal).
+  </Step>
+  <Step title="Apply">
+    Select **Apply Proposal** and confirm. PERSCOM creates everything and tells you how many of each
+    item it created.
+  </Step>
+</Steps>
+
+## Describe What You Need
+
+When AI generation is available for your organization, the **Describe What You Need** section lets you ask for additions in plain language.
+
+1. Describe the units, ranks, awards, or other structure you want, for example: "Add a medical platoon with a corpsman specialty and a Combat Medical Badge qualification."
+2. Select **Propose Additions**. The result replaces the current proposal.
+3. Review and edit the proposal, then select **Apply Proposal**.
+
+If AI generation is not available, the page says so. You can still import a preset or fill in the proposal by hand.
+
+## Edit the Proposal
+
+| Tab            | What you can set for each entry                                                   |
+| -------------- | --------------------------------------------------------------------------------- |
+| Ranks          | Name, abbreviation, paygrade, and category, listed from most senior to most junior |
+| Groups & Units | Each group's name and description, and its units with a parent unit and description |
+| Positions      | Name and description                                                              |
+| Specialties    | Name, abbreviation, and description                                               |
+| Statuses       | Name and color                                                                    |
+| Awards         | Name, category, and description                                                   |
+| Qualifications | Name, category, and description                                                   |
+
+A unit's **Parent Unit** can be any unit in the proposal, in any group, or a unit that already exists in your organization.
+
+Presets also carry slots for each unit, credentials, and forms with their fields. These are not shown in the editor, but they are created when you apply the proposal.
+
+## What Happens When You Apply
+
+- **Existing items are skipped.** PERSCOM matches by name, ignoring capitalization, so applying a preset twice does not create duplicates. The summary only counts what was new.
+- **Units are added to their group** and nested under their parent unit.
+- **Slots are added to their unit** with the position and specialty the proposal names. Slots only appear on the roster in [manual roster mode](/guides/organization-structure#roster-modes).
+- **Categories named in the proposal** are created for ranks, awards, and qualifications when they do not exist yet.
+- **Everything is created together.** If any part fails, nothing is created and the page shows what went wrong.
+
+After applying, the proposal is cleared. Adjust anything you created from the usual pages, such as **Structure** > **Ranks** to reorder ranks. See [Units, Groups, and Slots](/guides/organization/units-groups-slots) and [Positions, Ranks, and More](/guides/organization/positions-ranks-awards).
+
+## Export Your Structure
+
+Select **Export Blueprint** at the top of the page to download your current structure as `organization-blueprint.json`. The file lists your ranks, groups and units (with their slots and parent units), positions, specialties, statuses, awards, qualifications, credentials, and forms with their fields. Keep it as a record of your structure or share it with another administrator. The builder does not import blueprint files.

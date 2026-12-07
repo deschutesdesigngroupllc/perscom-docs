@@ -1,0 +1,155 @@
+---
+title: "Calendar and Events"
+description: "Create calendars and events, set up repeating schedules and reminders, and cancel or restore a single date."
+---
+
+Events put operations, training, and meetings on your organization's calendar. Every event belongs to a **calendar**, which groups events by purpose and gives them a color. This guide covers creating and managing both. To collect RSVPs and record who attended, see [RSVPs and Attendance](/guides/operations/rsvp-attendance).
+
+## The Calendar Page
+
+Select **Calendar** in the sidebar to see every event you can view.
+
+- **Layouts.** Switch between **Month**, **Week**, and **Agenda**. PERSCOM remembers the layout you chose. Until you choose one, small screens open on the agenda.
+- **Filters.** Narrow the view to one or more calendars, to **My Events** (events you responded Going or Maybe to, or attended), or to **Open for Registration** (events still accepting RSVPs).
+- **Past events.** In the agenda, select **Show past 30 days** to look back instead of ahead.
+- **Event details.** Select an event to open a summary with its time, your RSVP, and who is going. Select **Open Event** for the full event page.
+
+If you can create events, select **New Event** or drag across a range of days or times to open a quick form with **Name**, **Calendar**, **All Day**, **Starts**, and **Ends**. Select **Create** to save, or **More Options** to continue in the full event form.
+
+## Create a Calendar
+
+Create at least one calendar before adding events.
+
+<Steps>
+  <Step title="Open Calendars">
+    In the sidebar, select **Calendar** > **Calendars**, then select **New calendar**.
+  </Step>
+  <Step title="Fill in the details">
+    | Field       | Description                                                 |
+    | ----------- | ----------------------------------------------------------- |
+    | Name        | The name of the calendar, such as Operations or Training.   |
+    | Description | An optional description.                                    |
+    | Color       | Required. Events on this calendar are shown in this color.  |
+  </Step>
+  <Step title="Save">
+    Select **Create**. The calendar's edit page lists the events that belong to it.
+  </Step>
+</Steps>
+
+## Create an Event
+
+<Steps>
+  <Step title="Open Events">
+    In the sidebar, select **Calendar** > **Events**, then select **New event**.
+  </Step>
+  <Step title="Fill in the basics">
+    Enter the **Name**, choose the **Calendar**, and optionally a **Category**. The **Host** defaults to you. Add a short **Description**, shown in lists and search results, and a full **Briefing**, shown on the event page.
+  </Step>
+  <Step title="Set when and where">
+    Set **Starts** and **Ends**, or turn on **All Day**. Add a **Location** and an optional **URL**, such as a briefing link or voice channel. To make the event repeat, turn on **Repeats**. See [Repeating Events](#repeating-events).
+  </Step>
+  <Step title="Choose registration and reminders">
+    Turn on **Registration Enabled** to let members RSVP, and set a **Deadline** if RSVPs should close early. Turn on **Create Training Records** to give each member marked as attended a training record. Turn on **Reminders Enabled** to remind members who RSVP. See [Reminders](#reminders).
+  </Step>
+  <Step title="Save">
+    Select **Create**. A summary beside the form shows how the event will appear as you fill it in.
+  </Step>
+</Steps>
+
+After you create the event, edit it to add an **Image**, which appears on the event page.
+
+Dates and times in the form use your own time zone, which you set on your profile. If you have not set one, PERSCOM uses the organization's time zone.
+
+### Event Fields
+
+| Field                   | Description                                                                                 |
+| ----------------------- | ------------------------------------------------------------------------------------------- |
+| Name                    | Required. The name of the event.                                                            |
+| Calendar                | Required. The calendar the event belongs to. You can create a calendar from this field.     |
+| Category                | Optional. One category for grouping and filtering events.                                   |
+| Host                    | Required. The member hosting the event.                                                     |
+| Description             | A short summary shown in lists and search results.                                          |
+| Briefing                | The full briefing shown on the event page.                                                  |
+| Image                   | Edit only. An optional image shown on the event page and dashboard.                         |
+| Starts / Ends           | Required. When the event starts and ends. The end cannot be before the start.               |
+| All Day                 | The event has dates but no start and end times.                                             |
+| Repeats                 | The event repeats on a schedule.                                                            |
+| Location                | Where the event takes place.                                                                |
+| URL                     | An optional link. Members see it as **Open Link** on the event page.                        |
+| Registration Enabled    | Members can RSVP to the event.                                                              |
+| Deadline                | Shown with registration. RSVPs close at this date and time. Leave blank for no deadline.    |
+| Create Training Records | Create a training record for each member marked as attended.                                |
+| Reminders Enabled       | Send reminders to members who RSVP. Reveals **Alert** and **Channels**.                     |
+
+## Repeating Events
+
+Turn on **Repeats** to show the schedule fields. The event's **Starts** and **Ends** set the time and length of every date in the series.
+
+| Field        | Description                                                                                         |
+| ------------ | --------------------------------------------------------------------------------------------------- |
+| Interval     | How many units of the frequency pass between dates. `2` with **Week(s)** means every other week.    |
+| Frequency    | **Day(s)**, **Week(s)**, **Month(s)**, or **Year(s)**.                                              |
+| On           | Weekly: the days of the week. Monthly: the days of the month. Yearly: the months.                   |
+| Ends         | **Never**, **On** a date, or **After** a number of dates.                                           |
+| Occurrences  | Shown for **After**. How many dates the series has.                                                 |
+| End Date     | Shown for **On**. The last date the series can fall on.                                             |
+
+Below the fields, PERSCOM describes the pattern in plain words so you can check it before saving.
+
+On the event page, a repeating event shows a date picker so members can move between dates, and each date has its own RSVPs and attendance. In the **Events** list, repeating events show a repeat icon and always appear on the **Upcoming** tab.
+
+### Cancel or Restore a Single Date
+
+To call off one date of a repeating event without changing the rest of the series:
+
+1. Open the **Calendar** page and select the date.
+2. Select **Cancel This Date**.
+3. Optionally enter a **Reason**, which is shared with members in the cancellation notice.
+4. Select **Cancel Date**.
+
+Members who responded Going or Maybe to that date are notified. The notice uses the event's reminder channels, or **Dashboard** and **Email** when the event has none. A cancelled date stays on the calendar marked as cancelled, stops accepting RSVPs and check-ins, and is removed from subscribed calendar apps.
+
+To bring it back, select the cancelled date and choose **Restore This Date**.
+
+Only repeating events have per-date cancellation. To call off a one-time event, edit or delete it.
+
+## Reminders
+
+When **Reminders Enabled** is on, choose:
+
+- **Alert**: one or more of **At time of event**, **15 minutes before**, **1 hour before**, **1 day before**, and **1 week before**.
+- **Channels**: how reminders are delivered. Only channels your organization has set up are offered. See [Notification Channels](/guides/operations/notifications).
+
+Reminders go to members whose response for the upcoming date is **Going** or **Maybe**, so **Registration Enabled** must also be on. Organization-wide channels, **Discord (Public)** and **Slack**, post one reminder to your shared channel instead of one per member.
+
+<Note>
+  PERSCOM currently sends reminders for repeating events only. A one-time event with reminders turned on does not send them. For a one-time event, send a scheduled [message](/guides/operations/messages) instead.
+</Note>
+
+## Manage Events
+
+The **Events** list opens on the **Upcoming** tab; **Past** and **All** show the rest. Past events are dimmed. You can filter by **All Day**, **Calendar**, **Organizer**, and **Repeats**, group by calendar, and save views for each calendar and category.
+
+Each row has **Take Attendance** (for events that have started), **View**, **Edit**, and **Delete**. Select several events to export or delete them together.
+
+### The Event Page
+
+The event page shows the event's image, time, location, and briefing, with:
+
+- **Who's Going**, listing members under **Going**, **Maybe**, and **Can't Go**.
+- **Discussion**, where members with permission to comment can post. See [Comments](/guides/operations/documents-attachments#comments).
+- **Attachments** and **Registrations** tables. The registrations table lists each member's status, when they registered, and when they checked in.
+
+Its header actions are **Open Link** (when the event has a URL), **Add to Calendar**, **Take Attendance**, **Check-In Link**, **Edit**, and **Delete**. See [RSVPs and Attendance](/guides/operations/rsvp-attendance) and [Calendar Subscriptions](/guides/operations/calendar-subscriptions).
+
+## Events Through the API
+
+Calendars and events have full create, read, update, delete, and batch endpoints. See [list events](/api-reference/endpoints/events/get-a-list-of-events), [create an event](/api-reference/endpoints/events/create-event), and [list calendars](/api-reference/endpoints/calendars/get-a-list-of-calendars).
+
+- Creating an event requires `name`, `calendar_id`, `starts`, `ends`, and `all_day`.
+- `notifications_interval` values are `pt0m`, `pt15m`, `pt1h`, `p1d`, and `p1w`, matching the **Alert** options in order.
+- An event created through the API defaults to `registration_enabled` and `notifications_enabled` set to `true`, unlike the form, where both start off.
+- The API does not currently accept arrays for `notifications_interval` and `notifications_channels`, so set reminders in PERSCOM.
+- Add `include=schedule` to read a repeating event's schedule. Repeat schedules, RSVPs, and attendance are managed in PERSCOM, not through the API.
+
+Event changes are available as [webhooks](/integrations/webhooks) and [automation](/integrations/automations) triggers: `event.created`, `event.updated`, `event.deleted`, and the same for calendars.

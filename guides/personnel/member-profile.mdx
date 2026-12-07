@@ -1,0 +1,83 @@
+---
+title: "Member Profiles"
+description: "What a member profile shows, how to control what is visible, and how public service profiles work."
+---
+
+Every member has a profile that brings together their current placement and their full service history. Open a profile by selecting a member on **Members**, on the **Roster**, or through global search.
+
+## Profile Header
+
+The top of the profile shows the member's cover photo, profile photo, name, rank, position, unit, and status, along with:
+
+| Item               | How it is calculated                                                     |
+| ------------------ | ------------------------------------------------------------------------ |
+| Time in Grade      | Since the effective date of their most recent rank record                |
+| Time in Assignment | Since the effective date of their most recent primary assignment record  |
+| Time in Service    | Since the date their profile was created                                 |
+| Last Online        | The last time they were active in PERSCOM                                |
+
+The page subtitle shows the member's paygrade and rank, position, and unit.
+
+## Profile Tabs
+
+| Tab            | What it shows                                                                    |
+| -------------- | -------------------------------------------------------------------------------- |
+| Profile        | Name, email, email verification date, member since, last rank and assignment change |
+| Assignment     | Primary assignment (position, specialty, unit, rank, status, approval) and secondary assignments |
+| Awards         | Every award the member has received                                              |
+| Qualifications | Every qualification the member holds                                             |
+| Credentials    | Every credential the member holds, with its expiration                           |
+| Custom Fields  | Values for your organization's member [custom fields](/guides/custom-fields)     |
+
+Below the tabs, the profile lists the member's records with a tab for each type: **Assignment Records**, **Award Records**, **Combat Records**, **Qualification Records**, **Rank Records**, **Service Records**, and **Training Records**. You only see the record tabs you have permission to view.
+
+## Profile Actions
+
+The buttons at the top of a profile depend on your permissions:
+
+- **Add Record** adds any type of record for the member. See [Records](/guides/personnel/records).
+- **Send Invite** invites the person to claim a profile that has no password yet. See [Manage Members](/guides/personnel/members#send-an-invitation-to-an-existing-profile).
+- **Public Profile** opens the member's public service profile, when one is available.
+- **Email** opens your email app addressed to the member.
+- **Edit** opens the edit form.
+- **More** contains **Archive** and **Delete**. See [Archive a Member](/guides/personnel/members#archive-a-member).
+
+## Hide Fields
+
+You can hide information from member profiles, the members table, and the roster across your organization.
+
+1. Go to **Settings** > **Dashboard** and open the **User Profile** tab.
+2. In **Hidden Fields**, choose the fields to hide. Options include **Email**, **Status**, **Rank**, **Unit**, **Online Status**, each record type, and the time in grade, assignment, and service values.
+3. Select **Save changes**.
+
+Hiding a record type, such as **Combat Records**, removes its tab from every profile.
+
+## Display Name Format
+
+By default, members are shown by their name. To include rank or other details everywhere a member's name appears, set **Display Name Format** in **Settings** > **Dashboard** on the **User Profile** tab.
+
+The format can use these tokens: `{name}`, `{rank.name}`, `{rank.abbreviation}`, `{position.name}`, `{specialty.name}`, `{specialty.abbreviation}`, `{unit.name}`, and `{status.name}`.
+
+For example, `{rank.abbreviation} {name}` displays a member as "SGT Jane Doe".
+
+## Cover Photo Height
+
+**Cover Photo Height** on the same tab sets the height, in pixels, of the cover photo on profiles.
+
+## Public Service Profiles
+
+A public service profile is a shareable page, viewable without signing in, that shows a member's rank, assignment, ribbon rack, awards, and qualifications.
+
+### Turn On Public Profiles
+
+1. Go to **Settings** > **Dashboard** and open the **User Profile** tab.
+2. Turn on **Public Service Profiles**.
+3. Select **Save changes**.
+
+Once turned on, every **approved** member gets a public profile. Fields you hide with **Hidden Fields** stay hidden on public profiles too. Open a member's public profile with the **Public Profile** button on their profile.
+
+Each public profile address includes a random key, so profiles cannot be found by guessing names or numbers.
+
+### Members Can Opt Out
+
+Members can keep their own page private. In their account settings, a member turns on **Hide My Public Service Profile**. Through the API, the same setting is the `hide_public_profile` field on a [user](/api-reference/endpoints/users/update-user).

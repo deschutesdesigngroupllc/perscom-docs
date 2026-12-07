@@ -1,0 +1,199 @@
+---
+title: 'Searching, Filtering, and Sorting'
+description: 'Use search endpoints to find records by text, filter them by field values, apply predefined scopes, and sort the results.'
+---
+
+List endpoints return records in a default order with no conditions. To narrow or reorder a list,
+send a `POST` request to the resource's search endpoint, which is the list path followed by
+`/search`:
+
+```
+POST https://api.perscom.io/v2/users/search
+```
+
+The request body says what to match and how to order it. Every part is optional, and an empty body
+returns the same records as the list endpoint. The response is paginated like any list; see
+[Pagination](/api-reference/pagination).
+
+```bash
+curl -X POST "https://api.perscom.io/v2/users/search" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "search": { "value": "Doe" },
+    "filters": [
+      { "field": "approved", "operator": "=", "value": true },
+      { "field": "rank.name", "operator": "in", "value": ["Sergeant", "Corporal"] }
+    ],
+    "sort": [
+      { "field": "created_at", "direction": "desc" }
+    ]
+  }'
+```
+
+A record must match the search text, the filters, and the scopes together.
+
+<Note>
+  Each endpoint lists the fields it can search, filter, and sort by. Using a field that is not
+  listed returns `422 Unprocessable Entity`.
+</Note>
+
+## Search Text
+
+`search` finds records where any searchable field contains the text, anywhere in the value.
+
+```json
+{
+  "search": {
+    "value": "Doe",
+    "case_sensitive": false
+  }
+}
+```
+
+<ParamField body="search.value" type="string">
+  The text to look for.
+</ParamField>
+
+<ParamField body="search.case_sensitive" type="boolean">
+  Set to `false` to ignore letter case when matching.
+</ParamField>
+
+## Filters
+
+`filters` is a list of conditions on specific fields.
+
+```json
+{
+  "filters": [
+    { "field": "created_at", "operator": ">=", "value": "2024-01-01" },
+    { "type": "or", "field": "status.name", "operator": "=", "value": "Active" }
+  ]
+}
+```
+
+<ParamField body="filters[].field" type="string" required>
+  The field to compare. Use dot notation for a field on a related record, such as `rank.name` or
+  `unit.name`.
+</ParamField>
+
+<ParamField body="filters[].operator" type="string" default="=">
+  How to compare the field with `value`. See the operators below.
+</ParamField>
+
+<ParamField body="filters[].value" type="any">
+  The value to compare against. Use an array with `in`, `not in`, `all in`, and `any in`.
+</ParamField>
+
+<ParamField body="filters[].type" type="string" default="and">
+  How this filter combines with the ones before it: `and` or `or`.
+</ParamField>
+
+<ParamField body="filters[].nested" type="array">
+  A group of filters evaluated together. Use it instead of `field`.
+</ParamField>
+
+### Operators
+
+| Operator             | Matches When the Field                                 |
+| -------------------- | ------------------------------------------------------ |
+| `=`                  | Equals the value                                       |
+| `!=`                 | Does not equal the value                               |
+| `>`, `>=`, `<`, `<=` | Is greater than, at least, less than, or at most       |
+| `like`               | Matches a pattern, where `%` stands for any characters |
+| `not like`           | Does not match a pattern                               |
+| `in`                 | Equals any value in the array                          |
+| `not in`             | Equals none of the values in the array                 |
+| `all in`             | Holds a list that contains every value in the array    |
+| `any in`             | Holds a list that contains at least one value          |
+
+A few details to know:
+
+- **Patterns**: `like` matches the whole value, so add `%` yourself. `"%Doe%"` finds `Doe`
+  anywhere, and `"Doe%"` finds values that start with it.
+- **Dates**: a date with no time, such as `"2024-01-01"`, compares the calendar date only.
+- **Empty values**: include `null` in an `in` array to also match records where the field is
+  empty, such as `{ "field": "unit_id", "operator": "in", "value": [null, 3] }`.
+
+### Combine Filters
+
+Filters combine in order. Each filter's `type` says whether it joins the conditions before it with
+`and` or `or`. To group conditions, like parentheses, put them in `nested`. Groups can be one level
+deep.
+
+This finds approved users who are in unit 3 or unit 4:
+
+```json
+{
+  "filters": [
+    { "field": "approved", "operator": "=", "value": true },
+    {
+      "nested": [
+        { "field": "unit_id", "operator": "=", "value": 3 },
+        { "type": "or", "field": "unit_id", "operator": "=", "value": 4 }
+      ]
+    }
+  ]
+}
+```
+
+## Scopes
+
+Some resources offer predefined filters, called scopes, for common questions that are awkward to
+express as filters. For example, announcements offer `enabled` and `disabled`:
+
+```json
+{
+  "scopes": [
+    { "name": "enabled" }
+  ]
+}
+```
+
+<ParamField body="scopes[].name" type="string" required>
+  The scope to apply. Each endpoint that supports scopes lists them.
+</ParamField>
+
+<ParamField body="scopes[].parameters" type="array">
+  Values to pass to the scope, in order, for scopes that take them.
+</ParamField>
+
+## Sorting
+
+`sort` is a list of fields to order by. The first entry sorts the results, the second breaks ties,
+and so on.
+
+```json
+{
+  "sort": [
+    { "field": "rank.order", "direction": "asc" },
+    { "field": "name", "direction": "asc" }
+  ]
+}
+```
+
+<ParamField body="sort[].field" type="string" required>
+  The field to sort by. Use dot notation for a field on a related record.
+</ParamField>
+
+<ParamField body="sort[].direction" type="string" default="asc">
+  `asc` for ascending or `desc` for descending.
+</ParamField>
+
+## Include Related Records
+
+A search can also include related records, and filter which related records come back. See
+[Including Related Resources](/api-reference/includes#filter-included-records).
+
+## Errors
+
+The API returns `422 Unprocessable Entity` when the body is not valid, for example when:
+
+- A field is not one the endpoint can filter or sort by.
+- An operator or `type` is not one of the values above.
+- A sort `direction` is not `asc` or `desc`.
+- Filters are nested more than one level deep.
+- A scope is not one the endpoint offers.
+
+The `errors` object in the response names each problem. See [Errors](/api-reference/errors).

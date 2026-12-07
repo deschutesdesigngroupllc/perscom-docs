@@ -1,122 +1,321 @@
 ---
 title: "Webhooks"
-description: "Receive real-time notifications when data changes in PERSCOM."
+description: "Send signed HTTP requests to your own systems when members, records, events, and submissions change in PERSCOM."
 ---
 
-Webhooks send HTTP requests to external URLs when events occur in PERSCOM. Use webhooks to integrate with messaging platforms like Slack, Telegram, or Discord, sync data with external databases, or trigger custom workflows in your applications.
+A webhook sends an HTTP request to a URL you choose whenever an event happens in PERSCOM, such as a new award record or an updated member. Use webhooks to post to chat platforms, keep an external database in sync, or start your own workflows.
 
-## Use Cases
+Webhooks fire in two ways:
 
-Webhooks enable you to:
+- **Events**: Select the events a webhook listens for, and PERSCOM sends the changed record every time one of them happens.
+- **Automations**: An [automation](/integrations/automations#send-webhook) with a **Send Webhook** action calls the webhook only when its condition passes, and can send a custom payload.
 
-- Send notifications to Discord or Slack when users are created or updated
-- Sync personnel changes to external databases like Firebase or AWS
-- Trigger custom reporting tools when records change
-- Build real-time dashboards that reflect PERSCOM data
+## Create a Webhook
 
-## Create A Webhook
-
-1. In the sidebar, select **Integrations** > **Webhooks**.
-2. Select **New webhook**.
-3. Enter a **Name** to identify the webhook.
-4. Enter the **URL** that receives webhook requests.
-5. Select the **Method** (`GET` or `POST`).
-6. Enter a **Secret** to sign requests for verification.
-7. Select the **Events** that trigger this webhook.
-8. Select **Create**.
-
-## Request Verification
-
-Each webhook request includes a `Signature` header containing an HMAC signature. Use this signature to verify that requests originate from PERSCOM and haven't been tampered with.
-
-To verify a request:
-
-1. Extract the `Signature` header from the incoming request.
-2. Compute an HMAC-SHA256 hash of the request body using your webhook secret.
-3. Compare your computed signature with the `Signature` header.
+<Steps>
+  <Step title="Open Webhooks">
+    In the sidebar, open **Admin** > **Integrations** and select **Webhooks**, then select **New webhook**.
+  </Step>
+  <Step title="Fill in the details">
+    - **URL**: The address that receives the requests. Use an `https://` URL.
+    - **Description**: An optional note about what the webhook is for.
+    - **Method**: `POST` (recommended) or `GET`.
+    - **Events**: The events that send this webhook. Leave it empty if the webhook is only used by automations.
+    - **Secret**: The key PERSCOM uses to sign each request. A random secret is filled in for you; select the eye icon to reveal and copy it.
+  </Step>
+  <Step title="Save">
+    Select **Create**. To view the secret later, edit the webhook.
+  </Step>
+  <Step title="Send a test">
+    Open the webhook and select **Test Webhook**. Edit the example JSON if you like and select **Send**. PERSCOM delivers it with the event `webhook.test`.
+  </Step>
+</Steps>
 
 ## Events
 
-Webhooks can subscribe to any of the following events:
+Choose any of these events in the webhook's **Events** field.
 
 <Tabs>
   <Tab title="Users">
-    | Event | Description |
-    |-------|-------------|
-    | `user.created` | A new user was created |
-    | `user.updated` | A user was updated |
-    | `user.deleted` | A user was deleted |
+    | Event          | Sent When              |
+    | -------------- | ---------------------- |
+    | `user.created` | A member is created    |
+    | `user.updated` | A member is updated    |
+    | `user.deleted` | A member is deleted    |
   </Tab>
-
   <Tab title="Records">
-    | Event | Description |
-    |-------|-------------|
-    | `assignmentrecord.created` | An assignment record was created |
-    | `assignmentrecord.updated` | An assignment record was updated |
-    | `assignmentrecord.deleted` | An assignment record was deleted |
-    | `awardrecord.created` | An award record was created |
-    | `awardrecord.updated` | An award record was updated |
-    | `awardrecord.deleted` | An award record was deleted |
-    | `combatrecord.created` | A combat record was created |
-    | `combatrecord.updated` | A combat record was updated |
-    | `combatrecord.deleted` | A combat record was deleted |
-    | `qualificationrecord.created` | A qualification record was created |
-    | `qualificationrecord.updated` | A qualification record was updated |
-    | `qualificationrecord.deleted` | A qualification record was deleted |
-    | `rankrecord.created` | A rank record was created |
-    | `rankrecord.updated` | A rank record was updated |
-    | `rankrecord.deleted` | A rank record was deleted |
-    | `servicerecord.created` | A service record was created |
-    | `servicerecord.updated` | A service record was updated |
-    | `servicerecord.deleted` | A service record was deleted |
+    | Event                         | Sent When                                |
+    | ----------------------------- | ---------------------------------------- |
+    | `assignmentrecord.created`    | An assignment record is created          |
+    | `assignmentrecord.updated`    | An assignment record is updated          |
+    | `assignmentrecord.deleted`    | An assignment record is deleted          |
+    | `awardrecord.created`         | An award record is created               |
+    | `awardrecord.updated`         | An award record is updated               |
+    | `awardrecord.deleted`         | An award record is deleted               |
+    | `combatrecord.created`        | A combat record is created               |
+    | `combatrecord.updated`        | A combat record is updated               |
+    | `combatrecord.deleted`        | A combat record is deleted               |
+    | `qualificationrecord.created` | A qualification record is created        |
+    | `qualificationrecord.updated` | A qualification record is updated        |
+    | `qualificationrecord.deleted` | A qualification record is deleted        |
+    | `rankrecord.created`          | A rank record is created                 |
+    | `rankrecord.updated`          | A rank record is updated                 |
+    | `rankrecord.deleted`          | A rank record is deleted                 |
+    | `servicerecord.created`       | A service record is created              |
+    | `servicerecord.updated`       | A service record is updated              |
+    | `servicerecord.deleted`       | A service record is deleted              |
+    | `trainingrecord.created`      | A training record is created             |
+    | `trainingrecord.updated`      | A training record is updated             |
+    | `trainingrecord.deleted`      | A training record is deleted             |
   </Tab>
-
-  <Tab title="Calendars & Events">
-    | Event | Description |
-    |-------|-------------|
-    | `calendar.created` | A calendar was created |
-    | `calendar.updated` | A calendar was updated |
-    | `calendar.deleted` | A calendar was deleted |
-    | `event.created` | An event was created |
-    | `event.updated` | An event was updated |
-    | `event.deleted` | An event was deleted |
+  <Tab title="Calendars and Events">
+    | Event                        | Sent When                                     |
+    | ---------------------------- | --------------------------------------------- |
+    | `calendar.created`           | A calendar is created                         |
+    | `calendar.updated`           | A calendar is updated                         |
+    | `calendar.deleted`           | A calendar is deleted                         |
+    | `event.created`              | An event is created                           |
+    | `event.updated`              | An event is updated                           |
+    | `event.deleted`              | An event is deleted                           |
+    | `eventregistration.attended` | A member's RSVP is marked **Attended**        |
+    | `eventregistration.no_show`  | A member's RSVP is marked **No Show**         |
   </Tab>
-
   <Tab title="Messages">
-    | Event | Description |
-    |-------|-------------|
-    | `message.created` | A message was created |
-    | `message.updated` | A message was updated |
-    | `message.deleted` | A message was deleted |
+    | Event             | Sent When             |
+    | ----------------- | --------------------- |
+    | `message.created` | A message is created  |
+    | `message.updated` | A message is updated  |
+    | `message.deleted` | A message is deleted  |
   </Tab>
-
   <Tab title="Submissions">
-    | Event | Description |
-    |-------|-------------|
-    | `submission.created` | A form submission was created |
-    | `submission.updated` | A form submission was updated |
-    | `submission.deleted` | A form submission was deleted |
+    | Event                | Sent When                       |
+    | -------------------- | ------------------------------- |
+    | `submission.created` | A form submission is created    |
+    | `submission.updated` | A form submission is updated    |
+    | `submission.deleted` | A form submission is deleted    |
   </Tab>
-
   <Tab title="Test">
-    | Event | Description |
-    |-------|-------------|
-    | `webhook.test` | Test event for verifying webhook configuration |
+    | Event          | Sent When                                          |
+    | -------------- | -------------------------------------------------- |
+    | `webhook.test` | You select **Test Webhook** on a webhook's page    |
   </Tab>
 </Tabs>
 
+## Payloads
+
+Every request carries a JSON object with the same envelope.
+
+<ResponseField name="event" type="string">
+  The event that sent the webhook, such as `user.updated`. For an automation, this is the automation's trigger key, such as `user.daily_review`.
+</ResponseField>
+
+<ResponseField name="created" type="string">
+  When PERSCOM sent the webhook, as an ISO 8601 timestamp in UTC.
+</ResponseField>
+
+<ResponseField name="request_id" type="string">
+  A UUID identifying the PERSCOM request that sent the webhook. Quote it to support when reporting a problem.
+</ResponseField>
+
+<ResponseField name="trace_id" type="string">
+  A second UUID used to trace the same request.
+</ResponseField>
+
+<ResponseField name="data" type="object">
+  The record the event is about, with all of its fields. For an automation with a payload template, this is the rendered template. For **Test Webhook**, it is the JSON you entered.
+</ResponseField>
+
+<ResponseField name="changes" type="object | array | null">
+  For `.updated` events, the fields that changed and their **new** values. An empty array for `.created` and `.deleted` events, and `null` for automation templates and test webhooks.
+</ResponseField>
+
+### Example: `user.updated`
+
+The record in `data` is abbreviated.
+
+```json
+{
+  "event": "user.updated",
+  "created": "2026-01-15T14:30:00.000000Z",
+  "request_id": "9b1f4c2e-6a8d-4f1e-9c3a-2d7e5b8a1f60",
+  "trace_id": "0c6d2b7a-31f4-4b9e-8e52-7f1a9d3c6e24",
+  "data": {
+    "id": 42,
+    "name": "Jane Doe",
+    "email": "jane@example.com",
+    "rank_id": 6,
+    "position_id": 3,
+    "specialty_id": 1,
+    "unit_id": 2,
+    "status_id": 1,
+    "approved": true,
+    "display_name": "Jane Doe",
+    "online": false,
+    "profile_photo_url": "https://...",
+    "created_at": "2025-06-01T12:00:00.000000Z",
+    "updated_at": "2026-01-15T14:30:00.000000Z"
+  },
+  "changes": {
+    "rank_id": 6,
+    "updated_at": "2026-01-15T14:30:00.000000Z"
+  }
+}
+```
+
+`data` contains the same fields the [API](/api-reference/introduction) returns for that record type, plus any custom fields stored on it. Fields can be added over time, so ignore fields you don't recognize.
+
+### Example: Automation With a Payload Template
+
+An automation on **Award Record Created** with the template `{"text": "{{ model.text | striptags | raw }}", "member": "{{ model.user_id }}"}` sends:
+
+```json
+{
+  "event": "awardrecord.created",
+  "created": "2026-01-15T14:30:02.000000Z",
+  "request_id": "5d8e1a3b-7c2f-4e9a-b1d6-3f8c2a7e9b41",
+  "trace_id": "a2c94e7f-0b3d-4c8a-9e1f-6d5b2a8c7e30",
+  "data": {
+    "text": "For exceptional service during Operation Northwind.",
+    "member": "42"
+  },
+  "changes": null
+}
+```
+
+Values rendered from a template are always strings.
+
+## Verify Requests
+
+Every request includes a `Signature` header: a hex-encoded HMAC-SHA256 of the raw request body, keyed with the webhook's **Secret**. Compute the same hash on your side and compare the two before trusting the request.
+
+<Steps>
+  <Step title="Read the raw body">
+    Use the body exactly as received. Parsing and re-encoding the JSON can change escaping and break the signature.
+  </Step>
+  <Step title="Compute the HMAC">
+    Hash the raw body with HMAC-SHA256 using your webhook secret, and hex-encode the result.
+  </Step>
+  <Step title="Compare">
+    Compare your value with the `Signature` header using a constant-time comparison. Reject the request with a `401` if they differ.
+  </Step>
+</Steps>
+
+<CodeGroup>
+
+```javascript Node.js (Express)
+import crypto from 'node:crypto'
+import express from 'express'
+
+const app = express()
+
+app.post('/perscom', express.raw({ type: 'application/json' }), (req, res) => {
+  const expected = crypto
+    .createHmac('sha256', process.env.PERSCOM_WEBHOOK_SECRET)
+    .update(req.body)
+    .digest('hex')
+
+  const received = req.get('Signature') ?? ''
+
+  if (
+    received.length !== expected.length ||
+    !crypto.timingSafeEqual(Buffer.from(received), Buffer.from(expected))
+  ) {
+    return res.sendStatus(401)
+  }
+
+  const payload = JSON.parse(req.body.toString('utf8'))
+  console.log(payload.event, payload.data.id)
+
+  res.sendStatus(204)
+})
+```
+
+```php PHP
+<?php
+
+$body = file_get_contents('php://input');
+$expected = hash_hmac('sha256', $body, getenv('PERSCOM_WEBHOOK_SECRET'));
+$received = $_SERVER['HTTP_SIGNATURE'] ?? '';
+
+if (! hash_equals($expected, $received)) {
+    http_response_code(401);
+    exit;
+}
+
+$payload = json_decode($body, true);
+
+http_response_code(204);
+```
+
+```python Python (Flask)
+import hashlib
+import hmac
+import os
+
+from flask import Flask, abort, request
+
+app = Flask(__name__)
+
+@app.post("/perscom")
+def perscom_webhook():
+    body = request.get_data()
+    expected = hmac.new(
+        os.environ["PERSCOM_WEBHOOK_SECRET"].encode(),
+        body,
+        hashlib.sha256,
+    ).hexdigest()
+
+    if not hmac.compare_digest(expected, request.headers.get("Signature", "")):
+        abort(401)
+
+    payload = request.get_json()
+    return "", 204
+```
+
+</CodeGroup>
+
+<Note>
+  With the `GET` method, the payload is sent as query string parameters instead of a JSON body, which makes the signature hard to verify. Use `POST` for anything that needs verification.
+</Note>
+
+## Delivery and Retries
+
+PERSCOM sends webhooks in the background, so a slow endpoint never delays changes in PERSCOM.
+
+| Setting           | Value                                               |
+| ----------------- | --------------------------------------------------- |
+| Content type      | `application/json`                                  |
+| Timeout           | 3 seconds per attempt                               |
+| Success           | Any `2xx` response                                  |
+| Attempts          | 3 in total                                          |
+| Wait before retry | 10 seconds after the first failure, 100 seconds after the second |
+
+A request that times out, can't connect, or receives a response outside `2xx` is retried. After the third failed attempt, PERSCOM stops and records the failure in the webhook logs. Requests are only sent to endpoints with a valid TLS certificate.
+
+Because a request can be retried, your endpoint may receive the same payload more than once. Respond with `2xx` as soon as the request is verified, and do slow work afterward.
+
 ## Webhook Logs
 
-PERSCOM logs all webhook requests for debugging purposes. To view logs:
+PERSCOM logs every webhook it sends. Go to **Admin** > **Integrations** > **Webhooks** > **Logs**, or select **View Logs** on the **Webhooks** page.
 
-1. In the sidebar, select **Integrations** > **Webhooks**.
-2. Select a webhook to view its details.
-3. Review the **Logs** section to see request history, including status codes and response times.
+| Column     | Shows                                                    |
+| ---------- | -------------------------------------------------------- |
+| Request ID | The ID of the request that caused the change             |
+| Resource   | The record the webhook was about                         |
+| Webhook    | The URL the request was sent to                          |
+| Event      | The event that sent it                                   |
+| Status     | The HTTP status code your endpoint returned              |
+| Sent       | When PERSCOM sent it                                     |
 
-## Automations
+Open a log to see the full **Payload**. Search the list by **Request ID**, or filter it by event, **Request ID**, **Trace ID**, or **Sent** date.
 
-For more advanced webhook workflows with conditional logic and custom payloads, see [Automations](/integrations/automations). Automations allow you to:
+## Related
 
-- Add conditions to control when webhooks fire
-- Customize the JSON payload sent to external services
-- Use Twig templates for dynamic content
+<CardGroup cols={2}>
+  <Card title="Automations" icon="bolt" href="/integrations/automations">
+    Call a webhook only when a condition passes, with your own payload.
+  </Card>
+  <Card title="API Reference" icon="code" href="/api-reference/introduction">
+    Read and change the records your webhooks tell you about.
+  </Card>
+</CardGroup>

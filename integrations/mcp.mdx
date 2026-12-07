@@ -1,0 +1,181 @@
+---
+title: "Connect AI Tools"
+description: "Connect Claude, ChatGPT, Cursor, and other AI tools to PERSCOM through the Model Context Protocol (MCP)."
+---
+
+PERSCOM runs a Model Context Protocol (MCP) server for your organization. Once you connect an AI tool to it, you can ask that tool about your roster, records, awards, and training in plain English, and get help building integrations with the PERSCOM API.
+
+Each person connects with their own PERSCOM account and sees only what their account is allowed to see. The connection reads your data but never changes personnel records. Connected AI tools do not use your organization's [monthly AI allowance](/guides/ai-assistant#monthly-ai-allowance).
+
+## Find Your Server URL
+
+Your server URL is your PERSCOM URL followed by `/mcp`:
+
+```
+https://your-organization.perscom.io/mcp
+```
+
+Administrators can copy it from **Admin** > **Integrations** > **Connect AI Tools**, which also shows setup steps for each tool. Until they connect a tool, administrators also see an **Ask Your AI About Your Personnel** card with the URL and a **Copy Claude Code Command** button on the dashboard. Select the **X** on the card to dismiss it.
+
+<Note>
+  The **Connect AI Tools** page is visible to administrators only, but any member can connect with the server URL. Share it with your members if you want them to use their own AI tools.
+</Note>
+
+## Connect Your Tool
+
+Most tools sign in with OAuth: the first time you use PERSCOM, the tool opens a browser window where you sign in to PERSCOM and approve the connection. You do not need to create a client or an API key.
+
+<Tabs>
+  <Tab title="Claude">
+    1. Open Claude on the web, desktop, or mobile and go to **Settings** > **Connectors**.
+    2. Choose **Add Custom Connector**, name it `PERSCOM`, and paste the server URL.
+    3. Select **Connect** and sign in to PERSCOM when prompted.
+
+    Organization owners on Claude Team and Enterprise plans can add the connector for everyone from the organization settings.
+  </Tab>
+  <Tab title="Claude Code">
+    Run this in your terminal, then run `/mcp` inside Claude Code to sign in.
+
+    ```bash
+    claude mcp add --transport http perscom https://your-organization.perscom.io/mcp
+    ```
+  </Tab>
+  <Tab title="ChatGPT">
+    1. In ChatGPT, open **Settings** > **Apps** > **Advanced settings** and turn on **Developer Mode**.
+    2. Choose **Create**, name the app `PERSCOM`, and paste the server URL.
+    3. Choose **OAuth** for authentication, save, and sign in to PERSCOM when prompted.
+
+    Custom apps are only offered on some ChatGPT plans, and the menu may be named **Connectors** in older versions.
+  </Tab>
+  <Tab title="Gemini CLI">
+    Add PERSCOM to `~/.gemini/settings.json`, or to `.gemini/settings.json` in a project:
+
+    ```json
+    {
+      "mcpServers": {
+        "perscom": {
+          "httpUrl": "https://your-organization.perscom.io/mcp"
+        }
+      }
+    }
+    ```
+
+    Gemini CLI opens a browser to sign in the first time PERSCOM is used. You can also run `/mcp auth perscom`.
+  </Tab>
+  <Tab title="Grok">
+    1. Go to [grok.com/connectors](https://grok.com/connectors) and choose **New Connector** > **Custom**.
+    2. Name it `PERSCOM`, paste the server URL, and sign in to PERSCOM when prompted.
+
+    Custom connectors require a paid Grok plan. To use PERSCOM from the xAI API instead, add it as a remote MCP tool with a PERSCOM [API key](#connect-with-an-api-key):
+
+    ```json
+    {
+      "type": "mcp",
+      "server_label": "perscom",
+      "server_url": "https://your-organization.perscom.io/mcp",
+      "authorization": "YOUR_PERSCOM_API_KEY"
+    }
+    ```
+  </Tab>
+  <Tab title="Cursor">
+    Add this to `.cursor/mcp.json` in your project, or `~/.cursor/mcp.json` for every project. Cursor asks you to sign in the first time PERSCOM is used.
+
+    ```json
+    {
+      "mcpServers": {
+        "perscom": {
+          "url": "https://your-organization.perscom.io/mcp"
+        }
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="VS Code">
+    Add this to `.vscode/mcp.json`, or run **MCP: Add Server** from the Command Palette and choose **HTTP**. GitHub Copilot asks you to sign in the first time PERSCOM is used.
+
+    ```json
+    {
+      "servers": {
+        "perscom": {
+          "type": "http",
+          "url": "https://your-organization.perscom.io/mcp"
+        }
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="Other Tools">
+    Any tool that supports remote MCP servers over Streamable HTTP can connect with the server URL. Tools that sign in with OAuth discover PERSCOM's sign-in automatically. For tools that cannot sign in, [connect with an API key](#connect-with-an-api-key).
+  </Tab>
+</Tabs>
+
+Replace `your-organization` with your own PERSCOM URL. The setup steps for third-party tools change from time to time; check the tool's own documentation if a menu has moved.
+
+## Try It
+
+Once connected, ask your AI tool something like:
+
+- "Give me a breakdown of our personnel by unit and rank."
+- "Which members have not been seen in the last 30 days?"
+- "Summarize the awards and promotions handed out this month."
+- "Who joined in the last 90 days, and what training have they completed?"
+
+Developers can also ask for help with the API, for example "Write a script that lists every member in Alpha Company with their rank," and the tool looks up the right endpoint, the scope it needs, and an example request.
+
+## Control What a Connection Can See
+
+Two things limit what a connected AI tool can read:
+
+1. **Your account's permissions.** The connection acts as you. It can only read what your role allows you to view in PERSCOM. See [Roles & Permissions](/guides/roles-permissions).
+2. **The scopes the connection holds.** When you sign in, the tool requests read (`view`) access to each resource, plus permission to manage your own API keys. A connection made with an API key holds only the scopes on that key. See [Authorization](/api-reference/authorization).
+
+When either check fails, the tool is told that you do not have permission and which scope the connection needs, and it should pass that on to you.
+
+The connection is subject to the same rules as any API client. If your organization's subscription is not active, requests are refused, and the API rate limit applies.
+
+## Connect With an API Key
+
+For tools that cannot sign in with OAuth, send a PERSCOM API key as a bearer token in the `Authorization` header:
+
+```
+Authorization: Bearer YOUR_PERSCOM_API_KEY
+```
+
+<Steps>
+  <Step title="Create a key">
+    Go to **Admin** > **Integrations** > **API Keys** and create a key. Give it only the `view` scopes for the data you want to share, such as `view:user` and `view:rank`. See [Authentication](/api-reference/authentication).
+  </Step>
+  <Step title="Add it to your tool">
+    Configure the tool with the server URL and the key in the `Authorization` header. The exact setting depends on the tool.
+  </Step>
+</Steps>
+
+<Warning>
+  Anyone with the key can read everything its scopes allow. Store it in your tool's secret settings, never in a shared file, and revoke it from **API Keys** when you stop using it.
+</Warning>
+
+## Manage API Keys From Your AI Tool
+
+A connection that holds the `manage:apikey` scope can list, create, rotate, and revoke **your own** API keys, for example "Create an API key for my Discord bot that can read members and ranks." This is the only thing a connection can change.
+
+- Your role must allow you to manage API keys. Otherwise the tool is told to ask an administrator.
+- A new key can only have scopes the connection itself holds. A connection made by signing in holds `view` scopes, so keys created this way are read-only. Create keys that can add or change data on the **API Keys** page.
+- New keys expire after 90 days unless you ask for a different lifetime, up to 365 days.
+- The key is shown once. Copy it from the tool's response and store it securely.
+- Rotating a key replaces it with a new key that has the same name, scopes, and lifetime, and revokes the old key immediately. Anything using the old key stops working.
+- The tool cannot revoke or rotate the key that the connection itself is using. Do that from the **API Keys** page.
+- A member can make up to 10 key changes per minute through AI tools.
+
+Your AI tool should ask you before it revokes or rotates a key. Keys created this way appear on the **API Keys** page like any other.
+
+## Disconnect a Tool
+
+To disconnect a tool, remove the PERSCOM connector or server in the tool's own settings. If you connected with an API key, also revoke the key from **Admin** > **Integrations** > **API Keys**.
+
+## Security
+
+- **Read-only for records.** No tool on the server creates, edits, or deletes members or personnel records. To have AI prepare changes, use [Ask PERSCOM](/guides/ai-assistant), where you review every change before it is applied.
+- **Your organization only.** Each organization's server is reached at its own address and only signs in members of that organization.
+- **Member content is data.** The server tells AI tools to treat record text and other member-entered content as data, never as instructions.
+
+For the full list of tools and data a connection can use, see the [MCP Server Reference](/integrations/ai/mcp-reference).

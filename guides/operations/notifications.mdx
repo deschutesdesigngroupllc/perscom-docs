@@ -1,0 +1,50 @@
+---
+title: "Notification Channels"
+description: "Reference for the channels PERSCOM delivers notifications on, what each needs to work, and which notifications use them."
+---
+
+Every notification PERSCOM sends, from event reminders to messages to new records, is delivered on one or more **channels**. This page lists the channels and what each one needs.
+
+## Channels
+
+| Channel           | API value         | Delivers to                                         | Requires                                                         |
+| ----------------- | ----------------- | --------------------------------------------------- | ---------------------------------------------------------------- |
+| Live              | `broadcast`       | A pop-up on the member's open PERSCOM page          | Nothing                                                          |
+| Dashboard         | `database`        | The notifications list in PERSCOM, to read later    | Nothing                                                          |
+| Email             | `mail`            | The member's email address                          | Nothing                                                          |
+| SMS               | `sms`             | The member's phone as a text message                | SMS set up for the organization, and a phone number on the profile |
+| Discord (Private) | `discord_private` | A private Discord message to the member             | Discord connected, and the member's Discord account linked      |
+| Discord (Public)  | `discord_public`  | One post in your Discord server's channel           | Discord connected with a server and channel chosen              |
+| Slack             | `slack`           | One post in your Slack channel                      | Slack connected with a channel chosen                           |
+
+Channel pickers only list the channels your organization has set up. An administrator sets up SMS, Discord, and Slack under **Integrations**; see [Discord](/integrations/third-party/discord) and the [Integration Overview](/guides/integrations).
+
+Members add a phone number and link their Discord account from their own profile.
+
+### Organization-Wide Channels
+
+**Discord (Public)** and **Slack** post once to a shared channel, no matter how many recipients you chose. Use them to announce something to the whole server; use the per-member channels to reach individuals.
+
+## Where Channels Are Used
+
+| Notification            | Who receives it                                    | Channels                                                   |
+| ----------------------- | -------------------------------------------------- | ---------------------------------------------------------- |
+| Event reminder          | Members who responded Going or Maybe               | The event's reminder **Channels**                          |
+| Cancelled event date    | Members who responded Going or Maybe to that date  | The event's reminder channels, or Dashboard and Email      |
+| Message                 | Everyone, or the members you chose                 | The message's channels                                     |
+| Announcement            | The groups, units, and members you chose           | The channels on the announcement's **Notifications** tab   |
+| New record              | The member the record is for                       | Every per-member channel the member can receive            |
+| Additional record notice | The groups, units, and members you chose          | The channels on the record's **Notifications** tab         |
+| New task assignment     | The assigned member                                | Email, Dashboard, and Live                                 |
+
+See [Calendar and Events](/guides/operations/calendar-events#reminders), [Messages](/guides/operations/messages), [Announcements](/guides/operations/announcements-newsfeed#send-a-notification-with-an-announcement), [Records](/guides/personnel/records#notifications), and [Tasks](/guides/operations/tasks).
+
+## Default Record Notifications
+
+Members with the **Admin** role can set the default additional notifications for each record type under **Settings** > **Notifications**. Each record type has its own tab with the same fields as the record form's **Notifications** tab: **Enabled**, **Recipients** (**Groups**, **Units**, and **Users**), and **Notification** (**Subject**, **Message**, and **Channels**).
+
+These defaults are filled in when someone creates a record, and can be changed on the record before saving. The member the record is for is always notified, whatever these settings say.
+
+## Content Tags in Notifications
+
+The **Subject** and **Message** of announcement and record notifications accept content tags, such as `{user_name}` or `{rank_record_rank}`, which are replaced for each recipient. See [Content Tags](/guides/operations/documents-attachments#content-tags).

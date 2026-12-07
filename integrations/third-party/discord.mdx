@@ -1,50 +1,112 @@
 ---
 title: "Discord"
-description: "Integrate PERSCOM with your Discord server for notifications and authentication."
+description: "Connect your Discord server to post notifications, sync rank and unit roles, and use PERSCOM slash commands."
 ---
 
-PERSCOM integrates with Discord to provide single sign-on (SSO) authentication and send notifications directly to your Discord server and users.
+Connecting PERSCOM to your Discord server adds the PERSCOM bot to it. Once connected, PERSCOM can:
 
-## Features
+- Post notifications to a channel in your server, and send members direct messages.
+- Give members Discord roles for their rank and unit, and keep them current.
+- Set members' server nicknames to their rank and name.
+- Answer slash commands such as `/roster` and `/rsvp` in your server.
 
-- **Single sign-on**: Users can log in to PERSCOM with their Discord account
-- **Public notifications**: Post announcements to a Discord channel
-- **Private notifications**: Send direct messages to users via Discord DM
+Members can also sign in to PERSCOM with their Discord account. See [Social Sign-In](/integrations/social-login).
 
-## Login With Discord
+## Connect Your Server
 
-No configuration is required for Discord login. Users can authenticate with their Discord account immediately from the PERSCOM login page.
-
-## Configure Notifications
-
-Set up Discord notifications to keep your community informed about PERSCOM events.
+You need the **Admin** role in PERSCOM and the **Manage Server** permission in Discord.
 
 <Steps>
-  <Step title="Add The PERSCOM Bot">
-    1. In the sidebar, select **Settings** > **Integrations**.
-    2. Select the **Discord** tab.
-    3. Select **Enable** to turn on Discord integration.
-    4. Select the **+** button next to the server dropdown.
-    5. Follow the prompts to authorize the PERSCOM Bot on your Discord server.
+  <Step title="Open Connected Services">
+    In the sidebar, open **Admin** > **Integrations** and select **Connected Services**, then select the **Discord** tab.
   </Step>
-  <Step title="Select A Notification Channel">
-    After adding the bot, select a Discord channel from the dropdown. PERSCOM posts public notifications to this channel. Private notifications are sent directly to users via Discord DM.
+  <Step title="Connect the server">
+    Select **Connect Server**. Discord asks you to choose a server and approve the PERSCOM bot. When you return, the **Server** badge shows your server's name.
   </Step>
-  <Step title="Configure Default Notifications">
-    1. In the sidebar, select **Settings** > **Notifications**.
-    2. Enable **Discord** for each notification type you want to send.
-    3. Select **Private** for direct messages or **Public** for channel posts.
+  <Step title="Turn on notifications">
+    Turn on **Notifications**, then choose the **Channel** that public notifications are posted to.
+  </Step>
+  <Step title="Choose what to sync">
+    Turn on **Sync Rank & Unit Roles** and **Sync Nicknames** if you want them. See [Role and Nickname Sync](#role-and-nickname-sync).
+  </Step>
+  <Step title="Save">
+    Select **Save changes**.
   </Step>
 </Steps>
 
-## Notification Types
+Each organization connects one Discord server. To move to a different server, select **Change Server**. To remove the bot, select **Disconnect**; Discord notifications, slash commands, and role sync stop immediately.
 
-PERSCOM can send Discord notifications for various events:
+## Link Member Accounts
 
-- User account changes
-- Award and rank assignments
-- Form submissions
-- Calendar events
-- And more
+Direct messages, role sync, nicknames, and slash commands all work per member, so each member links their own Discord account:
 
-Configure which events trigger Discord notifications in **Settings** > **Notifications**.
+1. Open the user menu in the top-right corner and select **Profile**.
+2. Select the **Social** tab.
+3. Under **Discord**, select **Connect Discord Account** and approve the request in Discord.
+
+To unlink, select **Disconnect Discord Account** on the same tab.
+
+## Notifications
+
+PERSCOM has two Discord notification channels. Both appear wherever you choose how a notification is delivered: messages, event reminders, record notifications, and [automations](/integrations/automations#send-message).
+
+| Channel           | Delivery                                                                                   |
+| ----------------- | ------------------------------------------------------------------------------------------ |
+| Discord (Public)  | One post to your notification channel, no matter how many members the notification is for. |
+| Discord (Private) | A direct message from the PERSCOM bot to each recipient who has linked their Discord account. |
+
+The Discord channels only appear once **Notifications** is turned on, and **Discord (Public)** also needs a **Channel** selected. Members who haven't linked Discord simply don't receive private Discord messages.
+
+To choose which channels record notifications use by default, go to **Admin** > **Settings** > **Notifications** and select the record type's tab.
+
+## Role and Nickname Sync
+
+| Setting                | What It Does                                                                                         |
+| ---------------------- | ---------------------------------------------------------------------------------------------------- |
+| Sync Rank & Unit Roles | Gives each linked member a Discord role named after their rank and another named after their unit.   |
+| Sync Nicknames         | Sets each linked member's server nickname to their rank abbreviation and name, such as "SGT Jane Doe". |
+
+When you first turn either setting on, PERSCOM updates every linked member. After that, a member is updated whenever their rank, unit, name, or linked Discord account changes, so a promotion or transfer swaps their roles automatically.
+
+- PERSCOM creates the rank and unit roles itself and only ever adds or removes roles it created. Roles you set up by hand are never touched.
+- If someone deletes a PERSCOM role in Discord, PERSCOM creates it again the next time it needs it.
+- Renaming a rank or unit in PERSCOM doesn't rename its existing Discord role. Rename the role in Discord to match.
+- Switching to a different server starts a fresh set of roles in the new server.
+
+<Note>
+  Discord doesn't let bots rename the server owner, or change the roles and nicknames of anyone whose highest role is above the PERSCOM bot's role. In **Server Settings** > **Roles**, drag the PERSCOM bot's role above the members you want it to manage.
+</Note>
+
+## Slash Commands
+
+Members who have linked their Discord account can use these commands in your server. Each command respects the member's PERSCOM permissions, so it shows only what they could see in PERSCOM.
+
+| Command    | Options                                               | What It Does                                                                     |
+| ---------- | ----------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `/profile` | `member` (optional, defaults to you)                  | Shows a member's service profile.                                                |
+| `/roster`  | `unit` (optional)                                     | Shows your roster, or the members of one unit.                                   |
+| `/events`  | None                                                  | Lists upcoming events and your RSVP status.                                      |
+| `/rsvp`    | `event` (required), `status` (optional: Going, Maybe, Not going) | RSVPs to an upcoming event. The default status is Going.              |
+
+- Replies are only visible to the person who ran the command, except a public service profile shown with `/profile`.
+- Replies never mention or ping anyone.
+- Someone who hasn't linked a PERSCOM account is treated as a guest and only sees public information.
+- The `unit` and `event` options suggest matches as you type, limited to what you can see.
+- Commands only work inside the server connected to your organization, not in direct messages.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="The Discord tab is missing">
+    Only members with the **Admin** role can open **Connected Services**. Ask an Admin to connect Discord.
+  </Accordion>
+  <Accordion title="Discord channels don't appear when sending a message">
+    Turn on **Notifications** on the **Discord** tab and choose a **Channel**, then select **Save changes**.
+  </Accordion>
+  <Accordion title="A member isn't getting direct messages or roles">
+    The member needs to link Discord from the **Social** tab of their profile. Roles and nicknames also need the PERSCOM bot's role to be above the member's highest role.
+  </Accordion>
+  <Accordion title="Slash commands say the server isn't connected">
+    The server running the command isn't the one connected to your organization. Check the **Server** badge on the **Discord** tab.
+  </Accordion>
+</AccordionGroup>

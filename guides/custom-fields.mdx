@@ -1,198 +1,218 @@
 ---
 title: "Custom Fields"
-description: "Extend PERSCOM with custom fields to collect additional data on users, records, and forms."
+description: "Create your own fields and add them to member profiles, records, and forms to collect the information your organization needs."
 ---
 
-Custom fields let you capture data beyond the built-in fields in PERSCOM. Add fields to user profiles, personnel records, and forms to track information specific to your organization.
+Custom fields capture information PERSCOM does not track out of the box, such as a callsign, a badge number, or a certification date. You create a field once and reuse it in three places:
 
-## Use Cases
+- **Member profiles**, for details about each member.
+- **Records**, for extra details on every assignment, award, combat, qualification, rank, service, or training record.
+- **Forms**, where fields are the questions members answer. See [Forms](/guides/forms).
 
-- **User profiles** — Track additional personnel data like certifications, specializations, or emergency contacts
-- **Personnel records** — Add context to assignment, award, or training records with custom metadata
-- **Forms** — Build application forms, surveys, or request forms with custom input fields
+Custom fields are managed in **Settings**, which only members with the **Admin** role can open.
 
-## Create A Custom Field
+## Create a Field
 
-1. In the sidebar, select **Settings** > **Resources** > **Fields**.
-2. Select **New field**.
-3. Configure the field settings:
-   - **Name** — The label displayed to users
-   - **Slug** — A unique identifier used when saving data (auto-generated from name)
-   - **Type** — The input type (see [Field Types](#field-types))
-4. Configure optional settings in the **Details**, **Validation**, and **Visibility** tabs.
-5. Select **Create**.
+<Steps>
+  <Step title="Open Custom Fields">
+    Go to **Settings** > **Custom Fields** and select **New field**.
+  </Step>
+  <Step title="Name the field">
+    Enter a **Name**, the label members see. PERSCOM fills in the **Slug** from the name.
+  </Step>
+  <Step title="Choose a type">
+    Pick a **Type**. Types under **Fields** take input; the **Text** type under **Components** shows
+    static content. See [Field Types](#field-types).
+  </Step>
+  <Step title="Configure the details">
+    Fill in the options for the type, then the **Details**, **Validation**, and **Visibility** tabs.
+    See [Field Settings](#field-settings).
+  </Step>
+  <Step title="Save">
+    Select **Create**.
+  </Step>
+</Steps>
+
+### Choose a Good Slug
+
+The **Slug** is the key a field's value is saved under, and it is how the value appears in the API, so treat it as permanent. Slugs are unique across your organization.
+
+The dashboard accepts letters, numbers, and underscores. The API is stricter: it does not allow a slug that starts or ends with an underscore or that contains two underscores in a row. Use lowercase words joined by single underscores, such as `badge_number`, so the field works everywhere.
 
 ## Field Types
 
 <Tabs>
-  <Tab title="Text Input">
-    | Type | Description |
-    |------|-------------|
-    | Text | Single-line text input |
-    | Textarea | Multi-line text input |
-    | Email | Email address with validation |
-    | Number | Numeric input |
-    | Password | Masked password input |
-    | Code | Code editor with syntax highlighting |
+  <Tab title="Text and Numbers">
+    | Type     | Input                                       |
+    | -------- | ------------------------------------------- |
+    | Text     | A single line of text                       |
+    | Textarea | Several lines of text                       |
+    | Email    | An email address, checked for a valid format |
+    | Number   | A number                                    |
+    | Password | Masked text the member can reveal           |
+    | Code     | A code editor                               |
   </Tab>
-
-  <Tab title="Selection">
-    | Type | Description |
-    |------|-------------|
-    | Select | Dropdown with custom or resource-based options |
-    | Boolean | Checkbox for true/false values |
-    | Country | Dropdown of countries |
-    | Timezone | Dropdown of timezones |
+  <Tab title="Choices">
+    | Type     | Input                                                        |
+    | -------- | ------------------------------------------------------------ |
+    | Select   | A searchable dropdown of your options or of PERSCOM items    |
+    | Boolean  | A checkbox                                                   |
+    | Country  | A searchable list of countries                               |
+    | Timezone | A searchable list of timezones                               |
   </Tab>
-
-  <Tab title="Date & Time">
-    | Type | Description |
-    |------|-------------|
-    | Date | Date picker |
-    | Datetime | Date and time picker |
+  <Tab title="Dates">
+    | Type     | Input                 |
+    | -------- | --------------------- |
+    | Date     | A date picker         |
+    | Datetime | A date and time picker |
   </Tab>
-
   <Tab title="Other">
-    | Type | Description |
-    |------|-------------|
-    | Color | Color picker |
-    | File | File upload |
+    | Type  | Input                                                      |
+    | ----- | ---------------------------------------------------------- |
+    | Color | A color picker                                             |
+    | File  | A file upload that can be previewed, opened, and downloaded |
   </Tab>
-
   <Tab title="Components">
-    | Type | Description |
-    |------|-------------|
-    | Text | Static HTML content (display only, not an input) |
+    | Type | Shows                                                               |
+    | ---- | ------------------------------------------------------------------- |
+    | Text | Static HTML content you write in **Content**, such as instructions |
+
+    A component collects nothing, so it has no **Details**, **Validation**, or **Visibility** tabs.
+    Use it in forms to add headings or guidance between questions.
   </Tab>
 </Tabs>
 
-## Configure Select Options
+## Set Up Select Options
 
-When using the **Select** field type, you can populate options from two sources:
+A **Select** field has an **Options Type**:
 
-### Custom Options
+<Tabs>
+  <Tab title="Array">
+    Enter your own list in **Options**. Each row has a key and a value:
 
-Define a static list of key-value pairs:
+    - **Key** is what is saved and returned by the API.
+    - **Value** is the label members see.
 
-1. Select **Array** as the options type.
-2. Add options using the key-value editor.
-   - **Key** — The value stored in the database
-   - **Value** — The label displayed to users
+    For example, a key of `day` with a value of `Day Shift`.
+  </Tab>
+  <Tab title="Resource">
+    Choose a **Resource** to offer a live list of items from PERSCOM, such as ranks or units. The
+    list updates as items are added or removed, and the item's name is what is saved.
 
-### Resource Options
-
-Dynamically populate options from PERSCOM resources:
-
-1. Select **Resource** as the options type.
-2. Choose a resource from the dropdown:
-   - Awards, Calendars, Documents, Events
-   - Forms, Groups, Positions, Qualifications
-   - Ranks, Slots, Specialties, Statuses
-   - Tasks, Units, Users
-
-The dropdown automatically updates when resources are added or removed.
+    Available resources: awards, calendars, documents, events, forms, groups, positions,
+    qualifications, ranks, slots, specialties, statuses, tasks, units, and users.
+  </Tab>
+</Tabs>
 
 ## Field Settings
 
+### Field Tab
+
+| Setting     | What it does                                                    |
+| ----------- | --------------------------------------------------------------- |
+| Name        | The label members see                                           |
+| Slug        | The key the value is saved under                                |
+| Type        | The kind of input                                               |
+| Default     | A value filled in when the field is first shown                 |
+| Description | An optional note about the field for administrators             |
+
 ### Details Tab
 
-| Setting | Description |
-|---------|-------------|
-| Placeholder | Text displayed when the field is empty |
-| Help | Helper text displayed below the field |
-| True Value | Label for true state (boolean fields only) |
-| False Value | Label for false state (boolean fields only) |
+| Setting     | What it does                                                                         |
+| ----------- | ------------------------------------------------------------------------------------ |
+| Placeholder | Text shown in place of the value on profiles, records, and submissions that have none |
+| Help        | A short note shown under the input to help members fill it in                         |
+| True Value  | The text shown when a **Boolean** field is checked (required for Boolean fields)       |
+| False Value | The text shown when a **Boolean** field is unchecked (required for Boolean fields)     |
 
 ### Validation Tab
 
-| Setting | Description |
-|---------|-------------|
-| Rules | Laravel validation rules (pipe-delimited) |
-| Required | Field must be filled out |
-| Readonly | Field displays value but cannot be edited |
+| Setting  | What it does                                                  |
+| -------- | ------------------------------------------------------------- |
+| Rules    | Extra validation rules, separated by the pipe character        |
+| Required | The field must be filled in before the form can be saved     |
+| Readonly | Marks the field as read-only                                  |
 
-**Common validation rules:**
+Common rules:
 
-- `min:3` — Minimum 3 characters
-- `max:100` — Maximum 100 characters
-- `regex:/^[A-Z]+$/` — Must match pattern
-- `url` — Must be a valid URL
-- `digits:5` — Must be exactly 5 digits
+| Rule                 | Meaning                           |
+| -------------------- | --------------------------------- |
+| `min:3`              | At least 3 characters             |
+| `max:100`            | At most 100 characters            |
+| `digits:5`           | Exactly 5 digits                  |
+| `url`                | A valid web address               |
+| `regex:/^[A-Z]+$/`   | Uppercase letters only            |
 
-For a complete list, see the [Laravel validation documentation](https://laravel.com/docs/validation#available-validation-rules).
+Rules follow [Laravel's validation rules](https://laravel.com/docs/validation#available-validation-rules).
+
+<Note>
+  **Readonly** is saved with the field and returned by the API, but dashboard forms do not currently
+  lock the input.
+</Note>
 
 ### Visibility Tab
 
-| Setting | Description |
-|---------|-------------|
-| Hidden | Field only visible to users with edit permissions |
+| Setting | What it does                                                                                 |
+| ------- | -------------------------------------------------------------------------------------------- |
+| Hidden  | Leaves the field off input forms. Values already saved still show on profiles and records.   |
 
-## Add Fields To Users
+## Add Fields to Every Member
 
-You can attach custom fields to user profiles in two ways: globally for all users or individually per user.
+<Steps>
+  <Step title="Open Field Defaults">
+    Go to **Settings** > **Field Defaults** and open the **Users** tab.
+  </Step>
+  <Step title="Choose fields">
+    Choose the **Custom Fields** every member profile should have, then select **Save changes**.
+  </Step>
+  <Step title="Apply them to existing members (optional)">
+    New members get these fields automatically. To apply them to members who already exist, select
+    **Sync All Members** above the field and choose how to handle each member's current fields:
 
-### Global User Fields
+    - **Replace all fields** makes every member's fields match the list, removing fields not in it.
+    - **Add only** adds the listed fields and keeps any others a member already has.
+  </Step>
+</Steps>
 
-Apply custom fields to all user accounts automatically:
+### Add a Field to One Member
 
-1. Navigate to **Settings** > **Dashboard** > **Fields**.
-2. Select the **Users** tab.
-3. Select the custom fields to include on all user profiles.
-4. Select **Save**.
+1. Open **People** > **Members** and edit the member.
+2. In the **Fields** section below the form, select **Add Field**, choose one or more fields, and select **Add**.
+3. Fill in the values on the **Fields** tab of the member's form and save.
 
-The selected fields appear on all user profiles. When new user accounts are created, these fields are automatically attached.
+Select **Remove Field** to take a field off the member, and drag rows to change their order. Values appear on the member's profile in a **Custom Fields** tab. Members cannot edit their own custom field values; someone who can update members fills them in.
 
-### Individual User Fields
+## Add Fields to Records
 
-Attach custom fields to a specific user's profile:
+1. Go to **Settings** > **Field Defaults**.
+2. Open the tab for the record type: **Assignment Records**, **Award Records**, **Combat Records**, **Qualification Records**, **Rank Records**, **Service Records**, or **Training Records**.
+3. Choose the **Custom Fields** and select **Save changes**.
 
-1. Navigate to a user's profile and select **Edit**.
-2. Select the **Fields** tab.
-3. Select **Add field** and choose the fields to attach.
+The fields appear on a **Fields** tab when anyone creates or views a record of that type. Record fields apply to every record of the type; you cannot add a field to a single record.
 
-Custom field data appears on the user's profile and can be edited by users with appropriate permissions.
+## Add Fields to Forms
 
-## Add Fields To Forms
+Open **Records** > **Forms** > **Form Builder**, edit the form, and use **Add Field** in its **Fields** section. See [Add Questions](/guides/forms#add-questions).
 
-Build custom forms using your fields:
+## Custom Fields in the API
 
-1. Navigate to **Forms** and select a form.
-2. Select the **Fields** tab.
-3. Select **Add field** and choose the fields to include.
-4. Drag fields to reorder them.
-
-When users submit the form, their responses are saved with the submission.
-
-## Add Fields To Records
-
-Apply custom fields globally to all records of a specific type:
-
-1. Navigate to **Settings** > **Dashboard** > **Fields**.
-2. Select the record type tab (Assignment, Award, Combat, etc.).
-3. Select the custom fields to include.
-4. Select **Save**.
-
-The selected fields appear on all record forms of that type.
-
-## API Access
-
-Custom field data is included in API responses at the root level, keyed by the field's slug.
+Custom field values are returned at the top level of a member, record, or submission, keyed by the field's slug. A **File** field also returns a temporary download link under the slug with `_url` added.
 
 ```json
 {
   "data": {
     "id": 1,
-    "name": "John Doe",
-    "certification_number": "ABC123",
-    "emergency_contact": "Jane Doe"
+    "name": "Jane Doe",
+    "badge_number": "4471",
+    "certification": "documents/cert.pdf",
+    "certification_url": "https://..."
   }
 }
 ```
 
-## Best Practices
+Send values the same way when you create or update a record, keyed by slug. To manage which fields a member or form has, use these endpoints:
 
-- **Use descriptive names** — Choose clear field names that indicate what data to enter
-- **Set appropriate types** — Use email type for emails, number for numeric data, etc.
-- **Add help text** — Guide users on expected input format or requirements
-- **Limit required fields** — Only require fields that are truly essential
-- **Use slugs consistently** — Keep slugs lowercase with underscores for API compatibility
+- [Fields on a member](/api-reference/endpoints/users-fields/get-a-list-of-fields)
+- [Attach fields to a member](/api-reference/endpoints/users-fields/attach-fields)
+- [Fields on a form](/api-reference/endpoints/forms-fields/get-a-list-of-fields)
+- [Attach fields to a form](/api-reference/endpoints/forms-fields/attach-fields)

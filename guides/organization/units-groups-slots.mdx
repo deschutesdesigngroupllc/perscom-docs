@@ -1,0 +1,137 @@
+---
+title: "Units, Groups, and Slots"
+description: "Create units, nest them under a parent, collect them into groups, and add slots for a manual roster."
+---
+
+Units and groups decide where members appear on the roster. This guide walks through creating them in the order that works best: units first, then groups, then slots if you use the manual roster. For how these pieces relate, see [Organization Structure](/guides/organization-structure).
+
+<Tip>
+  Starting from scratch? The [Organization Builder](/guides/organization/organization-builder) can
+  create a full set of groups, units, and slots from a preset in one step. Use this guide to adjust
+  them afterward.
+</Tip>
+
+## Create a Unit
+
+<Steps>
+  <Step title="Open Units">
+    In the sidebar, open **Structure** > **Units** and select **New unit**.
+  </Step>
+  <Step title="Name the unit">
+    On the **Unit** tab, enter a **Name** and an optional **Description**.
+  </Step>
+  <Step title="Nest it (optional)">
+    To place the unit beneath another one, such as a platoon within a company, choose a **Parent
+    Unit**. Leave it empty for a top-level unit.
+  </Step>
+  <Step title="Set roster options (optional)">
+    On the **Roster** tab, choose an **Icon**, write an **Empty Message** to show when nobody is in
+    the unit, or turn on **Hidden** to keep the unit off the roster.
+  </Step>
+  <Step title="Save">
+    Select **Create**. To add an image, edit the unit afterward and open the **Image** tab.
+  </Step>
+</Steps>
+
+A unit cannot be its own parent or sit beneath one of its own child units. PERSCOM leaves those units out of the **Parent Unit** list.
+
+### Unit Settings
+
+| Setting       | Tab    | What it does                                                          |
+| ------------- | ------ | --------------------------------------------------------------------- |
+| Name          | Unit   | The unit's name on the roster and in every unit list                  |
+| Parent Unit   | Unit   | Nests the unit beneath another unit on the roster                     |
+| Description   | Unit   | A brief description of the unit                                       |
+| Image         | Image  | An optional image, available once the unit exists                     |
+| Hidden        | Roster | Keeps the unit off the roster                                         |
+| Icon          | Roster | An optional icon shown with the unit                                  |
+| Empty Message | Roster | Text shown when no members or slots occupy the unit                   |
+
+A child unit only appears nested on the roster when it and its parent are in the same group. Add both to the group to see them together.
+
+## Create a Group and Add Units
+
+A unit only appears on the roster once it belongs to a group.
+
+<Steps>
+  <Step title="Open Groups">
+    In the sidebar, open **Structure** > **Units** > **Groups** and select **New group**.
+  </Step>
+  <Step title="Describe the group">
+    On the **Group** tab, enter a **Name** and an optional **Description**. The **Roster** tab offers
+    the same **Hidden**, **Icon**, and **Empty Message** options as a unit; the empty message shows
+    when no units occupy the group.
+  </Step>
+  <Step title="Save">
+    Select **Create**. The group opens for editing.
+  </Step>
+  <Step title="Add units">
+    In the **Units** section below the form, select **Add Unit**, choose one or more units, and
+    select **Add**. Select **New unit** instead to create a unit and add it in one step.
+  </Step>
+</Steps>
+
+To take a unit out of a group, select **Remove Unit** on its row. The unit itself is not deleted, and a unit can belong to several groups at once.
+
+## Order Units and Groups
+
+The roster shows groups and units in the order of their lists. To change it:
+
+1. Open **Units** or **Groups**.
+2. Select the reorder button above the table.
+3. Drag the rows into order, then select the button again to finish.
+
+## Hide a Unit or Group
+
+Hiding keeps a unit or group in PERSCOM but takes it off the roster, which is useful for reserve elements or units you are still building. Turn on **Hidden** on the record's **Roster** tab, or use the **Hidden** toggle in the table. Hidden rows are marked with a red edge in the table, and the **Hidden** filter shows only hidden or only visible rows.
+
+## Add Slots (Manual Roster)
+
+Slots are only available when the roster mode is **Manual**. In automatic mode, the **Slots** page and the unit's **Slots** section are hidden. See [Roster Modes](/guides/organization-structure#roster-modes) to switch.
+
+### Create a Slot
+
+<Steps>
+  <Step title="Open Slots">
+    In the sidebar, open **Structure** > **Units** > **Slots** and select **New slot**.
+  </Step>
+  <Step title="Name the slot">
+    On the **Slot** tab, enter a **Name**, such as "Squad Leader", and an optional **Description**.
+  </Step>
+  <Step title="Choose a default position and specialty (optional)">
+    On the **Assignment** tab, choose a **Position** and **Specialty**. A member assigned to the slot
+    receives both.
+  </Step>
+  <Step title="Set an empty message (optional)">
+    On the **Roster** tab, write an **Empty Message** to show when nobody fills the slot.
+  </Step>
+  <Step title="Save">
+    Select **Create**.
+  </Step>
+</Steps>
+
+### Add Slots to a Unit
+
+1. Open **Units** and edit the unit.
+2. In the **Slots** section, select **Add Slot**, choose one or more slots, and select **Add**. Select **New slot** to create one and add it in one step.
+
+Add the same slot several times when a unit has several identical seats, such as three "Rifleman" slots. Slots appear in the order of the **Slots** list, which you reorder the same way as units. To remove a seat, select **Remove Slot** on its row; the slot itself is not deleted.
+
+To keep a slot off the roster everywhere, switch on its **Hidden** toggle in the **Slots** table.
+
+### Assign Members to Slots
+
+Members are placed in a slot by an assignment record. When you create the record, choose the **Slot**; the member receives the slot's unit, and its position and specialty when the slot has them. See [Records](/guides/personnel/records#assignment-records).
+
+## Export Units and Groups
+
+To download a list, select the rows in the **Units** or **Groups** table and choose **Export** from the bulk actions.
+
+## Manage Units and Groups Through the API
+
+Units and groups have full create, read, update, and delete endpoints:
+
+- [List units](/api-reference/endpoints/units/get-a-list-of-units)
+- [List groups](/api-reference/endpoints/groups/get-a-list-of-groups)
+
+Set `parent_id` on a unit to nest it beneath another unit. The same rules apply as in the dashboard: a unit cannot be its own parent or sit beneath one of its own child units.
