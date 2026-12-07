@@ -1,0 +1,120 @@
+---
+title: "Positions, Ranks, and More"
+description: "Define the positions, specialties, ranks, statuses, awards, and qualifications your members are assigned and awarded."
+---
+
+These lists hold the values you assign to members: the job they fill, the rank they hold, where they stand, and what they have earned. Each one lives under **Structure** in the sidebar. For what each one means, see [Organization Structure](/guides/organization-structure).
+
+## Positions
+
+A position is the role a member fills in their unit, such as "Platoon Sergeant" or "Paramedic".
+
+1. Open **Structure** > **Positions** and select **New position**.
+2. Enter a **Name**, and optionally a **Category** and **Description**.
+3. Select **Create**.
+
+## Specialties
+
+A specialty is a member's job or occupational field, such as an MOS or a certification track.
+
+1. Open **Structure** > **Positions** > **Specialties** and select **New specialty**.
+2. Enter a **Name**, and optionally an **Abbreviation**, **Category**, and **Description**.
+3. Select **Create**.
+
+Positions and specialties are given to members through assignment records, or by default when a member is assigned to a [slot](/guides/organization/units-groups-slots#add-slots-manual-roster) that carries them.
+
+## Ranks
+
+<Steps>
+  <Step title="Create the rank">
+    Open **Structure** > **Ranks** and select **New rank**. On the **Rank** tab, enter a **Name**, and
+    optionally an **Abbreviation**, **Paygrade**, **Category**, and **Description**.
+  </Step>
+  <Step title="Set promotion requirements (optional)">
+    On the **Promotion Requirements** tab, set the time in grade, time in service, recent event
+    attendance, qualifications, and credentials a member needs before promotion to this rank. See
+    [Promotions](/guides/personnel/promotions#set-promotion-requirements) for how each one is
+    measured.
+  </Step>
+  <Step title="Save">
+    Select **Create**.
+  </Step>
+  <Step title="Add insignia (optional)">
+    Edit the rank and upload an image on the **Image** tab.
+  </Step>
+</Steps>
+
+### Put Ranks in Order
+
+There is no order field on the form. Instead, drag ranks into place in the **Ranks** list, with the most senior rank at the top:
+
+1. Open **Ranks** and select the reorder button above the table.
+2. Drag the rows into order, then select the button again to finish.
+
+The rank order sorts the roster and decides each member's next rank on the [Promotion Board](/guides/personnel/promotions). The **Ranks** list is grouped by category by default; reordering works across the whole list.
+
+### See Who Holds a Rank
+
+Edit a rank and open the **Holders** section to see the members who currently hold it, with their position and unit.
+
+## Statuses
+
+A status describes where a member stands, such as Active, On Leave, or Retired.
+
+1. Open **Structure** > **Statuses** and select **New status**.
+2. Enter a **Name** and choose a **Color**. The color is required and is used for the status badge.
+3. Optionally choose an **Icon**.
+4. Select **Create**.
+
+Statuses are shared by members and [form submissions](/guides/forms#review-submissions). Drag them into order in the **Statuses** list; that order is used wherever statuses are offered as choices.
+
+## Awards
+
+1. Open **Structure** > **Awards** and select **New award**.
+2. Enter a **Name**, and optionally a **Category** and **Description**.
+3. Select **Create**.
+4. Edit the award and upload its medal or ribbon on the **Image** tab.
+
+Members receive awards through [award records](/guides/personnel/records#award-records). Edit an award and open the **Holders** section to see who has it.
+
+## Qualifications
+
+1. Open **Structure** > **Qualifications** and select **New qualification**.
+2. Enter a **Name**, and optionally a **Category** and **Description**.
+3. To make the qualification expire, enter a **Validity Period** in days. Leave it blank if it never expires.
+4. Select **Create**, then edit it to add an image on the **Image** tab.
+
+Credentials, issuers, and competencies sit under **Qualifications** in the sidebar. See [Qualifications and Credentials](/guides/personnel/qualifications-credentials) for all of them and for how expiration works.
+
+## Features Every List Shares
+
+| Feature                  | Positions | Specialties | Ranks | Statuses | Awards | Qualifications |
+| ------------------------ | --------- | ----------- | ----- | -------- | ------ | -------------- |
+| Drag to reorder          | Yes       | Yes         | Yes   | Yes      | Yes    | Yes            |
+| Category                 | Yes       | Yes         | Yes   | No       | Yes    | Yes            |
+| Image                    | No        | No          | Yes   | No       | Yes    | Yes            |
+| Holders section          | No        | No          | Yes   | No       | Yes    | Yes            |
+| Export selected rows     | Yes       | Yes         | Yes   | Yes      | Yes    | Yes            |
+
+- **Category.** Each item can belong to one category. Pick an existing category, or create one on the spot from the **Category** field. Lists are grouped by category by default. See [Categories](/guides/organization/categories).
+- **Image.** The **Image** tab appears once the item exists, so upload images when you edit it.
+- **Export.** Select rows in the table and choose **Export** from the bulk actions to download them.
+
+<Warning>
+  Deleting a rank, position, specialty, status, award, or qualification cannot be undone, and the
+  members and records that reference it lose that value. Rename an item instead when only its name
+  is changing.
+</Warning>
+
+## Manage These Lists Through the API
+
+Each list has full create, read, update, and delete endpoints, and ranks, awards, and qualifications have image endpoints:
+
+<CardGroup cols={3}>
+  <Card title="Positions" href="/api-reference/endpoints/positions/get-a-list-of-positions" />
+  <Card title="Specialties" href="/api-reference/endpoints/specialties/get-a-list-of-specialties" />
+  <Card title="Ranks" href="/api-reference/endpoints/ranks/get-a-list-of-ranks" />
+  <Card title="Statuses" href="/api-reference/endpoints/statuses/get-a-list-of-statuses" />
+  <Card title="Awards" href="/api-reference/endpoints/awards/get-a-list-of-awards" />
+  <Card title="Qualifications" href="/api-reference/endpoints/qualifications/get-a-list-of-qualifications" />
+</CardGroup>

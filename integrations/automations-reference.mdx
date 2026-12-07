@@ -1,0 +1,259 @@
+---
+title: "Automations Reference"
+description: "Every automation trigger, context variable, condition function, and template filter."
+---
+
+This page lists what you can use when building an [automation](/integrations/automations). To see the exact fields for a trigger, select **View Context** on any tab of the automation form after choosing the trigger.
+
+## Triggers
+
+The **Key** is the value PERSCOM sends as `event` when a [Send Webhook](/integrations/automations#send-webhook) action fires, and matches the [webhook event](/integrations/webhooks#events) of the same name.
+
+### Record Triggers
+
+| Group                | Trigger                      | Key                            |
+| -------------------- | ---------------------------- | ------------------------------ |
+| User                 | User Created                 | `user.created`                 |
+| User                 | User Updated                 | `user.updated`                 |
+| User                 | User Deleted                 | `user.deleted`                 |
+| Assignment Record    | Assignment Record Created    | `assignmentrecord.created`     |
+| Assignment Record    | Assignment Record Updated    | `assignmentrecord.updated`     |
+| Assignment Record    | Assignment Record Deleted    | `assignmentrecord.deleted`     |
+| Award Record         | Award Record Created         | `awardrecord.created`          |
+| Award Record         | Award Record Updated         | `awardrecord.updated`          |
+| Award Record         | Award Record Deleted         | `awardrecord.deleted`          |
+| Combat Record        | Combat Record Created        | `combatrecord.created`         |
+| Combat Record        | Combat Record Updated        | `combatrecord.updated`         |
+| Combat Record        | Combat Record Deleted        | `combatrecord.deleted`         |
+| Qualification Record | Qualification Record Created | `qualificationrecord.created`  |
+| Qualification Record | Qualification Record Updated | `qualificationrecord.updated`  |
+| Qualification Record | Qualification Record Deleted | `qualificationrecord.deleted`  |
+| Rank Record          | Rank Record Created          | `rankrecord.created`           |
+| Rank Record          | Rank Record Updated          | `rankrecord.updated`           |
+| Rank Record          | Rank Record Deleted          | `rankrecord.deleted`           |
+| Service Record       | Service Record Created       | `servicerecord.created`        |
+| Service Record       | Service Record Updated       | `servicerecord.updated`        |
+| Service Record       | Service Record Deleted       | `servicerecord.deleted`        |
+| Training Record      | Training Record Created      | `trainingrecord.created`       |
+| Training Record      | Training Record Updated      | `trainingrecord.updated`       |
+| Training Record      | Training Record Deleted      | `trainingrecord.deleted`       |
+| Calendar             | Calendar Created             | `calendar.created`             |
+| Calendar             | Calendar Updated             | `calendar.updated`             |
+| Calendar             | Calendar Deleted             | `calendar.deleted`             |
+| Event                | Event Created                | `event.created`                |
+| Event                | Event Updated                | `event.updated`                |
+| Event                | Event Deleted                | `event.deleted`                |
+| Event Registration   | Event Registration Attended  | `eventregistration.attended`   |
+| Event Registration   | Event Registration No Show   | `eventregistration.no_show`    |
+| Message              | Message Created              | `message.created`              |
+| Message              | Message Updated              | `message.updated`              |
+| Message              | Message Deleted              | `message.deleted`              |
+| Submission           | Submission Created           | `submission.created`           |
+| Submission           | Submission Updated           | `submission.updated`           |
+| Submission           | Submission Deleted           | `submission.deleted`           |
+
+The **Event Registration** triggers fire when a member's RSVP is marked **Attended** or **No Show**, either when attendance is first recorded or when it changes to that status.
+
+### Scheduled Triggers
+
+These triggers run once a day. See [Scheduled Triggers](/integrations/automations#scheduled-triggers) for how to use them.
+
+| Trigger                | Key                            | Record in `model`                  |
+| ---------------------- | ------------------------------ | ---------------------------------- |
+| User Daily Review      | `user.daily_review`            | The member                         |
+| Credential Expiring    | `credential.expiring`          | The credential granted on a training record |
+| Credential Expired     | `credential.expired`           | The credential granted on a training record |
+| Qualification Expiring | `qualificationrecord.expiring` | The qualification record           |
+| Qualification Expired  | `qualificationrecord.expired`  | The qualification record           |
+
+## Context Variables
+
+Every condition, template, and expression can read these variables.
+
+<ResponseField name="model" type="object">
+  The record that fired the trigger, with all of its fields, including your [custom fields](/guides/custom-fields) by their key. For scheduled triggers, it also includes the [scheduled trigger fields](#scheduled-trigger-fields).
+</ResponseField>
+
+<ResponseField name="model_type" type="string">
+  The type of record that fired the trigger.
+</ResponseField>
+
+<ResponseField name="model_id" type="integer">
+  The ID of the record that fired the trigger.
+</ResponseField>
+
+<ResponseField name="changes" type="object | null">
+  On **Updated** triggers, the fields that changed, each with an `old` and a `new` value. `null` on every other trigger.
+</ResponseField>
+
+<ResponseField name="causer" type="object | null">
+  The person whose change fired the trigger, or `null` when there isn't one, such as for scheduled triggers or changes made by the system.
+</ResponseField>
+
+<ResponseField name="causer_id" type="integer | null">
+  The ID of `causer`.
+</ResponseField>
+
+<ResponseField name="now" type="datetime">
+  The date and time the automation ran. Format it with the `date` filter, such as `{{ now | date("Y-m-d") }}`.
+</ResponseField>
+
+<ResponseField name="target" type="object">
+  Only in **Field Updates** of an **Update Resource** action: the member being updated, as stored before the update.
+</ResponseField>
+
+### Example Context
+
+Context for a **User Updated** trigger after a member's rank changed. Fields are abbreviated.
+
+```json
+{
+  "model": {
+    "id": 42,
+    "name": "Jane Doe",
+    "email": "jane@example.com",
+    "rank_id": 6,
+    "position_id": 3,
+    "unit_id": 2,
+    "status_id": 1,
+    "approved": true,
+    "updated_at": "2026-01-15T14:30:00.000000Z"
+  },
+  "model_type": "App\\Models\\User",
+  "model_id": 42,
+  "changes": {
+    "rank_id": { "old": 5, "new": 6 },
+    "updated_at": { "old": "2026-01-10T09:00:00.000000Z", "new": "2026-01-15T14:30:00.000000Z" }
+  },
+  "causer": {
+    "id": 1,
+    "name": "John Smith",
+    "email": "john@example.com"
+  },
+  "causer_id": 1,
+  "now": "2026-01-15T14:30:05.000000Z"
+}
+```
+
+### Reading Values
+
+| Where                                  | Syntax          | Example                                  |
+| -------------------------------------- | --------------- | ---------------------------------------- |
+| Conditions, lookup and recipients expressions | Square brackets | `model["rank_id"]`, `changes["rank_id"]["old"]` |
+| Payload templates, message content, field updates, query values | Twig dot syntax | `{{ model.rank_id }}`, `{{ changes.rank_id.old }}` |
+
+## Scheduled Trigger Fields
+
+Scheduled triggers add these fields to `model`.
+
+### User Daily Review
+
+| Field                  | Type             | Description                                                                         |
+| ---------------------- | ---------------- | ----------------------------------------------------------------------------------- |
+| `time_in_grade_days`   | integer or null  | Days since the member's most recent rank record was created. `null` if they have no rank records. |
+| `time_in_service_days` | integer          | Days since the member's account was created.                                        |
+| `days_since_last_seen` | integer or null  | Days since the member was last active in PERSCOM. `null` if they never signed in.   |
+| `events_attended_30d`  | integer          | Event RSVPs marked **Attended** in the last 30 days.                                |
+| `events_missed_30d`    | integer          | Event RSVPs marked **No Show** in the last 30 days.                                 |
+| `qualification_ids`    | array of integers | IDs of the qualifications the member currently holds and that have not expired.   |
+
+### Credential Expiring and Credential Expired
+
+| Field               | Type    | Description                                                                 |
+| ------------------- | ------- | --------------------------------------------------------------------------- |
+| `user_id`           | integer | The ID of the member who holds the credential.                              |
+| `credential_name`   | string  | The name of the credential.                                                 |
+| `days_until_expiry` | integer | Days until the credential expires. `0` on the day it expires.               |
+
+The `model` for these triggers also includes `credential_id`, `training_record_id`, `issued_at`, and `expires_at`.
+
+### Qualification Expiring and Qualification Expired
+
+| Field                | Type    | Description                                                    |
+| -------------------- | ------- | -------------------------------------------------------------- |
+| `qualification_name` | string  | The name of the qualification.                                 |
+| `days_until_expiry`  | integer | Days until the qualification expires. `0` on the day it expires. |
+
+The `model` for these triggers is the qualification record, so it also includes `user_id`, `qualification_id`, and `expires_at`.
+
+## Expression Syntax
+
+Conditions, the **Lookup Expression**, and the **Recipients Expression** use the [Symfony Expression Language](https://symfony.com/doc/current/reference/formats/expression_language.html).
+
+| Kind        | Operators                                        |
+| ----------- | ------------------------------------------------ |
+| Comparison  | `==`, `!=`, `<`, `>`, `<=`, `>=`, `===`, `!==`   |
+| Logical     | `and`, `or`, `not` (also `&&`, `\|\|`, `!`)      |
+| Arithmetic  | `+`, `-`, `*`, `/`, `%`                          |
+| Membership  | `in`, `not in`                                   |
+| Text        | `~` (join), `matches` (regular expression)       |
+| Conditional | `condition ? a : b`                              |
+
+### Functions
+
+| Function                             | Returns                                                                 | Example                                       |
+| ------------------------------------ | ----------------------------------------------------------------------- | --------------------------------------------- |
+| `in_array(needle, haystack)`         | Whether the value is in the array                                       | `in_array(3, model["qualification_ids"])`     |
+| `contains(haystack, needle)`         | Whether the text contains the substring                                 | `contains(model["email"], "@example.com")`    |
+| `starts_with(haystack, needle)`      | Whether the text starts with the prefix                                 | `starts_with(model["name"], "Cadet")`         |
+| `ends_with(haystack, needle)`        | Whether the text ends with the suffix                                   | `ends_with(model["email"], ".gov")`           |
+| `changed(key)`                       | Whether the field changed (Updated triggers only)                       | `changed("rank_id")`                          |
+| `old_value(key)`                     | The field's previous value, or `null`                                   | `old_value("rank_id")`                        |
+| `new_value(key)`                     | The field's new value, or `null`                                        | `new_value("rank_id")`                        |
+| `blank(value)`                       | Whether the value is empty                                              | `blank(model["notes"])`                       |
+| `filled(value)`                      | Whether the value is not empty                                          | `filled(model["discord_user_id"])`            |
+| `strip_characters(text, characters)` | The text with the given characters removed, or with everything except letters and numbers removed when `characters` is omitted | `strip_characters(model["phone_number"])` |
+
+## Template Syntax
+
+Webhook payload templates, message content, field update values, and query condition values use [Twig](https://twig.symfony.com/doc/3.x/templates.html).
+
+- `{{ expression }}` inserts a value, such as `{{ model.name }}`.
+- `{% if %}`, `{% for %}`, `{% set %}`, and `{% apply %}` tags are available for logic.
+- Output is HTML-escaped. Use the `raw` filter to output text exactly as stored.
+
+### Filters
+
+| Filter        | Description                                         | Example                                         |
+| ------------- | --------------------------------------------------- | ----------------------------------------------- |
+| `capitalize`  | Capitalize the first character                      | `{{ model.name \| capitalize }}`                |
+| `date`        | Format a date                                       | `{{ model.created_at \| date("Y-m-d") }}`       |
+| `decrement`   | Subtract from a number (default 1)                  | `{{ target.points \| decrement(5) }}`           |
+| `default`     | Use a fallback when the value is empty              | `{{ model.notes \| default("None") }}`          |
+| `escape`      | Escape HTML characters                              | `{{ model.notes \| escape }}`                   |
+| `first`       | First item of an array or first character of text   | `{{ model.qualification_ids \| first }}`        |
+| `increment`   | Add to a number (default 1)                         | `{{ target.points \| increment(10) }}`          |
+| `join`        | Join array items into text                          | `{{ model.qualification_ids \| join(", ") }}`   |
+| `json_encode` | Convert to JSON                                     | `{{ model \| json_encode \| raw }}`             |
+| `last`        | Last item of an array or last character of text     | `{{ model.qualification_ids \| last }}`         |
+| `length`      | Length of text or number of items                   | `{{ model.name \| length }}`                    |
+| `lower`       | Convert to lowercase                                | `{{ model.email \| lower }}`                    |
+| `nl2br`       | Convert line breaks to HTML `<br>` tags             | `{{ model.notes \| nl2br }}`                    |
+| `raw`         | Output without HTML escaping                        | `{{ model.name \| raw }}`                       |
+| `replace`     | Replace text                                        | `{{ model.name \| replace({"Sgt.": "SGT"}) }}`  |
+| `round`       | Round a number                                      | `{{ target.promotion_points \| round }}`                    |
+| `slice`       | Extract part of text or an array                    | `{{ model.notes \| slice(0, 100) }}`            |
+| `split`       | Split text into an array                            | `{{ model.email \| split("@") \| first }}`   |
+| `striptags`   | Remove HTML tags                                    | `{{ model.text \| striptags }}`                 |
+| `title`       | Convert to title case                               | `{{ model.name \| title }}`                     |
+| `trim`        | Remove surrounding whitespace                       | `{{ model.notes \| trim }}`                     |
+| `upper`       | Convert to uppercase                                | `{{ model.name \| upper }}`                     |
+
+`increment` and `decrement` treat an empty or non-numeric value as `0`, so `{{ target.points | increment(5) }}` returns `5` for a member with no points yet.
+
+## Updatable User Fields
+
+An **Update Resource** action can set these member fields, plus any [custom field](/guides/custom-fields) by its key. Select **View Updatable Fields** in the form for the current list.
+
+| Field                                     | Holds                                          |
+| ----------------------------------------- | ---------------------------------------------- |
+| `name`, `email`, `phone_number`           | Contact details                                |
+| `rank_id`, `position_id`, `specialty_id`, `unit_id`, `unit_slot_id` | Placement, by ID     |
+| `status_id`                               | The member's status, by ID                     |
+| `approved`                                | Whether the account is approved (`true` or `false`) |
+| `notes`                                   | Administrator notes                            |
+| `hide_public_profile`                     | Whether the member's public service profile is hidden |
+
+Changing `rank_id`, `unit_id`, or `position_id` directly updates the profile without creating a rank or assignment record. To keep a member's history, add a record instead.
+
+The `password`, `remember_token`, and `email_verified_at` fields can never be set by an automation.

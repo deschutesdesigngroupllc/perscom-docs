@@ -1,0 +1,108 @@
+---
+title: "RSVPs and Attendance"
+description: "Let members RSVP to events, check them in with a link or QR code, take attendance, and create training records automatically."
+---
+
+PERSCOM tracks each member's response to an event, from their RSVP through to whether they showed up. Attendance can create training records and trigger automations, so taking it consistently keeps your records and readiness current.
+
+## Responses at a Glance
+
+Each member has one response per event date. Members choose the first three; the last two are set when attendance is taken.
+
+| Response  | Set by                         | Meaning                                       |
+| --------- | ------------------------------ | --------------------------------------------- |
+| Going     | The member                     | Plans to attend                               |
+| Maybe     | The member                     | Might attend                                  |
+| Can't Go  | The member                     | Will not attend                               |
+| Attended  | Check-in or **Take Attendance** | Was present                                   |
+| No Show   | **Take Attendance**            | Responded Going but did not attend            |
+
+In the **Registrations** table and the API, Maybe and Can't Go appear as **Tentative** and **Not Going**.
+
+## RSVP to an Event
+
+Members can respond when the event has **Registration Enabled** turned on. See [Create an Event](/guides/operations/calendar-events#create-an-event).
+
+Members respond from:
+
+- The event page, under **Are you going?**
+- The event summary on the **Calendar** page.
+- The **Up Next** widget on the dashboard.
+- Discord, with the `/rsvp` command, when your organization has connected Discord. See [Discord](/integrations/third-party/discord).
+
+### Repeating Events
+
+On a repeating event, the event page asks whether the response applies to **This date** or **All dates**.
+
+- **This date** answers for the selected date only.
+- **All dates** answers for the whole series and replaces the member's earlier responses to upcoming dates.
+
+A response to a single date always takes priority over the member's series response for that date.
+
+### When Members Cannot Respond
+
+RSVPs close, and the event page explains why, when:
+
+- The date has been cancelled.
+- The date has ended.
+- **Registration Enabled** is off.
+- The RSVP **Deadline** has passed. The deadline applies to every date of a repeating event.
+
+## Check Members In
+
+Check-in lets members mark themselves present with a link or QR code, so you do not have to take attendance by hand.
+
+<Steps>
+  <Step title="Open the check-in link">
+    On the event page, select **Check-In Link**. The window shows the link, a QR code, and when check-in opens and closes.
+  </Step>
+  <Step title="Share it">
+    Post the link in your briefing channel or display the QR code at the event.
+  </Step>
+  <Step title="Members check in">
+    Members open the link while signed in to PERSCOM and are marked **Attended**. Members who can check in also see a **Check In** button on their **Up Next** dashboard widget during the window.
+  </Step>
+</Steps>
+
+Check-in rules:
+
+- Check-in opens **one hour before** the event starts and closes **one hour after** it ends. For a repeating event, it applies to the date closest to the current time.
+- A member can check in if they responded to the event, or if the event has **Registration Enabled** turned on.
+- Check-in is not available on a cancelled date.
+
+Only members who can edit the event see **Check-In Link**.
+
+## Take Attendance
+
+Use **Take Attendance** to record attendance yourself or to correct check-ins. It is available on the event page and, for events that have started, in the **Events** list.
+
+1. For a repeating event, choose the **Occurrence**. You can pick any date from the last 90 days.
+2. Under **Registered Members**, check the members who attended. Members already marked attended are checked for you.
+3. Under **Additional Attendees**, add members who attended without registering.
+4. Leave **Mark Unchecked Registrants as No-Show** on to mark everyone who responded Going, but is not checked, as **No Show**. Members who responded Maybe or Can't Go are left unchanged.
+5. Select **Save Attendance**.
+
+You can take attendance again for the same date to make corrections. With **Mark Unchecked Registrants as No-Show** on, a member you uncheck who was previously marked **Attended** becomes **No Show**.
+
+## Create Training Records From Attendance
+
+When an event has **Create Training Records** turned on, every member marked **Attended**, by check-in or by **Take Attendance**, receives a [training record](/guides/personnel/records#training-records). The record's text reads "Attended *event name* on *date*." for a repeating event, or "Attended *event name*." for a one-time event.
+
+PERSCOM creates one training record per member per date, so taking attendance again does not create duplicates.
+
+## Automate Attendance
+
+Marking a member attended or no-show is available as an [automation](/integrations/automations) trigger and a [webhook](/integrations/webhooks) event:
+
+| Trigger                       | When it fires                         |
+| ----------------------------- | ------------------------------------- |
+| `eventregistration.attended`  | A member is marked **Attended**       |
+| `eventregistration.no_show`   | A member is marked **No Show**        |
+
+Use them to award attendance ribbons, notify a member's unit leader, or update a status.
+
+## Related
+
+- [Calendar and Events](/guides/operations/calendar-events)
+- [Readiness](/guides/personnel/readiness)
+- [Records](/guides/personnel/records)

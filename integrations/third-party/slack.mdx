@@ -1,0 +1,45 @@
+---
+title: "Slack"
+description: "Post PERSCOM messages, event reminders, and record notifications to a channel in your Slack workspace."
+---
+
+Connect your Slack workspace to post organization-wide notifications to a Slack channel. Slack works alongside the other notification channels: wherever you choose how a notification is delivered, **Slack** becomes one of the options.
+
+## Connect Your Workspace
+
+You need the **Admin** role in PERSCOM and permission to install apps in your Slack workspace.
+
+<Steps>
+  <Step title="Open Connected Services">
+    In the sidebar, open **Admin** > **Integrations** and select **Connected Services**, then select the **Slack** tab.
+  </Step>
+  <Step title="Connect the workspace">
+    Select **Connect Workspace** and approve the PERSCOM app in Slack. When you return, the **Workspace** badge shows your workspace's name.
+  </Step>
+  <Step title="Turn on notifications">
+    Turn on **Notifications** and choose the **Channel** to post to. Only public channels are listed.
+  </Step>
+  <Step title="Save">
+    Select **Save changes**.
+  </Step>
+</Steps>
+
+PERSCOM can post to any public channel without being invited to it. To use a different workspace, or to renew the connection, select **Reconnect**. To stop posting to Slack and revoke PERSCOM's access, select **Disconnect**.
+
+## Send Notifications to Slack
+
+Choose **Slack** as a channel on:
+
+- [Messages](/integrations/automations#send-message), including messages sent by automations.
+- Event reminders and other event notifications.
+- Record notifications, configured per record type in **Admin** > **Settings** > **Notifications**.
+
+Slack is an organization-wide channel: each notification is posted **once** to your Slack channel, no matter how many members it is addressed to. Posts include the notification's title, details, and an **Open in PERSCOM** button when the notification links to a page.
+
+<Note>
+  The **Slack** option only appears once **Notifications** is turned on and a **Channel** is selected.
+</Note>
+
+## What PERSCOM Can Access
+
+The PERSCOM app asks Slack for three permissions: to post messages, to post in public channels without joining them, and to list your public channels so you can pick one. It can't read messages in your workspace.

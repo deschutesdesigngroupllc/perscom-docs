@@ -1,0 +1,221 @@
+---
+title: "Sign In With PERSCOM"
+description: "Use OpenID Connect to let members sign in to your website, forum, or app with their PERSCOM account."
+---
+
+PERSCOM is an OpenID Connect (OIDC) provider. Any website, forum, or app that supports "Sign in with OpenID Connect" can let your members sign in with their PERSCOM account and receive their name, email, and roles, without handling PERSCOM passwords.
+
+OpenID Connect is built on [OAuth 2.0](/integrations/oauth). If you only need to call the API on a member's behalf, OAuth is enough; add OpenID Connect when your app needs to know who signed in.
+
+## Before You Start
+
+- You need the **Admin** role to create an OAuth app.
+- Your organization's address is `https://your-organization.perscom.io`, or your custom domain if you use one. Every URL on this page starts with it.
+- Members must be approved, and your organization's subscription must be active, for sign-in to succeed.
+
+## Set Up Sign-In
+
+<Steps>
+  <Step title="Create an OAuth app">
+    In the sidebar, open **Admin** > **Integrations** and select **OAuth Apps**, then select **New client**. Choose the **Type** that matches your app (usually **Regular Web Application** for a server-side website), and add your app's callback URL under **Redirect URL's**. See [OAuth 2.0](/integrations/oauth#register-an-app) for each field.
+  </Step>
+  <Step title="Grant the OpenID scopes">
+    Make sure the client can request `openid`, plus `profile` and `email` if your app needs those details. Clients created with **All Scopes** already can.
+  </Step>
+  <Step title="Copy the credentials">
+    Open the client and copy the **Client ID** and **Client Secret**. The secret is only shown once, when it is created.
+  </Step>
+  <Step title="Configure your app">
+    Most apps only need the discovery URL, the client ID, and the client secret:
+
+    ```text
+    https://your-organization.perscom.io/.well-known/openid-configuration
+    ```
+
+    If your app asks for each endpoint separately, use the values from [Endpoints](#endpoints).
+  </Step>
+</Steps>
+
+## Endpoints
+
+The discovery document at `/.well-known/openid-configuration` lists every endpoint. The client's **Endpoints** tab in PERSCOM shows the same URLs.
+
+| Endpoint      | URL                                      | Purpose                                          |
+| ------------- | ---------------------------------------- | ------------------------------------------------ |
+| Discovery     | `/.well-known/openid-configuration`      | Describes the provider and its endpoints         |
+| Authorization | `/oauth/authorize`                       | Where your app sends members to sign in          |
+| Token         | `/oauth/token`                           | Exchanges an authorization code for tokens       |
+| User Info     | `/oauth/userinfo`                        | Returns the signed-in member's claims            |
+| JWKS          | `/.well-known/jwks.json`                 | Public keys for verifying ID tokens              |
+| End Session   | `/oauth/logout`                          | Signs the member out                             |
+
+## The Sign-In Flow
+
+<Steps>
+  <Step title="Redirect to PERSCOM">
+    Send the member to the authorization endpoint:
+
+    ```text
+    https://your-organization.perscom.io/oauth/authorize
+      ?client_id=YOUR_CLIENT_ID
+      &redirect_uri=https://app.example.com/callback
+      &response_type=code
+      &scope=openid profile email
+      &state=RANDOM_STATE
+      &nonce=RANDOM_NONCE
+    ```
+
+    The member signs in to PERSCOM, if they aren't already, and approves your app.
+  </Step>
+  <Step title="Exchange the code">
+    PERSCOM redirects back to your `redirect_uri` with a `code`. Exchange it at the token endpoint:
+
+    ```bash
+    curl -X POST https://your-organization.perscom.io/oauth/token \
+      -d grant_type=authorization_code \
+      -d client_id=YOUR_CLIENT_ID \
+      -d client_secret=YOUR_CLIENT_SECRET \
+      -d redirect_uri=https://app.example.com/callback \
+      -d code=AUTHORIZATION_CODE
+    ```
+  </Step>
+  <Step title="Read the ID token">
+    When the request included the `openid` scope, the response contains an `id_token` alongside the `access_token`:
+
+    ```json
+    {
+      "token_type": "Bearer",
+      "expires_in": 31536000,
+      "access_token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9...",
+      "refresh_token": "def50200a1b2c3...",
+      "id_token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6..."
+    }
+    ```
+
+    Verify the ID token's signature with the keys from the JWKS endpoint, then check its `iss`, `aud`, `exp`, and `nonce` claims before trusting it.
+  </Step>
+</Steps>
+
+`expires_in` depends on how your organization's tokens are configured; read it from the response rather than assuming a value.
+
+## ID Tokens
+
+ID tokens are JSON Web Tokens signed with `RS256`. The header's `kid` identifies the key in the JWKS document.
+
+| Claim       | Value                                                                              |
+| ----------- | ---------------------------------------------------------------------------------- |
+| `iss`       | Your organization's address                                                        |
+| `aud`       | Your client ID                                                                     |
+| `sub`       | The member's PERSCOM ID, as a string                                               |
+| `iat`       | When the token was issued                                                          |
+| `exp`       | When the token expires: one hour after issue at most                               |
+| `auth_time` | When the member authenticated, when known                                          |
+| `nonce`     | The `nonce` you sent to the authorization endpoint, if you sent one                |
+
+The token also carries the member's claims for the scopes you were granted.
+
+## Scopes and Claims
+
+| Scope     | Claims                                                                                                   |
+| --------- | -------------------------------------------------------------------------------------------------------- |
+| `openid`  | Required. Issues an ID token.                                                                            |
+| `email`   | `email`, `email_verified`                                                                                |
+| `profile` | `name`, `preferred_username`, `profile`, `picture`, `phone_number`, `roles`, `locale`, `zoneinfo`, `updated_at`, `tenant` |
+
+<ResponseField name="name" type="string">
+  The member's name.
+</ResponseField>
+
+<ResponseField name="preferred_username" type="string">
+  The member's email address.
+</ResponseField>
+
+<ResponseField name="profile" type="string">
+  The URL of the member's PERSCOM profile.
+</ResponseField>
+
+<ResponseField name="picture" type="string">
+  The URL of the member's profile photo.
+</ResponseField>
+
+<ResponseField name="phone_number" type="string | null">
+  The member's phone number, if they added one.
+</ResponseField>
+
+<ResponseField name="roles" type="string[]">
+  The names of the member's PERSCOM roles, such as `["Admin"]`. Use them to grant matching permissions in your app.
+</ResponseField>
+
+<ResponseField name="locale" type="string">
+  The language PERSCOM uses, such as `en`.
+</ResponseField>
+
+<ResponseField name="zoneinfo" type="string">
+  The member's time zone, or your organization's when the member hasn't chosen one.
+</ResponseField>
+
+<ResponseField name="updated_at" type="integer">
+  When the member's profile last changed, as a Unix timestamp.
+</ResponseField>
+
+<ResponseField name="tenant" type="string">
+  Your organization's PERSCOM ID.
+</ResponseField>
+
+<ResponseField name="email" type="string">
+  The member's email address.
+</ResponseField>
+
+<ResponseField name="email_verified" type="boolean">
+  Whether the member has verified their email address.
+</ResponseField>
+
+## User Info
+
+Call the user info endpoint with an access token that was granted the `openid` scope to read the member's current claims:
+
+```bash
+curl https://your-organization.perscom.io/oauth/userinfo \
+  -H "Authorization: Bearer ACCESS_TOKEN"
+```
+
+```json
+{
+  "name": "Jane Doe",
+  "preferred_username": "jane@example.com",
+  "profile": "https://your-organization.perscom.io/app/users/42",
+  "email": "jane@example.com",
+  "email_verified": true,
+  "picture": "https://...",
+  "phone_number": null,
+  "roles": ["User"],
+  "locale": "en",
+  "zoneinfo": "America/Chicago",
+  "updated_at": 1768487400,
+  "tenant": "12",
+  "id": 42
+}
+```
+
+The response includes the claims for the scopes the token was granted, plus `id`, the member's PERSCOM ID. It does not include a `sub` claim; use `id`, which matches the ID token's `sub`.
+
+## Sign Out
+
+Send the member's browser to the end session endpoint to sign them out of PERSCOM, then back to your app:
+
+```text
+https://your-organization.perscom.io/oauth/logout?post_logout_redirect_uri=https://app.example.com/signed-out
+```
+
+Without `post_logout_redirect_uri`, the member lands on your organization's PERSCOM home page. When your server calls this endpoint with a bearer access token instead of a browser session, PERSCOM revokes **all** of that member's access tokens and responds with `204 No Content` to JSON requests.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="OAuth 2.0" icon="key" href="/integrations/oauth">
+    Create OAuth apps and call the API on a member's behalf.
+  </Card>
+  <Card title="Authentication" icon="lock" href="/api-reference/authentication">
+    API keys, OAuth access tokens, and SSO tokens for the API.
+  </Card>
+</CardGroup>

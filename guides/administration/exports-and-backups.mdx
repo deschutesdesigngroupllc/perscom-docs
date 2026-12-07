@@ -1,0 +1,83 @@
+---
+title: "Exports and Backups"
+description: "Export records to CSV or Excel, and download backups of your organization's database."
+---
+
+PERSCOM gives you two ways to take your data with you. An **export** turns the rows of a table
+into a spreadsheet you can open, filter, and share. A **backup** is a complete copy of your
+organization's database, for safekeeping or migration.
+
+## Export Records to a Spreadsheet
+
+Most tables in PERSCOM can be exported, including members, every record type, and the building
+blocks of your organization such as ranks, units, positions, awards, and qualifications. Exports
+run in the background, so large tables do not block your work.
+
+<Steps>
+  <Step title="Select the Rows">
+    Open the table you want to export, such as **Members**. Filter or search it if you want, then
+    select the rows to export. Use the checkbox in the header to select every row on the page.
+  </Step>
+  <Step title="Start the Export">
+    Select the export action from the bulk actions that appear above the table.
+  </Step>
+  <Step title="Choose Columns">
+    In the export dialog, choose which **Columns** to include and, optionally, rename any column's
+    heading. Select **Export**.
+  </Step>
+  <Step title="Download the File">
+    PERSCOM confirms the export has started. When it finishes, you receive an **Export completed**
+    notification with **Download .csv** and **Download .xlsx** links.
+  </Step>
+</Steps>
+
+The notification also reports how many rows were exported and how many, if any, failed.
+
+<Tip>
+  Member exports include each member's custom field values, along with their name, email, rank,
+  unit, position, specialty, status, and approval state.
+</Tip>
+
+To pull data into another system on a schedule rather than by hand, use the
+[PERSCOM API](/integrations/api) instead.
+
+## Download a Backup
+
+<Note>
+  Backups are available on PERSCOM's hosted service. If you host PERSCOM yourself, back up your
+  database with your own tools. See [Deployment](/guides/deployment).
+</Note>
+
+PERSCOM backs up your organization's database automatically every night. Backups contain your
+database only, not uploaded files such as images and documents.
+
+<Steps>
+  <Step title="Open Backups">
+    Go to **Settings** > **Backups**. The table lists each backup's **Name**, **Size**, and when it
+    was created.
+  </Step>
+  <Step title="Download">
+    Select **Download** on the backup you want. The backup downloads as a `.zip` file.
+  </Step>
+</Steps>
+
+Download links are temporary and expire after 24 hours. Reload the **Backups** page to get a fresh
+link.
+
+### Request a Backup Now
+
+To capture your data before a large change, select **Backup now** at the top of the **Backups**
+page. PERSCOM queues the backup, and it appears in the table once it is ready. Check back later for the
+new copy.
+
+### How Long Backups Are Kept
+
+Older backups are thinned out over time:
+
+| Backup Age            | What Is Kept                  |
+| --------------------- | ----------------------------- |
+| Up to 7 days          | Every backup                  |
+| Up to 16 more days    | One backup per day            |
+| Up to 8 more weeks    | One backup per week           |
+| Up to 4 more months   | One backup per month          |
+| Up to 2 more years    | One backup per year           |

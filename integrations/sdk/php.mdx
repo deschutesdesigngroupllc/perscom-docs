@@ -1,134 +1,246 @@
 ---
 title: 'PHP'
-description: 'Build PERSCOM integrations with the official PHP SDK.'
+description: 'Call the PERSCOM API from PHP with the official SDK.'
 ---
 
-PERSCOM offers an official PHP SDK to help developers integrate with the PERSCOM API. The SDK provides a fluent interface for all API operations.
+The official PHP SDK wraps the PERSCOM API in a fluent interface, so you can list, search, create,
+update, and delete resources without building HTTP requests yourself.
 
 <Card title="View on GitHub" icon="github" href="https://github.com/deschutesdesigngroupllc/perscom-php-sdk">
-  Explore the official PERSCOM PHP SDK repository.
+  Browse the source of the PERSCOM PHP SDK.
 </Card>
 
-## Installation
+## Requirements
 
-Install the SDK using Composer:
+- PHP 8.4 or later
+- [Composer](https://getcomposer.org)
+- A PERSCOM [API key](/api-reference/authentication#create-an-api-key)
+
+## Installation
 
 ```bash
 composer require deschutesdesigngroupllc/perscom-php-sdk
 ```
 
-## Getting Started
+## Connect
 
-The SDK follows the same naming conventions as the PERSCOM API. The examples below demonstrate common operations that apply to all available resources.
+Create a connection with your API key:
 
 ```php
-// The following are examples on the user resource, but the same principles
-// can be applied to any PERSCOM resource. 
+use Perscom\PerscomConnection;
+
 $perscom = new PerscomConnection('YOUR_API_KEY');
-
-// Get a list of a specific resource
-$response = $perscom->users()->all();
-
-// Get a specific resource
-$response = $perscom->users()->get(id: 1);
-
-// Create a resource
-$response = $perscom->users()->create(data: [
-    'name' => 'User 1',
-    'email' => 'user1@email.com'
-]);
-
-// Update a resource
-$response = $perscom->users()->update(id: 1, data: [
-    'name' => 'User 1 New Name'
-]);
-
-// Delete a resource
-$response = $perscom->users()->delete(id: 1);
-
-// Search for a resource
-$response = $perscom->users()->search(
-    value: 'foobar', 
-    sort: new SortObject('first_name', 'asc'), 
-    filter: new FilterObject('created_at', '<', '2024-01-01')
-);
-
-// Batch create a resource
-$response = $perscom->users()->batchCreate([
-    new ResourceObject(data: [
-        'name' => 'User 1',
-        'email' => 'user1@email.com'
-    ]),
-    new ResourceObject(data: [
-        'name' => 'User 2',
-        'email' => 'user2@email.com'
-    ])
-]);
-
-// Batch update a resource
-$response = $perscom->users()->batchUpdate([
-    new ResourceObject(id: 1, data: [
-        'name' => 'User 1 New Name'
-    ]),
-    new ResourceObject(id: 2, data: [
-        'name' => 'User 2 New Name'
-    ])
-]);
-
-// Batch delete a resource
-$response = $perscom->users()->batchDelete([
-    new ResourceObject(id: 1),
-    new ResourceObject(id: 2)
-]);
-
-// Uploading an attachment
-$response = $perscom->users()->attachments(id: 1)->create(data: [
-    'name' => 'Attachment 1',
-    'file' => fopen('/../file.pdf', 'r')
-]);
-
-// Other examples
-$response = $perscom->users()->profile_photo(id: 1)->create(filePath: 'image.jpg');
-$response = $perscom->users()->assignment_records(id: 1)->delete();
-
-// Parse the response into a usable array
-$data = $response->json();
 ```
 
-## Error Handling
+The connection sends requests to `https://api.perscom.io/v2`. It takes two optional arguments
+after the API key:
 
-The PERSCOM SDK throws exceptions when an API error occurs. Catch these exceptions with a standard `try/catch` block. For a more elegant approach, consider using the [promise-based](#promise-support) approach.
+| Argument    | Purpose                                                                                    |
+| ----------- | ------------------------------------------------------------------------------------------ |
+| `perscomId` | Your PERSCOM ID, sent as `X-Perscom-Id`. Needed only with credentials that do not carry it |
+| `baseUrl`   | A different API address, such as another version                                           |
 
 ```php
-try {
-  $perscom = new PerscomConnection('YOUR_API_KEY');
+$perscom = new PerscomConnection(
+    apiKey: 'YOUR_ACCESS_TOKEN',
+    perscomId: 'YOUR_PERSCOM_ID',
+);
+```
 
-  $response = $perscom->users()->all()->json();
+See [Identify Your Organization](/api-reference/authentication#identify-your-organization) for when
+you need the PERSCOM ID.
+
+## Work With Resources
+
+Each resource has a method on the connection, named like the API path in camel case:
+`users()`, `ranks()`, `awardRecords()`, `trainingRecords()`, and so on. The examples below use
+users, and the same methods work on every resource that supports them.
+
+```php
+// List users, 20 per page by default
+$response = $perscom->users()->all(page: 1, limit: 50);
+
+// Include related resources
+$response = $perscom->users()->all(include: ['rank', 'unit']);
+
+// Get one user
+$response = $perscom->users()->get(id: 1, include: 'rank');
+
+// Create a user
+$response = $perscom->users()->create(data: [
+    'name' => 'John Doe',
+    'email' => 'john.doe@example.com',
+]);
+
+// Update a user
+$response = $perscom->users()->update(id: 1, data: [
+    'name' => 'Jonathan Doe',
+]);
+
+// Delete a user
+$response = $perscom->users()->delete(id: 1);
+
+// Read the response body as an array
+$users = $response->json('data');
+```
+
+Every method returns a response object. Call `json()` for the whole body, or `json('data')` for
+just the data.
+
+## Search, Filter, and Sort
+
+`search()` calls the resource's search endpoint. Every argument is optional.
+
+```php
+use Perscom\Data\FilterObject;
+use Perscom\Data\ScopeObject;
+use Perscom\Data\SortObject;
+
+$response = $perscom->users()->search(
+    value: 'Doe',
+    sort: new SortObject('name', 'asc'),
+    filter: [
+        new FilterObject('created_at', '>=', '2024-01-01', 'and'),
+        new FilterObject('approved', '=', true, 'and'),
+    ],
+    include: ['rank'],
+    page: 1,
+    limit: 25,
+);
+
+$response = $perscom->announcements()->search(
+    scope: new ScopeObject('enabled'),
+);
+```
+
+<Note>
+  A `FilterObject` combines with the filters before it using `or` unless you pass `'and'` as the
+  fourth argument.
+</Note>
+
+See [Searching, Filtering, and Sorting](/api-reference/searching-filtering-sorting) for the
+operators and how filters combine.
+
+## Batch Operations
+
+Create, update, or delete several resources in one request with `ResourceObject`:
+
+```php
+use Perscom\Data\ResourceObject;
+
+$response = $perscom->users()->batchCreate([
+    new ResourceObject(data: ['name' => 'User 1', 'email' => 'user1@example.com']),
+    new ResourceObject(data: ['name' => 'User 2', 'email' => 'user2@example.com']),
+]);
+
+$response = $perscom->users()->batchUpdate([
+    new ResourceObject(id: 1, data: ['name' => 'User 1 Renamed']),
+    new ResourceObject(id: 2, data: ['name' => 'User 2 Renamed']),
+]);
+
+$response = $perscom->users()->batchDelete([
+    new ResourceObject(id: 1),
+    new ResourceObject(id: 2),
+]);
+```
+
+## Related Resources
+
+Records that belong to a user are reached through the user:
+
+```php
+// A user's assignment records
+$response = $perscom->users()->assignmentRecords(userId: 1)->all();
+
+// Create an award record for a user
+$response = $perscom->users()->awardRecords(userId: 1)->create(data: [
+    'award_id' => 3,
+    'text' => 'For meritorious service.',
+]);
+
+// Upload a profile photo
+$response = $perscom->users()->profilePhoto(userId: 1)->create(filePath: '/path/to/photo.jpg');
+
+// Upload an attachment
+$response = $perscom->users()->attachments(userId: 1)->create(data: [
+    'name' => 'Enlistment Contract',
+    'file' => fopen('/path/to/contract.pdf', 'r'),
+]);
+```
+
+The same pattern covers `awardRecords()`, `combatRecords()`, `qualificationRecords()`,
+`rankRecords()`, `serviceRecords()`, `trainingRecords()`, `statuses()`, and `coverPhoto()`.
+
+## Other Endpoints
+
+```php
+use Perscom\Enums\RosterType;
+
+// The roster, built automatically or arranged manually
+$response = $perscom->roster()->all();
+$response = $perscom->roster(RosterType::Manual)->all();
+
+// Your organization's settings
+$response = $perscom->settings()->all();
+
+// Clear the API cache
+$response = $perscom->cache()->clear();
+```
+
+## Handle Errors
+
+The SDK throws an exception for every error response. Catch the ones your code can act on:
+
+| Status | Exception                                        |
+| ------ | ------------------------------------------------ |
+| 401    | `Perscom\Exceptions\AuthenticationException`     |
+| 402    | `Perscom\Exceptions\PaymentRequiredException`    |
+| 403    | `Perscom\Exceptions\ForbiddenException`          |
+| 404    | `Perscom\Exceptions\NotFoundHttpException`       |
+| 429    | `Perscom\Exceptions\RateLimitException`          |
+| 500    | `Perscom\Exceptions\ServerErrorException`        |
+| 503    | `Perscom\Exceptions\ServiceUnavailableException` |
+
+Each exception's message is the `error.message` from the API. Other errors, such as a
+`422` validation error, throw Saloon's `Saloon\Exceptions\Request\RequestException`, whose
+`getResponse()` gives you the full response, including the validation `errors`.
+
+```php
+use Perscom\Exceptions\AuthenticationException;
+use Perscom\Exceptions\ForbiddenException;
+use Saloon\Exceptions\Request\RequestException;
+
+try {
+    $users = $perscom->users()->all()->json('data');
 } catch (AuthenticationException $exception) {
-  Log::error('The provided API key is invalid');
+    // The API key is missing, invalid, or expired
+} catch (ForbiddenException $exception) {
+    // The API key does not have the scope this request needs
+} catch (RequestException $exception) {
+    $errors = $exception->getResponse()->json('error.errors');
 }
 ```
 
-## Promise Support
+See [Errors](/api-reference/errors) for every status code the API returns.
 
-The PERSCOM SDK supports asynchronous requests using a promise-based approach. This allows you to handle successful and failed requests more fluently.
+## Send Requests Asynchronously
+
+Send a request without waiting for it, then handle the result with a promise:
 
 ```php
-// Create a PERSCOM instance
-$perscom = new PerscomConnection('YOUR_API_KEY');
+use Perscom\Http\Requests\Crud\GetAllRequest;
+use Saloon\Exceptions\Request\RequestException;
+use Saloon\Http\Response;
 
-// Create a promise
-$promise = $perscom->sendAsync(new GetAllUsersRequest());
+$promise = $perscom->sendAsync(new GetAllRequest(resource: 'users'));
 
-// Send the request
 $promise
-    ->then(function (Response $response) {
-        // Handle successful response
+    ->then(function (Response $response): void {
+        // Handle the response
     })
-    ->otherwise(function (RequestException $exception) {
-        // Handle failed request
+    ->otherwise(function (RequestException $exception): void {
+        // Handle the failure
     });
 
-// Resolve the promise
 $promise->wait();
 ```

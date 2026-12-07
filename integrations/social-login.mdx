@@ -1,0 +1,47 @@
+---
+title: "Social Sign-In"
+description: "Let members sign in to PERSCOM with their Google, Discord, or GitHub account."
+---
+
+Members can sign in to your PERSCOM organization with an existing Google, Discord, or GitHub account instead of a password. Social sign-in is available on every organization's sign-in page with no setup.
+
+| Provider | Also Used For                                                                       |
+| -------- | ----------------------------------------------------------------------------------- |
+| Google   | Sign-in only                                                                        |
+| Discord  | Direct messages, role sync, and slash commands. See [Discord](/integrations/third-party/discord) |
+| GitHub   | Sign-in only                                                                        |
+
+## Sign In With a Provider
+
+On your organization's sign-in page, select **Google**, **Discord**, or **GitHub** and approve the request with the provider.
+
+- If the provider account is already linked to a PERSCOM member, that member is signed in.
+- Otherwise, PERSCOM looks for a member with the same email address as the provider account and links the two.
+- If there is no member with that email address, PERSCOM creates a new account, the same way registering on the sign-in page does.
+
+<Note>
+  Signing in with a provider account that isn't linked yet only works while your organization's registration is open. When registration is closed, only provider accounts that were linked earlier can sign in.
+</Note>
+
+New accounts created through social sign-in follow your organization's registration settings, including any approval step, just like members who register with a password.
+
+## Link or Unlink an Account
+
+Members manage their linked accounts from their own profile:
+
+1. Open the user menu in the top-right corner and select **Profile**.
+2. Select the **Social** tab.
+3. Select **Connect Google Account**, **Connect Discord Account**, or **Connect Github Account**, and approve the request with the provider.
+
+To unlink, select **Disconnect Google Account**, **Disconnect Discord Account**, or **Disconnect Github Account** on the same tab. Unlinking doesn't delete the member's PERSCOM account. Members who have never set a password can set one on the **Password** tab before unlinking, so they can still sign in.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Sign In With PERSCOM" icon="openid" href="/integrations/sso/oidc">
+    Let your own apps sign members in with their PERSCOM account.
+  </Card>
+  <Card title="Discord" icon="discord" href="/integrations/third-party/discord">
+    Connect your Discord server for notifications and role sync.
+  </Card>
+</CardGroup>

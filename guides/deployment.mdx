@@ -1,392 +1,494 @@
 ---
 title: "Deployment"
-description: "Deploy PERSCOM to your own infrastructure using Docker, Kubernetes, or Railway."
+description: "Host PERSCOM yourself with Railway or Docker, configure it, and keep it running."
 ---
 
-PERSCOM can be self-hosted on your own infrastructure. Choose from three deployment options based on your technical requirements and expertise.
+PERSCOM is open source, and you can run it on your own infrastructure instead of using the hosted
+service at perscom.io. This guide covers what a self-hosted installation needs, the supported ways
+to deploy it, and how to configure and maintain it.
 
-## Deployment Options
+<Note>
+  Self-hosting is for teams comfortable running a web application, a database, and background
+  workers. If you would rather not manage servers, [register](/docs/register) for the hosted
+  service instead.
+</Note>
 
-<CardGroup cols={3}>
-  <Card title="Railway" icon="train">
-    One-click deployment with automatic scaling and managed infrastructure.
+## What a Self-Hosted Installation Runs
 
-    **Best for:** Quick setup, minimal DevOps experience
+A self-hosted PERSCOM runs as a **single organization**. Every installation is made of five parts:
+
+| Component     | Purpose                                                              |
+| ------------- | -------------------------------------------------------------------- |
+| **Web**       | Serves the dashboard, the API, and OAuth                             |
+| **Queue**     | Runs background jobs (notifications, exports, webhooks) with Horizon |
+| **Scheduler** | Runs recurring tasks such as event reminders and log cleanup         |
+| **MySQL**     | Stores your data. The Docker setup uses MySQL 8.4                    |
+| **Redis**     | Holds the queue, cache, and sessions                                 |
+
+The web, queue, and scheduler all run from the same application image with different commands.
+
+### Hosted-Only Features
+
+Some features depend on PERSCOM's hosted, multi-organization platform and are not available in a
+self-hosted installation:
+
+- **Billing**, and the subscription checks that go with it
+- **Backups** under **Settings**. Back up your MySQL database with your own tools
+- The **Domain** tab under **Settings** > **Dashboard**. Your address is whatever you set in
+  `APP_URL`
+- AI features, such as **Describe What You Need** in the Organization Builder
+
+## Choose a Deployment Method
+
+<CardGroup cols={2}>
+  <Card title="Railway" icon="train" href="#deploy-to-railway">
+    One-click deployment with the database, cache, and workers provisioned for you.
   </Card>
-  <Card title="Docker" icon="docker">
-    Run locally or on any server with Docker Compose.
-
-    **Best for:** Development, small deployments, full control
-  </Card>
-  <Card title="Kubernetes" icon="dharmachakra">
-    Production-grade deployment with Helm charts.
-
-    **Best for:** Large organizations, high availability requirements
+  <Card title="Docker" icon="docker" href="#deploy-with-docker">
+    Build the production image and run it on any server or container platform.
   </Card>
 </CardGroup>
 
-## Railway (One-Click Deployment)
+To try PERSCOM on your own computer first, see
+[Run Locally With Docker Compose](#run-locally-with-docker-compose).
 
-Railway provides the fastest path to a running PERSCOM instance. It handles infrastructure, databases, and scaling automatically.
+## Deploy to Railway
 
-### Deploy To Railway
-
-Click the button below to deploy PERSCOM to Railway:
+Railway builds PERSCOM from the repository's `Dockerfile` and provisions everything it needs.
 
 <a href="https://railway.com/deploy/perscom?referralCode=O-oe8s" target="_blank">
   <img src="https://railway.com/button.svg" alt="Deploy on Railway" />
 </a>
 
-### What Railway Provisions
+<Steps>
+  <Step title="Start the Deployment">
+    Select **Deploy on Railway** above and sign in to Railway, or create an account.
+  </Step>
+  <Step title="Review the Services">
+    The template creates the PERSCOM application, a worker for queued and scheduled tasks, a MySQL
+    database, and Redis, and sets the environment variables that connect them.
+  </Step>
+  <Step title="Deploy">
+    Start the deployment and wait for the build to finish. Database migrations run automatically
+    when the application starts, and the first launch installs PERSCOM.
+  </Step>
+  <Step title="Sign In">
+    Open the URL Railway assigns to the application, then follow
+    [Secure the First Administrator](#secure-the-first-administrator).
+  </Step>
+</Steps>
 
-Railway automatically creates and configures:
+To use your own domain, add it in Railway's service settings, then update `APP_URL`, `API_URL`,
+and `AUTH_URL` to match. See [Environment Variables](#environment-variables). For plans and
+prices, see Railway's pricing page.
 
-- **Laravel Application** — The main PERSCOM web application
-- **Queue Worker** — Background job processing with Horizon
-- **Scheduler** — Automated tasks and cron jobs
-- **MySQL Database** — Persistent data storage
-- **Redis Cache** — Session and cache storage
+## Deploy With Docker
 
-### Deployment Steps
+The repository's `Dockerfile` has a `production` target built on the
+[serversideup/php](https://serversideup.net/open-source/docker-php/) image, with PHP 8.4, Nginx,
+and your compiled front-end assets. The container serves HTTP on port `8080`.
 
-1. Click the **Deploy on Railway** button above.
-2. Sign in to Railway (or create an account).
-3. Authorize Railway to access the repository.
-4. Wait for the build to complete (approximately 5-10 minutes).
-5. Access your PERSCOM instance at the provided URL.
-
-Railway automatically configures all required environment variables and connects services together.
-
-### Railway Pricing
-
-Railway offers usage-based pricing:
-
-- **Hobby Plan** — $5/month, suitable for small organizations
-- **Pro Plan** — $20/month, includes team features and priority support
-
-Monitor your resource usage in the Railway dashboard to optimize costs.
-
-## Docker Compose (Local/Self-Hosted)
-
-Docker Compose is ideal for local development or deploying to a single server.
-
-### Prerequisites
-
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed
-- [Git](https://git-scm.com/) installed
-- At least 4GB of available RAM
-
-### Quick Start
-
-1. **Clone the repository:**
-
-   ```bash
-   git clone https://github.com/deschutesdesigngroupllc/perscom-app.git
-   cd perscom-app
-   ```
-
-2. **Copy the environment file:**
-
-   ```bash
-   cp .env.example .env
-   ```
-
-3. **Start the containers:**
-
-   ```bash
-   docker compose up -d
-   ```
-
-4. **Run the setup command:**
-
-   ```bash
-   docker compose exec perscom composer setup
-   ```
-
-5. **Access PERSCOM** at `http://localhost:8080`
-
-### Services
-
-Docker Compose starts the following services:
-
-| Service | Description | Port |
-|---------|-------------|------|
-| `perscom` | Main web application | 8080 |
-| `mysql` | MySQL 8.4 database | 3306 |
-| `redis` | Redis cache | 6379 |
-| `horizon` | Queue worker | — |
-| `scheduler` | Task scheduler | — |
-
-### Configuration
-
-Edit your `.env` file to customize the deployment:
+### Build the Image
 
 ```bash
-# Application
-APP_NAME="My Organization"
-APP_URL=http://localhost:8080
-APP_ENV=production
-APP_DEBUG=false
-
-# Database
-DB_CONNECTION=mysql
-DB_HOST=mysql
-DB_PORT=3306
-DB_DATABASE=perscom
-DB_USERNAME=root
-DB_PASSWORD=your_secure_password
-
-# Cache & Sessions
-CACHE_STORE=redis
-SESSION_DRIVER=redis
-QUEUE_CONNECTION=redis
-REDIS_HOST=redis
+git clone https://github.com/deschutesdesigngroupllc/perscom-app.git
+cd perscom-app
+docker build --target production -t perscom:latest .
 ```
 
-### Common Commands
+<Warning>
+  Front-end settings are compiled into the image when it is built. To enable live notifications
+  (Pusher) or Cloudflare Turnstile, pass them as build arguments:
+  `--build-arg VITE_PUSHER_APP_KEY=…`, `--build-arg VITE_PUSHER_APP_CLUSTER=…`, and
+  `--build-arg VITE_CLOUDFLARE_TURNSTILE_SITE_KEY=…`. Changing them later requires a rebuild.
+</Warning>
+
+### Generate Secrets
+
+PERSCOM needs four secrets that the production image does not create for you. Generate them once
+with the image you built, and store them with your other secrets.
 
 ```bash
-# Start all services
-docker compose up -d
+# Application encryption key (APP_KEY)
+docker run --rm perscom:latest php artisan key:generate --show
 
-# Stop all services
-docker compose down
+# API token signing secret (JWT_SECRET)
+docker run --rm perscom:latest php artisan jwt:secret --show
 
-# View logs
-docker compose logs -f
-
-# Access the application container
-docker compose exec perscom bash
-
-# Run artisan commands
-docker compose exec perscom php artisan migrate
-
-# Rebuild after code changes
-docker compose build --no-cache
-docker compose up -d
+# OAuth key pair (PASSPORT_PRIVATE_KEY and PASSPORT_PUBLIC_KEY)
+docker run --rm perscom:latest sh -c \
+  "php artisan passport:keys --force >/dev/null && cat storage/oauth-private.key storage/oauth-public.key"
 ```
 
-### Production Considerations
+The last command prints the private key followed by the public key. Set each one, including its
+`-----BEGIN` and `-----END` lines, as the value of `PASSPORT_PRIVATE_KEY` and
+`PASSPORT_PUBLIC_KEY`.
 
-For production Docker deployments:
+<Warning>
+  Keep these values stable. Changing `APP_KEY` makes encrypted data unreadable, and changing
+  `JWT_SECRET` or the OAuth keys invalidates existing sign-ins and API tokens.
+</Warning>
 
-1. **Use the production target:**
+### Run the Containers
 
-   Modify `compose.yaml` to use the `production` target instead of `development`:
+Run three containers from the same image, all with the same environment variables:
 
-   ```yaml
-   services:
-     perscom:
-       build:
-         target: production
-   ```
+| Container | Command                     | Extra Settings                         |
+| --------- | --------------------------- | -------------------------------------- |
+| Web       | The image default           | `RUN_SETUP=1`, and publish port `8080` |
+| Queue     | `php artisan horizon`       | None                                   |
+| Scheduler | `php artisan schedule:work` | None                                   |
 
-2. **Set secure passwords** for MySQL and Redis.
+Set `RUN_SETUP=1` on the web container only. On its first launch it installs PERSCOM: it seeds
+the default roles and permissions, a sample organization structure, and the first administrator.
+On every later start it sees that PERSCOM is already installed and does nothing.
 
-3. **Configure a reverse proxy** (nginx, Traefik, or Caddy) for SSL termination.
+Every container runs database migrations when it starts (`AUTORUN_LARAVEL_MIGRATION=true` is the
+image default), and migrations are locked so containers never run them at the same time.
 
-4. **Enable backups** for the MySQL volume.
+This Compose file is an example of the three containers. Adapt it to your platform:
 
-5. **Set `APP_DEBUG=false`** and `APP_ENV=production`.
+```yaml compose.production.yaml
+x-perscom: &perscom
+  image: perscom:latest
+  env_file: .env.production
+  restart: unless-stopped
+  volumes:
+    - storage:/var/www/html/storage/app
 
-## Kubernetes (Helm Charts)
-
-For production environments requiring high availability and scalability, deploy PERSCOM to Kubernetes using Helm charts.
-
-### Prerequisites
-
-- Kubernetes cluster (1.24+)
-- [Helm](https://helm.sh/) (3.0+)
-- `kubectl` configured for your cluster
-- Persistent volume provisioner (for MySQL and Redis)
-
-### Add The Helm Repository
-
-```bash
-helm repo add perscom https://charts.perscom.io
-helm repo update
-```
-
-### Install PERSCOM
-
-```bash
-helm install perscom perscom/perscom \
-  --namespace perscom \
-  --create-namespace \
-  --set app.url=https://your-domain.com \
-  --set mysql.auth.rootPassword=your_secure_password \
-  --set redis.auth.password=your_redis_password
-```
-
-### Configuration Values
-
-Create a `values.yaml` file for custom configuration:
-
-```yaml
-# Application settings
-app:
-  name: "My Organization"
-  url: "https://perscom.example.com"
-  env: production
-  debug: false
-
-# Replica counts
-replicaCount:
-  web: 2
-  horizon: 1
-  scheduler: 1
-
-# Resource limits
-resources:
+services:
   web:
-    requests:
-      cpu: 250m
-      memory: 512Mi
-    limits:
-      cpu: 1000m
-      memory: 1Gi
+    <<: *perscom
+    environment:
+      RUN_SETUP: "1"
+    ports:
+      - "8080:8080"
 
-# Ingress configuration
-ingress:
-  enabled: true
-  className: nginx
-  annotations:
-    cert-manager.io/cluster-issuer: letsencrypt
-  hosts:
-    - host: perscom.example.com
-      paths:
-        - path: /
-          pathType: Prefix
-  tls:
-    - secretName: perscom-tls
-      hosts:
-        - perscom.example.com
+  horizon:
+    <<: *perscom
+    command: ["php", "/var/www/html/artisan", "horizon"]
+    stop_signal: SIGTERM
+    healthcheck:
+      test: ["CMD", "healthcheck-horizon"]
 
-# MySQL configuration
-mysql:
-  enabled: true
-  auth:
-    rootPassword: "secure_password"
-    database: perscom
-  primary:
-    persistence:
-      size: 10Gi
+  scheduler:
+    <<: *perscom
+    command: ["php", "/var/www/html/artisan", "schedule:work"]
+    stop_signal: SIGTERM
+    healthcheck:
+      test: ["CMD", "healthcheck-schedule"]
 
-# Redis configuration
-redis:
-  enabled: true
-  auth:
-    password: "redis_password"
+volumes:
+  storage:
 ```
 
-Install with your custom values:
+The example mounts a shared volume for uploaded files. If you store uploads in S3-compatible
+storage instead, set `FILESYSTEM_DISK=s3` and the `AWS_*` variables and drop the volume.
+
+### Put PERSCOM Behind HTTPS
+
+Run a reverse proxy, such as Nginx, Caddy, or Traefik, or your platform's load balancer, in front
+of the web container to terminate TLS. Route all three hostnames, from `APP_URL`, `API_URL`, and
+`AUTH_URL`, to port `8080` on the web container.
+
+The proxy must forward the original `Host` header. PERSCOM serves the dashboard, the API, and
+sign-in callbacks only on the hostnames set in those three variables.
+
+The web container answers health checks at `/up`.
+
+### Choose the Sample Structure
+
+The first launch seeds a military-style sample structure. To start from a different preset, or
+with no sample structure, leave `RUN_SETUP` off and install once by hand before you start the
+containers:
 
 ```bash
-helm install perscom perscom/perscom \
-  --namespace perscom \
-  --create-namespace \
-  -f values.yaml
+# Fire service preset
+docker run --rm --env-file .env.production perscom:latest php artisan perscom:install --seeder=fire -n
+
+# Law enforcement preset
+docker run --rm --env-file .env.production perscom:latest php artisan perscom:install --seeder=law -n
+
+# No sample structure
+docker run --rm --env-file .env.production perscom:latest php artisan perscom:install --no-seed -n
 ```
 
-### Scaling
+Every option still creates the default roles and the first administrator.
 
-Scale the web application horizontally:
+<Warning>
+  Never run `perscom:install --force` or `composer setup` on an installation you use. `--force`
+  resets the application and **deletes all of your data**, and `composer setup` runs it.
+</Warning>
 
-```bash
-kubectl scale deployment perscom-web --replicas=3 -n perscom
-```
+## Secure the First Administrator
 
-Or configure auto-scaling:
+The installer creates one administrator with the **Admin** role:
 
-```yaml
-autoscaling:
-  enabled: true
-  minReplicas: 2
-  maxReplicas: 10
-  targetCPUUtilizationPercentage: 70
-```
+| Field    | Value                           |
+| -------- | ------------------------------- |
+| Email    | `test@deschutesdesigngroup.com` |
+| Password | `password`                      |
 
-### Upgrading
+<Warning>
+  These credentials are public. Sign in immediately, open your profile from the user menu, and
+  change the email address and password. Then turn on multi-factor authentication for the account.
+</Warning>
 
-```bash
-helm repo update
-helm upgrade perscom perscom/perscom -n perscom -f values.yaml
-```
+Next, set your organization's name, email, and timezone under **Settings** > **Organization**, and
+decide who can register under **Settings** > **Registration**. See the
+[Administration Overview](/guides/administration/overview).
 
 ## Environment Variables
 
-Key environment variables for all deployment methods:
+Set these on every container. Values shown are examples.
 
-### Required
+### Application
 
-| Variable | Description |
-|----------|-------------|
-| `APP_KEY` | Application encryption key (auto-generated during setup) |
-| `APP_URL` | Public URL of your PERSCOM instance |
-| `DB_HOST` | Database hostname |
-| `DB_DATABASE` | Database name |
-| `DB_USERNAME` | Database username |
-| `DB_PASSWORD` | Database password |
+| Variable    | Required | Description                                                       |
+| ----------- | -------- | ----------------------------------------------------------------- |
+| `APP_NAME`  | No       | The application name used in emails and page titles               |
+| `APP_ENV`   | Yes      | Set to `production`. Most scheduled tasks only run in production  |
+| `APP_DEBUG` | Yes      | Set to `false` in production                                      |
+| `APP_KEY`   | Yes      | The encryption key from `php artisan key:generate --show`         |
+| `APP_URL`   | Yes      | The dashboard address, such as `https://perscom.example.com`      |
+| `API_URL`   | Yes      | The API address, such as `https://api.perscom.example.com`        |
+| `AUTH_URL`  | Yes      | The sign-in callback address, such as `https://auth.perscom.example.com` |
+
+`APP_URL`, `API_URL`, and `AUTH_URL` must each be a separate hostname with no port. PERSCOM
+matches incoming requests against these hostnames, so an address that includes a port, such as
+`http://localhost:8080`, never matches and every page returns Not Found. Put a reverse proxy in
+front of PERSCOM so it is reachable on the standard port.
+
+Leave `TENANT_ENABLED` unset. It switches on the multi-organization mode used by the hosted
+service.
+
+### Database, Cache, and Queue
+
+| Variable           | Required | Description                                |
+| ------------------ | -------- | ------------------------------------------ |
+| `DB_CONNECTION`    | Yes      | `mysql`                                    |
+| `DB_HOST`          | Yes      | Database hostname                          |
+| `DB_PORT`          | Yes      | Database port, usually `3306`              |
+| `DB_DATABASE`      | Yes      | Database name                              |
+| `DB_USERNAME`      | Yes      | Database username                          |
+| `DB_PASSWORD`      | Yes      | Database password                          |
+| `REDIS_HOST`       | Yes      | Redis hostname                             |
+| `REDIS_PORT`       | Yes      | Redis port, usually `6379`                 |
+| `REDIS_PASSWORD`   | Yes      | Redis password, or `null` for none         |
+| `QUEUE_CONNECTION` | Yes      | `redis`. Horizon processes the Redis queue |
+| `CACHE_STORE`      | Yes      | `redis`                                    |
+| `SESSION_DRIVER`   | Yes      | `redis`                                    |
+
+### API Authentication
+
+| Variable               | Required | Description                          |
+| ---------------------- | -------- | ------------------------------------ |
+| `JWT_SECRET`           | Yes      | From `php artisan jwt:secret --show` |
+| `PASSPORT_PRIVATE_KEY` | Yes      | The OAuth private key                |
+| `PASSPORT_PUBLIC_KEY`  | Yes      | The OAuth public key                 |
+
+### Email
+
+PERSCOM sends invitations, password resets, verification codes, and notifications by email.
+
+| Variable            | Required  | Description                                                     |
+| ------------------- | --------- | --------------------------------------------------------------- |
+| `MAIL_MAILER`       | Yes       | The mail driver, such as `smtp`, `ses`, `postmark`, or `resend` |
+| `MAIL_HOST`         | With SMTP | SMTP server hostname                                            |
+| `MAIL_PORT`         | With SMTP | SMTP server port                                                |
+| `MAIL_USERNAME`     | With SMTP | SMTP username                                                   |
+| `MAIL_PASSWORD`     | With SMTP | SMTP password                                                   |
+| `MAIL_FROM_ADDRESS` | Yes       | The address emails are sent from                                |
+| `MAIL_FROM_NAME`    | No        | The name emails are sent from                                   |
+
+### File Storage
+
+| Variable                      | Required | Description                                        |
+| ----------------------------- | -------- | -------------------------------------------------- |
+| `FILESYSTEM_DISK`             | No       | `local` (the default) or `s3`                      |
+| `AWS_ACCESS_KEY_ID`           | With S3  | Access key for S3-compatible storage               |
+| `AWS_SECRET_ACCESS_KEY`       | With S3  | Secret key for S3-compatible storage               |
+| `AWS_DEFAULT_REGION`          | With S3  | Storage region                                     |
+| `AWS_BUCKET`                  | With S3  | Bucket for uploaded files                          |
+| `AWS_ENDPOINT`                | No       | Endpoint for S3-compatible services other than AWS |
+| `AWS_USE_PATH_STYLE_ENDPOINT` | No       | `true` for services that require path-style URLs   |
 
 ### Optional Integrations
 
-| Variable | Description |
-|----------|-------------|
-| `MAIL_MAILER` | Email driver (smtp, ses, mailgun, etc.) |
-| `DISCORD_BOT_TOKEN` | Discord bot token for notifications |
-| `TWILIO_ACCOUNT_SID` | Twilio account for SMS notifications |
-| `PUSHER_APP_KEY` | Pusher credentials for real-time updates |
-| `STRIPE_KEY` | Stripe API key for billing (if applicable) |
+Leave a group unset to turn the feature off.
 
-## Security Best Practices
+| Feature             | Variables                                                                         |
+| ------------------- | --------------------------------------------------------------------------------- |
+| Live notifications  | `BROADCAST_CONNECTION=pusher`, `PUSHER_APP_ID`, `PUSHER_APP_KEY`, `PUSHER_APP_SECRET`, `PUSHER_APP_CLUSTER` |
+| SMS notifications   | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM`                          |
+| Discord             | `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `DISCORD_BOT_TOKEN`, `DISCORD_PUBLIC_KEY`, `DISCORD_REDIRECT_URL`, `DISCORD_INSTALL_REDIRECT_URL` |
+| Slack               | `SLACK_CLIENT_ID`, `SLACK_CLIENT_SECRET`, `SLACK_INSTALL_REDIRECT_URL`            |
+| Sign in with Google | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URL`                 |
+| Sign in with GitHub | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `GITHUB_REDIRECT_URL`                 |
+| Bot protection      | `CLOUDFLARE_TURNSTILE_SITE_KEY`, `CLOUDFLARE_TURNSTILE_SECRET_KEY`                |
+| Error reporting     | `SENTRY_LARAVEL_DSN`                                                              |
+
+A social sign-in option appears on the sign-in page only when both its client ID and secret are
+set. Point each provider's redirect URL at your `AUTH_URL` host, for example
+`https://auth.perscom.example.com/google/callback`.
+
+The Pusher and Turnstile site keys are also needed when you build the image. See
+[Build the Image](#build-the-image).
+
+## Scheduled Tasks
+
+The scheduler container runs PERSCOM's recurring tasks. These run once a day, and only when
+`APP_ENV` is `production`:
+
+- Calculate upcoming dates for repeating events
+- Send event reminders
+- Send recurring messages
+- Run scheduled automations
+- Remind members of expiring API keys
+- Delete API logs older than 30 days
+
+## Upgrade PERSCOM
+
+<Steps>
+  <Step title="Back Up Your Database">
+    Take a backup of your MySQL database before every upgrade.
+  </Step>
+  <Step title="Get the New Version">
+    Pull the latest code with `git pull`, then rebuild the image with
+    `docker build --target production -t perscom:latest .`.
+  </Step>
+  <Step title="Restart the Containers">
+    Restart the web, queue, and scheduler containers on the new image. Migrations run
+    automatically when they start.
+  </Step>
+</Steps>
+
+On Railway, redeploy the service to build the latest version.
+
+## Run Locally With Docker Compose
+
+The repository's `compose.yaml` runs a development copy of PERSCOM with MySQL, Redis, Horizon, and
+the scheduler. It mounts your checkout into the containers, so it is meant for evaluation and
+development, not production.
+
+<Steps>
+  <Step title="Clone the Repository">
+    ```bash
+    git clone https://github.com/deschutesdesigngroupllc/perscom-app.git
+    cd perscom-app
+    ```
+  </Step>
+  <Step title="Create Your Environment File">
+    ```bash
+    cp .env.example .env
+    ```
+
+    In `.env`, set these values so the addresses work on your computer without a port:
+
+    ```bash .env
+    APP_URL=http://localhost
+    APP_PORT=80
+    API_URL=http://api.localhost
+    AUTH_URL=http://auth.localhost
+    ```
+  </Step>
+  <Step title="Start the Containers">
+    ```bash
+    docker compose up -d
+    ```
+
+    On its first start, the `perscom` container installs dependencies, generates keys, builds the
+    front end, and installs PERSCOM. This takes several minutes. Follow its progress with
+    `docker compose logs -f perscom`.
+  </Step>
+  <Step title="Sign In">
+    Open `http://localhost` and sign in as the
+    [first administrator](#secure-the-first-administrator).
+  </Step>
+</Steps>
+
+The development setup runs these services:
+
+| Service     | Purpose         | Host Port                    |
+| ----------- | --------------- | ---------------------------- |
+| `perscom`   | Web application | `APP_PORT`, default `8080`   |
+| `mysql`     | MySQL 8.4       | `DB_PORT`, default `3306`    |
+| `redis`     | Redis           | `REDIS_PORT`, default `6379` |
+| `horizon`   | Queue worker    | None                         |
+| `scheduler` | Task scheduler  | None                         |
+
+Common commands:
+
+```bash
+# Stop all services
+docker compose down
+
+# Follow the logs
+docker compose logs -f
+
+# Open a shell in the application container
+docker compose exec perscom bash
+
+# Apply new migrations after pulling changes
+docker compose exec perscom php artisan migrate
+```
+
+The development setup does not run migrations automatically. After you pull new code, run the
+migration command above.
+
+## Security Checklist
 
 <Warning>
-  Follow these security practices for all production deployments.
+  Review this list before you invite members to a self-hosted installation.
 </Warning>
 
-1. **Generate strong secrets** — Use unique, random values for `APP_KEY`, database passwords, and API keys
-2. **Enable HTTPS** — Always use SSL/TLS in production
-3. **Rotate credentials** — Regularly update passwords and API keys
-4. **Restrict database access** — Only allow connections from application servers
-5. **Enable backups** — Configure automated database backups
-6. **Monitor logs** — Set up log aggregation and alerting
-7. **Keep updated** — Regularly update PERSCOM and dependencies
+1. Change the first administrator's email and password, and turn on multi-factor authentication.
+2. Set `APP_ENV=production` and `APP_DEBUG=false`.
+3. Serve every hostname over HTTPS.
+4. Use strong, unique passwords for MySQL and Redis, and do not expose them to the internet.
+5. Keep `APP_KEY`, `JWT_SECRET`, and the OAuth keys secret and out of version control.
+6. Back up your MySQL database and uploaded files on a schedule, and test restoring them.
+7. Upgrade regularly to receive security fixes.
 
 ## Troubleshooting
 
-### Application Won't Start
+<AccordionGroup>
+  <Accordion title="Every page returns Not Found">
+    The address in your browser does not match `APP_URL`. Check that `APP_URL` has the exact
+    hostname you are visiting and no port, and that your proxy forwards the original `Host`
+    header. API requests must go to the `API_URL` hostname.
+  </Accordion>
+  <Accordion title="The application will not start">
+    Check the web container's logs. Confirm the database is reachable and that `APP_KEY`, the
+    database variables, and the Redis variables are set. Migrations run on startup, so a database
+    error stops the container.
+  </Accordion>
+  <Accordion title="Emails, notifications, or exports never arrive">
+    These run in the background. Confirm the queue container is running `php artisan horizon`, that
+    `QUEUE_CONNECTION=redis`, and that it can reach Redis. Check its status with
+    `php artisan horizon:status`.
+  </Accordion>
+  <Accordion title="Event reminders and scheduled automations do not run">
+    Confirm the scheduler container is running `php artisan schedule:work` and that `APP_ENV` is
+    `production`.
+  </Accordion>
+  <Accordion title="API requests fail with authentication errors">
+    Confirm `JWT_SECRET`, `PASSPORT_PRIVATE_KEY`, and `PASSPORT_PUBLIC_KEY` are set to the same
+    values on every container.
+  </Accordion>
+  <Accordion title="Uploads fail or disappear after a restart">
+    Uploaded files are stored in `storage/app` by default. Mount a persistent volume there, shared
+    by every container, or switch to S3-compatible storage.
+  </Accordion>
+</AccordionGroup>
 
-1. Check logs: `docker compose logs perscom` or `kubectl logs -n perscom`
-2. Verify database connectivity
-3. Ensure all required environment variables are set
-4. Run migrations: `php artisan migrate`
-
-### Database Connection Errors
-
-1. Verify `DB_HOST`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD`
-2. Ensure the database service is running
-3. Check network connectivity between services
-
-### Queue Jobs Not Processing
-
-1. Verify Redis is running and accessible
-2. Check Horizon status: `php artisan horizon:status`
-3. Review Horizon logs for errors
-
-### Permission Errors
-
-1. Ensure `storage/` and `bootstrap/cache/` directories are writable
-2. For Docker, verify volume permissions match the container user
-
-## Support
-
-Need help with deployment?
+## Get Help
 
 <CardGroup cols={2}>
   <Card title="Community Slack" icon="slack" href="https://perscom.io/slack">
-    Get help from the PERSCOM community.
+    Ask the PERSCOM community for help with your installation.
   </Card>
-  <Card title="Documentation" icon="book" href="/docs/support">
-    Browse guides and troubleshooting resources.
+  <Card title="Support" icon="life-ring" href="/docs/support">
+    Find other ways to get help.
   </Card>
 </CardGroup>

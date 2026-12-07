@@ -1,561 +1,314 @@
 ---
 title: "Automations"
-description: "Automate workflows by triggering actions when specific events occur in your organization."
+description: "Run actions automatically when records change, members are updated, or daily checks find something that needs attention."
 ---
 
-Automations enable you to create powerful, event-driven workflows that execute automatically when specific actions occur in PERSCOM. Instead of manually performing repetitive tasks, you can configure automations to send notifications, trigger webhooks, or deliver messages whenever personnel records change, forms are submitted, or users are updated.
+Automations carry out routine work for you. Each automation waits for a **trigger**, such as a new award record or a credential that is about to expire, checks an optional **condition**, and then performs one **action**: send a webhook, send a message, or update a member's profile.
 
-## Use Cases
+For the full list of triggers, context fields, functions, and template filters, see the [Automations Reference](/integrations/automations-reference).
 
-Automations are useful for:
+## How Automations Run
 
-- **Notifications**: Send messages to team members when a user receives a new award or promotion
-- **External integrations**: Trigger webhooks to sync data with external systems like Discord, Slack, or custom applications
-- **Approval workflows**: Notify supervisors when new form submissions require review
-- **Audit trails**: Send automated messages when critical personnel changes occur
-- **Onboarding**: Welcome new users with automated messages when their accounts are created
+<Steps>
+  <Step title="A trigger fires">
+    Something happens in PERSCOM, such as a rank record being created, or a daily check runs. PERSCOM finds every enabled automation that uses that trigger.
+  </Step>
+  <Step title="The condition is checked">
+    If the automation has a condition, PERSCOM evaluates it against the record that fired the trigger. When the condition returns `false`, nothing else happens.
+  </Step>
+  <Step title="The run limit is checked">
+    If the automation has already run as often as its **Run Limit** allows for this record, it is skipped.
+  </Step>
+  <Step title="The action runs">
+    PERSCOM sends the webhook, sends the message, or updates the record, and writes an entry to the automation's logs.
+  </Step>
+</Steps>
 
-## How Automations Work
+Automations run in the background a few moments after the trigger fires, so they never slow down the page you are working on. When several automations share a trigger, PERSCOM runs them in order of **Priority**, highest number first.
 
-Each automation consists of three components:
+## Find Automations
 
-1. **Trigger**: The event that starts the automation (e.g., "User Created" or "Award Record Updated")
-2. **Condition** (optional): An expression that determines whether the action should execute
-3. **Action**: What happens when the automation runs (send a webhook or create a message)
+In the sidebar, open **Admin** and select **Automations**. The list shows each automation's trigger, action, whether it is enabled, and how many times it has run. Select **View Logs** to see the run history for every automation.
 
-When the trigger event occurs and any configured conditions are met, the automation executes the specified action and logs the result.
+## Start From a Template
+
+PERSCOM includes ready-made templates for common workflows. They appear at the top of the **Automations** page, and on the create page under **Use Template**.
+
+| Template                                     | Trigger                | Action          |
+| -------------------------------------------- | ---------------------- | --------------- |
+| Increment Promotion Points on Service Record | Service Record Created | Update Resource |
+| Promote After 30 Days Time in Grade          | User Daily Review      | Update Resource |
+| Remind 14 Days Before a Credential Expires   | Credential Expiring    | Send Message    |
+| Set Inactive After 30 Days Unseen            | User Daily Review      | Update Resource |
+
+Each template lists its prerequisites. Most templates use example IDs, such as a rank or status ID of `1`, that you must replace with the IDs from your organization before you enable the automation.
+
+<Warning>
+  The **Promote After 30 Days Time in Grade** template changes the member's rank directly. It does not create a rank record, so the promotion does not appear in the member's rank history. See [Promotions](/guides/personnel/promotions) to promote members with a full record.
+</Warning>
 
 ## Create an Automation
 
-1. In the sidebar, select **Integrations** > **Automations**.
-2. Select **New automation**.
-3. Configure the automation settings:
-   - **Name**: A descriptive name for the automation
-   - **Description**: Optional explanation of what the automation does
-   - **Priority**: Lower numbers run first when multiple automations share the same trigger (default is 0)
-   - **Enabled**: Toggle to activate or deactivate the automation
+<Steps>
+  <Step title="Open the form">
+    Go to **Admin** > **Automations** and select **New automation**, or select one of the templates.
+  </Step>
+  <Step title="Describe the automation">
+    On the **Automation** tab, fill in:
 
-4. Select the **1. Trigger** tab and choose the event that starts this automation.
-5. (Optional) Select the **2. Condition** tab to add a conditional expression.
-6. Select the **3. Action** tab and configure either a webhook or message action.
-7. Select **Create**.
+    - **Name**: A descriptive name, such as "Post Promotions to Discord".
+    - **Description**: An optional note about what the automation does.
+    - **Priority**: When several automations share a trigger, higher numbers run first. The default is `0`.
+    - **Run Limit**: How often the automation may run for the same record. See [Run Limits](#run-limits).
+    - **Enabled**: Turn this off to pause the automation without deleting it.
+  </Step>
+  <Step title="Choose a trigger">
+    On the **1. Trigger** tab, choose the event that starts the automation. Triggers are grouped by record type. An automation has one trigger; create separate automations to respond to several events.
+  </Step>
+  <Step title="Add a condition (optional)">
+    On the **2. Condition** tab, enter a **Condition Expression**. Select **View Context** to see the fields available for your trigger, **View Functions** to see the helper functions, and **Test** to run the expression against sample data. See [Write Conditions](#write-conditions).
+  </Step>
+  <Step title="Configure the action">
+    On the **3. Action** tab, choose **Send Webhook**, **Send Message**, or **Update Resource** and fill in its settings. See [Actions](#actions).
+  </Step>
+  <Step title="Save">
+    Select **Create**. An enabled automation starts responding to its trigger right away.
+  </Step>
+</Steps>
 
-## Triggers
+## Run Limits
 
-Triggers define which events start your automation. Select one trigger per automation. To respond to multiple events, create separate automations for each.
+The **Run Limit** stops an automation from repeating itself for the same record. It matters most for [scheduled triggers](#scheduled-triggers), which fire every day for every matching member or record.
 
-### Available Triggers
+| Run Limit                 | Behavior                                                          |
+| ------------------------- | ----------------------------------------------------------------- |
+| Every Time                | Runs every time the trigger fires and the condition passes.       |
+| Once Per Resource         | Runs only the first time the condition passes for a given record. |
+| Once Per Resource Per Day | Runs at most once per day for a given record.                     |
 
-| Category | Events |
-|----------|--------|
-| User | User Created, User Updated, User Deleted |
-| Assignment Record | Assignment Record Created, Updated, Deleted |
-| Award Record | Award Record Created, Updated, Deleted |
-| Combat Record | Combat Record Created, Updated, Deleted |
-| Qualification Record | Qualification Record Created, Updated, Deleted |
-| Rank Record | Rank Record Created, Updated, Deleted |
-| Service Record | Service Record Created, Updated, Deleted |
-| Calendar | Calendar Created, Updated, Deleted |
-| Event | Event Created, Updated, Deleted |
-| Message | Message Created, Updated, Deleted |
-| Submission | Submission Created, Updated, Deleted |
+A run only counts toward the limit when its action succeeds, so a failed run is tried again the next time the trigger fires.
 
-## Conditions
+## Write Conditions
 
-Conditions allow you to control when an automation executes based on the data in the triggered event. Conditions use expression syntax to evaluate whether the action should run.
+A condition is an expression that must return `true` for the action to run. Conditions use the [Symfony Expression Language](https://symfony.com/doc/current/reference/formats/expression_language.html) syntax. Leave the field empty to run the action every time.
 
-### Expression Syntax
+Read fields from the record with square brackets:
 
-Conditions use the [Symfony Expression Language](https://symfony.com/doc/current/components/expression_language/syntax.html) syntax. Expressions must evaluate to `true` for the action to execute.
-
-**Basic comparisons:**
-```
-model["status"] == "active"
-model["rank_id"] > 5
-causer["id"] != model["id"]
-```
-
-**Logical operators:**
-```
-model["status"] == "active" and model["approved"] == true
-model["rank_id"] > 5 or model["position_id"] == 1
+```text
+model["rank_id"] == 5
+model["approved"] == true and model["unit_id"] != null
+in_array(model["status_id"], [1, 2, 3])
 ```
 
-**Null checks:**
-```
-causer != null
-model["notes"] != null
-```
+On **Updated** triggers, use `changed()`, `old_value()`, and `new_value()` to react to specific changes:
 
-### Available Context Variables
-
-When writing conditions, you have access to these variables:
-
-| Variable | Type | Description |
-|----------|------|-------------|
-| `model` | object | The record that triggered the event (e.g., the user or award record) |
-| `model_type` | string | The fully qualified class name of the model (e.g., `App\Models\User`) |
-| `model_id` | integer | The ID of the model that triggered the event |
-| `changes` | object | An object containing changed fields with `old` and `new` values for each (update triggers only) |
-| `causer` | object | The user who triggered the event, if available |
-| `causer_id` | integer | The ID of the user who triggered the event |
-| `now` | datetime | The current date and time when the automation runs |
-
-Access properties using array syntax: `model["name"]`, `model["email"]`, `causer["id"]`.
-
-#### The Changes Object
-
-For update triggers, the `changes` object contains only the fields that were modified. Each changed field has `old` and `new` properties:
-
-```json
-{
-  "rank_id": {
-    "old": 5,
-    "new": 6
-  },
-  "position_id": {
-    "old": 2,
-    "new": 3
-  }
-}
-```
-
-Access specific change values:
-- `changes.rank_id.old` — The previous rank ID
-- `changes.rank_id.new` — The new rank ID
-
-#### Full Context Example
-
-Here's an example of the complete context data available for a user update trigger:
-
-```json
-{
-  "model": {
-    "id": 42,
-    "name": "John Doe",
-    "email": "john@example.com",
-    "rank_id": 6,
-    "position_id": 3,
-    "unit_id": 2,
-    "status_id": 1
-  },
-  "model_type": "App\\Models\\User",
-  "model_id": 42,
-  "changes": {
-    "rank_id": {
-      "old": 5,
-      "new": 6
-    }
-  },
-  "causer": {
-    "id": 1,
-    "name": "Admin User",
-    "email": "admin@example.com"
-  },
-  "causer_id": 1,
-  "now": "2024-01-15T14:30:00.000000Z"
-}
-```
-
-### Built-in Functions
-
-Use these functions in your condition expressions:
-
-| Function | Description | Example |
-|----------|-------------|---------|
-| `in_array(needle, haystack)` | Check if a value exists in an array | `in_array(model["status_id"], [1, 2, 3])` |
-| `contains(haystack, needle)` | Check if a string contains a substring | `contains(model["email"], "@example.com")` |
-| `starts_with(haystack, needle)` | Check if a string starts with a prefix | `starts_with(model["name"], "Admin")` |
-| `ends_with(haystack, needle)` | Check if a string ends with a suffix | `ends_with(model["email"], ".gov")` |
-| `changed(key)` | Check if a specific field was changed (checks if key exists in `changes`) | `changed("rank_id")` |
-| `old_value(key)` | Get the previous value of a changed field (shorthand for `changes.key.old`) | `old_value("rank_id")` |
-| `new_value(key)` | Get the new value of a changed field (shorthand for `changes.key.new`) | `new_value("rank_id")` |
-| `blank(value)` | Check if a value is empty | `blank(model["notes"])` |
-| `filled(value)` | Check if a value is not empty | `filled(model["discord_user_id"])` |
-
-### Condition Examples
-
-**Run only when a user is approved:**
-```
-model["approved"] == true
-```
-
-**Run only when rank changes:**
-```
+```text
 changed("rank_id")
+changed("status_id") and new_value("status_id") == 4
+changed("rank_id") and old_value("rank_id") != null
 ```
 
-**Run only when rank increases:**
-```
-changed("rank_id") and new_value("rank_id") > old_value("rank_id")
-```
+<Note>
+  In conditions, always read fields with square brackets, such as `model["name"]`. Dot syntax like `model.name` only works in templates.
+</Note>
 
-**Run only for users with a specific email domain:**
-```
-ends_with(model["email"], "@agency.gov")
-```
+The **Test** button runs your condition against sample data that has no changes, so a condition built on `changed()` always reports **Condition failed** when tested. Check those conditions with a real update and the automation's [logs](#review-automation-logs).
 
-**Run only when triggered by a specific user:**
-```
-causer != null and causer["id"] == 1
-```
-
-### Testing Conditions
-
-Before saving your automation, test your condition:
-
-1. Select a trigger to populate the available fields.
-2. Enter your condition expression.
-3. Select **Test** to evaluate the expression against sample data.
-4. Select **View Fields** to see all available fields for the selected trigger.
-5. Select **View Functions** to see all available functions.
+The [Automations Reference](/integrations/automations-reference#context-variables) lists every context variable and function.
 
 ## Actions
 
-Actions define what happens when an automation triggers and conditions pass. Each automation performs one action.
+Each automation performs one action. Webhook payloads, message content, and field updates are templates written in [Twig](https://twig.symfony.com/doc/3.x/templates.html) syntax, where `{{ model.name }}` inserts a value and `{{ value | filter }}` transforms it.
 
-### Webhook Action
+### Send Webhook
 
-Webhook actions send HTTP requests to external URLs, enabling integration with third-party services.
+Sends the trigger's data to one of your [webhooks](/integrations/webhooks).
 
-1. Select **Send Webhook** as the action type.
-2. Choose an existing webhook from the dropdown.
-3. (Optional) Define a custom payload template using JSON and Twig syntax.
+1. Create the webhook first in **Admin** > **Integrations** > **Webhooks**. A webhook used only by automations doesn't need any events selected.
+2. In **Webhook**, select the webhook. Webhooks are listed by URL.
+3. (Optional) In **Payload Template (JSON)**, define your own payload. Leave it empty to send the full record.
 
-If you don't specify a custom payload, the automation sends the full model data.
+A payload template is a JSON object. Every string value that contains `{{ }}` is rendered with Twig; numbers, booleans, and strings without placeholders are sent unchanged.
 
-> **Note:** Before creating a webhook automation, you must first create a webhook in **Integrations** > **Webhooks**.
-
-#### Custom Payload Templates
-
-Create custom JSON payloads using Twig template syntax. Use `{{ variable }}` to insert dynamic values.
-
-**Example: Discord webhook payload**
 ```json
 {
-  "content": "New user registered: {{ model.name }}",
-  "username": "PERSCOM Bot"
+  "content": "{{ model.name | raw }} was just updated in PERSCOM.",
+  "username": "PERSCOM"
 }
 ```
 
-**Example: Custom integration payload**
-```json
-{
-  "event": "user_promoted",
-  "user": {
-    "id": "{{ model.id }}",
-    "name": "{{ model.name }}",
-    "email": "{{ model.email }}"
-  },
-  "promoted_by": "{{ causer.name }}",
-  "timestamp": "{{ now | date('Y-m-d H:i:s') }}"
-}
-```
+Select **Preview** to render the template with sample data, and **View Filters** to see the available filters.
 
-**Example: Payload with change details**
-```json
-{
-  "event": "rank_changed",
-  "user_id": {{ model_id }},
-  "previous_rank_id": {{ changes.rank_id.old }},
-  "new_rank_id": {{ changes.rank_id.new }},
-  "changed_by": {{ causer_id }}
-}
-```
+<Warning>
+  The template must be valid JSON. Write every placeholder inside a quoted string, such as `"user_id": "{{ model_id }}"`. A placeholder outside quotes makes the template invalid, and the automation sends the full record instead.
+</Warning>
 
-### Message Action
+Rendered values are always strings, and text is HTML-escaped, so a name like `Smith & Sons` becomes `Smith &amp; Sons`. Add the `raw` filter (`{{ model.name | raw }}`) to send text exactly as stored. See [Payloads](/integrations/webhooks#payloads) for the envelope PERSCOM wraps around your template.
 
-Message actions create notifications sent through your configured notification channels.
+### Send Message
 
-1. Select **Send Message** as the action type.
-2. Select one or more notification channels (Email, Database, Discord, SMS).
-3. Enter the message content using Twig syntax for dynamic values.
-4. (Optional) Specify a recipients expression to target specific users.
+Creates a message and sends it through the channels you choose, the same way a message written on the **Messages** page is sent.
 
-#### Message Content
-
-Write your message content using Twig template syntax:
-
-```
-{{ model.name }} has been promoted to {{ model.rank.name }}.
-
-This change was made by {{ causer.name }} on {{ now | date('F j, Y') }}.
-```
-
-**Example with change details:**
-```
-{{ model.name }}'s rank has been updated from ID {{ changes.rank_id.old }} to ID {{ changes.rank_id.new }}.
-```
-
-#### Recipients Expression
-
-Define who receives the message using an expression that returns user IDs:
-
-**Send to the affected user:**
-```
-model["id"]
-```
-
-**Send to the user's supervisor (for record models):**
-```
-model["user_id"]
-```
-
-**Send to multiple users:**
-```
-[model["id"], causer["id"]]
-```
-
-**Conditional recipient:**
-```
-model["supervisor_id"] != null ? model["supervisor_id"] : causer["id"]
-```
-
-If left empty, the message uses the default notification behavior.
-
-### Update Resource Action
-
-Update Resource actions modify existing records in your system based on automation triggers. This enables you to automatically update user profiles or other resources when events occur.
-
-> **Note:** Currently, only User resources are supported for updates.
-
-1. Select **Update Resource** as the action type.
-2. Select the **Target Resource** (currently Users).
-3. Choose a **Lookup Type** to identify which record to update:
-   - **Expression**: Write an expression that returns the ID of the record to update
-   - **Query**: Define field conditions to find the record
-4. Configure the **Field Updates** with the fields and values to set.
-
-#### Lookup Types
-
-**Expression Lookup**
-
-Use an expression that evaluates to the ID of the record you want to update:
-
-```
-model["id"]
-```
-
-This example updates the user who triggered the event. You can also use more complex expressions:
-
-```
-causer["id"]
-```
-
-This updates the user associated with a record (e.g., when an award record is created, update the user who received the award).
-
-**Query Lookup**
-
-Define field-value conditions to find the target record. The system finds the first record matching all conditions.
-
-| Field | Value |
-|-------|-------|
-| `email` | `{{ model.email }}` |
-| `status_id` | `1` |
-
-Query values support Twig syntax for dynamic matching.
-
-#### Field Updates
-
-Define which fields to update and their new values. Values support Twig template syntax, giving you access to all context variables plus a special `target` variable.
-
-| Field | Value |
-|-------|-------|
-| `status_id` | `2` |
-| `notes` | `Updated by automation on {{ now \| date('Y-m-d') }}` |
-| `rank_id` | `{{ target.rank_id \| increment }}` |
-
-#### The Target Variable
-
-When configuring field updates, you have access to a `target` variable containing the current data of the record being updated. This allows you to reference existing values when setting new ones.
-
-**Example: Increment a user's rank:**
-```
-{{ target.rank_id | increment }}
-```
-
-**Example: Append to existing notes:**
-```
-{{ target.notes }} - Updated on {{ now | date('Y-m-d') }}
-```
-
-**Example: Conditional value based on target data:**
-```
-{{ target.status_id == 1 ? 2 : target.status_id }}
-```
-
-#### Resource Update Examples
-
-**Update user status when a form is submitted:**
-
-- **Trigger**: Submission Created
-- **Condition**: `model["form_id"] == 5`
-- **Action**: Update Resource
-- **Lookup Type**: Expression
-- **Lookup Expression**: `model["user_id"]`
-- **Field Updates**:
-  | Field | Value |
-  |-------|-------|
-  | `status_id` | `2` |
-
-**Promote a user when they receive a specific award:**
-
-- **Trigger**: Award Record Created
-- **Condition**: `model["award_id"] == 10`
-- **Action**: Update Resource
-- **Lookup Type**: Expression
-- **Lookup Expression**: `model["user_id"]`
-- **Field Updates**:
-  | Field | Value |
-  |-------|-------|
-  | `rank_id` | `{{ target.rank_id \| increment }}` |
-
-**Update user profile based on external data:**
-
-- **Trigger**: User Updated
-- **Condition**: `changed("external_id") and filled(model["external_id"])`
-- **Action**: Update Resource
-- **Lookup Type**: Query
-- **Query Conditions**:
-  | Field | Value |
-  |-------|-------|
-  | `id` | `{{ model.id }}` |
-- **Field Updates**:
-  | Field | Value |
-  |-------|-------|
-  | `verified` | `true` |
-  | `verified_at` | `{{ now \| date('Y-m-d H:i:s') }}` |
-
-## Twig Filters
-
-Use Twig filters to transform values in your templates. Apply filters using the pipe syntax: `{{ value | filter }}`.
-
-| Filter | Description | Example |
-|--------|-------------|---------|
-| `capitalize` | Capitalize the first character | `{{ model.name \| capitalize }}` |
-| `date` | Format a date | `{{ model.created_at \| date("Y-m-d") }}` |
-| `decrement(n)` | Subtract from a number (default: 1) | `{{ model.rank_id \| decrement(2) }}` |
-| `default` | Provide a fallback value | `{{ model.nickname \| default("N/A") }}` |
-| `escape` | Escape HTML entities | `{{ model.notes \| escape }}` |
-| `first` | Get the first array element | `{{ model.tags \| first }}` |
-| `increment(n)` | Add to a number (default: 1) | `{{ model.rank_id \| increment(5) }}` |
-| `join` | Join array elements | `{{ model.tags \| join(", ") }}` |
-| `json_encode` | Encode value as JSON | `{{ model \| json_encode }}` |
-| `last` | Get the last array element | `{{ model.tags \| last }}` |
-| `length` | Get string or array length | `{{ model.name \| length }}` |
-| `lower` | Convert to lowercase | `{{ model.name \| lower }}` |
-| `nl2br` | Convert newlines to HTML breaks | `{{ model.notes \| nl2br }}` |
-| `raw` | Output without escaping | `{{ model.html_content \| raw }}` |
-| `replace` | Replace text | `{{ model.text \| replace({"foo": "bar"}) }}` |
-| `round` | Round a number | `{{ model.score \| round }}` |
-| `slice` | Extract a portion | `{{ model.notes \| slice(0, 100) }}` |
-| `split` | Split string into array | `{{ model.tags_string \| split(",") }}` |
-| `striptags` | Remove HTML tags | `{{ model.description \| striptags }}` |
-| `title` | Convert to title case | `{{ model.name \| title }}` |
-| `trim` | Remove surrounding whitespace | `{{ model.notes \| trim }}` |
-| `upper` | Convert to uppercase | `{{ model.name \| upper }}` |
-
-## View Automation Logs
-
-Every automation execution is logged for debugging and auditing purposes.
-
-### Access Logs
-
-1. In the sidebar, select **Integrations** > **Automations**.
-2. Select an automation to view its details.
-3. Scroll down to the **Logs** section to see execution history.
-
-Alternatively, view all automation logs:
-
-1. In the sidebar, select **Integrations** > **Automations** > **Logs**.
-
-### Log Details
-
-Each log entry includes:
-
-| Field | Description |
-|-------|-------------|
-| Status | The execution result: Executed, Condition Failed, or Failed |
-| Trigger | The event that triggered the automation |
-| Subject | The record type and ID that triggered the event |
-| Execution Time | How long the automation took to run (in milliseconds) |
-| Executed At | When the automation ran |
-
-Select a log entry to view detailed information:
-
-- **Overview**: Status, timing, and error messages (if any)
-- **Subject**: The triggering record details and the user who caused the event
-- **Condition**: The expression evaluated and whether it passed
-- **Context**: The full data context available to the automation
-- **Action Result**: The payload sent or message created
-
-### Log Statuses
-
-| Status | Description |
-|--------|-------------|
-| Executed | The automation ran successfully |
-| Condition Failed | The condition expression evaluated to false; no action was taken |
-| Failed | An error occurred during execution |
-
-## Debugging Automations
-
-When an automation doesn't work as expected, use these strategies to diagnose the issue.
-
-### Check the Automation Is Enabled
-
-Disabled automations do not run. Verify the **Enabled** toggle is active on the automation's settings page.
-
-### Review Log Entries
-
-1. Open the automation and check the **Logs** section.
-2. Look for entries with **Failed** or **Condition Failed** status.
-3. Select a log entry to view the error message and context.
-
-### Test Your Condition
-
-1. Edit the automation and go to the **2. Condition** tab.
-2. Select **Test** to evaluate your expression against sample data.
-3. Select **View Fields** to verify you're using the correct field paths.
-
-### Verify Field Paths
-
-Field paths are case-sensitive and must use array syntax in expressions. Use **View Fields** to see the exact structure of the context data, including:
-
-- Property names (e.g., `model["name"]`, not `model["Name"]`)
-- Nested relationships (e.g., `model["user"]["email"]`)
-- Available fields for the selected trigger type
-
-### Common Issues
-
-**Condition always fails:**
-- Verify the field path matches the actual data structure
-- Check for typos in field names
-- Ensure you're using the correct comparison operators
-
-**Webhook not received:**
-- Verify the webhook URL is correct and accessible
-- Check that the target service is running
-- Review the webhook configuration in **Integrations** > **Webhooks**
-
-**Message not delivered:**
-- Verify the notification channels are configured correctly
-- Check the recipients expression returns valid user IDs
-- Ensure users have the appropriate notification settings enabled
-
-### Preview Templates
-
-Before saving, preview your templates to catch errors:
-
-1. For webhooks: Select **Preview** next to the payload template field
-2. For messages: Select **Preview** next to the message content field
-
-The preview shows your template rendered with sample data from the selected trigger.
-
-## Best Practices
-
-- **Use descriptive names**: Name automations clearly so their purpose is obvious (e.g., "Notify Discord on User Promotion")
-- **Start with conditions**: Add conditions to prevent automations from running unnecessarily
-- **Test before enabling**: Use the test and preview features to verify your expressions and templates
-- **Monitor logs**: Regularly review automation logs to catch failures early
-- **Use priority**: Set priority values to control execution order when multiple automations share triggers
-- **Keep templates simple**: Complex templates are harder to debug; break complex workflows into multiple automations
+1. Select one or more channels. Only channels that are turned on for your organization appear.
+2. Write the **Message Content**. Use Twig placeholders for record values:
+
+   ```twig
+   {{ model.name }} was updated on {{ model.updated_at | date("F j, Y") }}.
+   ```
+
+3. Enter a **Recipients Expression** that returns the member ID, or list of member IDs, who should receive the message.
+
+| Recipients Expression           | Sends To                                         |
+| ------------------------------- | ------------------------------------------------ |
+| `model["id"]`                   | The member the trigger is about (User triggers)  |
+| `model["user_id"]`              | The member a record belongs to (record triggers) |
+| `causer_id`                     | The person whose change fired the trigger        |
+| `[model["user_id"], causer_id]` | Both of the above                                |
+
+<Warning>
+  If the **Recipients Expression** is empty, or returns no valid member IDs, the message goes to **every member** of your organization. Always set a recipients expression unless you intend an organization-wide message.
+</Warning>
+
+The available channels are:
+
+| Channel           | Delivery                                                                                      |
+| ----------------- | --------------------------------------------------------------------------------------------- |
+| Live              | An instant notification in the member's dashboard                                             |
+| Dashboard         | Stored in the member's notification list to review later                                      |
+| Email             | An email to the member                                                                        |
+| SMS               | A text message to the member's phone. See [SMS](/integrations/third-party/sms)                |
+| Discord (Private) | A direct message from the PERSCOM bot. See [Discord](/integrations/third-party/discord)       |
+| Discord (Public)  | One post to your Discord notification channel, however many recipients                        |
+| Slack             | One post to your Slack notification channel, however many recipients. See [Slack](/integrations/third-party/slack) |
+
+<Note>
+  A message sent by an automation fires the **Message Created** trigger. Don't build an automation on **Message Created** that also sends a message, or it will keep triggering itself.
+</Note>
+
+### Update Resource
+
+Changes fields on a member's profile. **User** is currently the only resource an automation can update.
+
+1. Set **Target Resource** to **User**.
+2. Choose how to find the member in **Find Record By**:
+   - **By Expression (ID)**: A **Lookup Expression** that returns the member's ID, such as `model["user_id"]` or `model["id"]`.
+   - **By Query Conditions**: Pairs of fields and values. PERSCOM updates the first member that matches all of them. Values support Twig, such as `email` set to `{{ model.email }}`.
+3. Under **Field Updates**, add each field to change and its new value. Select **View Updatable Fields** to see which fields you can set.
+
+Field values support Twig and can read the member being updated through the `target` variable:
+
+| Field              | Value                                                                |
+| ------------------ | -------------------------------------------------------------------- |
+| `status_id`        | `4`                                                                  |
+| `approved`         | `true`                                                               |
+| `notes`            | `{{ target.notes }} Reviewed {{ model.updated_at \| date("Y-m-d") }}.` |
+| `promotion_points` | `{{ target.promotion_points \| increment(model.promotion_points) }}` |
+
+Rendered values that look like numbers are saved as numbers, and `true` or `false` are saved as booleans. An automation can never change a member's password, remember token, or email verification date.
+
+<Warning>
+  Saving a member fires the **User Updated** trigger. If an automation on **User Updated** also updates members, give it a condition with `changed()` so it only runs for the change you care about, or it can keep triggering itself.
+</Warning>
+
+## Scheduled Triggers
+
+Five triggers don't wait for someone to make a change. PERSCOM runs them once a day and adds extra fields to `model` that you can use in conditions and templates.
+
+| Trigger                | Fires For                                                       |
+| ---------------------- | --------------------------------------------------------------- |
+| User Daily Review      | Every member, every day                                         |
+| Credential Expiring    | Each credential that expires in the next 30 days, every day     |
+| Credential Expired     | Each credential, on the day it expires                          |
+| Qualification Expiring | Each qualification that expires in the next 30 days, every day  |
+| Qualification Expired  | Each qualification, on the day it expires                       |
+
+A credential or qualification is ignored when the member already holds a newer one of the same kind that expires later or never expires. See [Scheduled Trigger Fields](/integrations/automations-reference#scheduled-trigger-fields) for the extra fields each trigger adds.
+
+Because these triggers fire daily, pair them with a condition and a run limit. For example, to remind a member once, two weeks before a credential expires:
+
+- **Trigger**: Credential Expiring
+- **Condition**: `model["days_until_expiry"] == 14`
+- **Run Limit**: Once Per Resource Per Day
+- **Action**: Send Message, with the **Recipients Expression** `model["user_id"]`
+
+## Examples
+
+<AccordionGroup>
+  <Accordion title="Post every new award to Discord">
+    - **Trigger**: Award Record Created
+    - **Action**: Send Webhook, to a webhook whose URL is a Discord channel webhook
+    - **Payload Template**:
+
+    ```json
+    {
+      "content": "A new award was presented: {{ model.text | striptags | raw }}"
+    }
+    ```
+  </Accordion>
+  <Accordion title="Welcome new members by email">
+    - **Trigger**: User Created
+    - **Action**: Send Message
+    - **Channels**: Email, Dashboard
+    - **Message Content**: `Welcome aboard, {{ model.name }}! Check your dashboard for next steps.`
+    - **Recipients Expression**: `model["id"]`
+  </Accordion>
+  <Accordion title="Mark members inactive after 30 days away">
+    - **Trigger**: User Daily Review
+    - **Condition**: `model["days_since_last_seen"] != null and model["days_since_last_seen"] >= 30 and model["status_id"] != 4`
+    - **Action**: Update Resource
+    - **Find Record By**: By Expression (ID), with the **Lookup Expression** `model["id"]`
+    - **Field Updates**: `status_id` set to `4`
+
+    Replace `4` with the ID of your Inactive status in both places.
+  </Accordion>
+  <Accordion title="Follow up with a member who missed an event">
+    - **Trigger**: Event Registration No Show
+    - **Action**: Send Message
+    - **Channels**: Dashboard, Email
+    - **Message Content**: `We missed you at a recent event. Please check in with your unit leader.`
+    - **Recipients Expression**: `model["user_id"]`
+  </Accordion>
+</AccordionGroup>
+
+## Review Automation Logs
+
+Every time an automation runs, PERSCOM records what happened. Open an automation to see its logs at the bottom of the page, or go to **Admin** > **Automations** > **Logs** to see all of them.
+
+| Column     | Shows                                     |
+| ---------- | ----------------------------------------- |
+| Automation | The automation that ran                   |
+| Trigger    | The event that started it                 |
+| Status     | The outcome                               |
+| Subject    | The type of record that fired the trigger |
+| Time       | How long the run took, in milliseconds    |
+| Executed   | When it ran                               |
+
+Select a log to see its **Overview**, the **Subject** and who triggered it, the **Condition** and its result, the full **Context** the automation saw, and the **Action Result**: the webhook it called, the message it created, or the fields it changed along with their previous values.
+
+| Status           | Meaning                                                              |
+| ---------------- | -------------------------------------------------------------------- |
+| Executed         | The action ran successfully.                                         |
+| Condition Failed | The condition returned `false`, so the action did not run.           |
+| Failed           | Something went wrong. The log's **Error Message** explains what.     |
+
+To keep the logs readable, PERSCOM doesn't log a scheduled trigger whose condition fails, or a run skipped because of its run limit.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="The automation never runs">
+    Check that **Enabled** is on and that the trigger matches the change you are making. Scheduled triggers only run once a day.
+  </Accordion>
+  <Accordion title="Every log says Condition Failed">
+    Open a log and compare its **Context** tab with your expression. Field names are case-sensitive, conditions need square brackets (`model["rank_id"]`), and `changed()` only returns `true` on **Updated** triggers.
+  </Accordion>
+  <Accordion title="The log says Failed">
+    Read the **Error Message**. Common causes are a webhook that was deleted, a message with no content or channels, a lookup expression that doesn't return a member ID ("Target model not found"), or field updates that are all blocked ("No valid fields to update after filtering").
+  </Accordion>
+  <Accordion title="The webhook received the whole record instead of my template">
+    The payload template isn't valid JSON. Put every `{{ }}` placeholder inside quotes and select **Preview** to confirm it renders.
+  </Accordion>
+  <Accordion title="The log says Executed but the webhook didn't arrive">
+    The automation handed the request to the webhook, which delivers it separately and retries on failure. Check **Admin** > **Integrations** > **Webhooks** > **Logs** for the delivery status. See [Delivery and Retries](/integrations/webhooks#delivery-and-retries).
+  </Accordion>
+</AccordionGroup>

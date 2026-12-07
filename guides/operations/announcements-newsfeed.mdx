@@ -1,0 +1,79 @@
+---
+title: "Announcements and Newsfeed"
+description: "Share news with your organization through dashboard announcements, site-wide banners, and the newsfeed."
+---
+
+PERSCOM has two places for news. **Announcements** are messages from leadership, shown on the dashboard and optionally as a banner across every page. The **Newsfeed** is a running stream of activity, such as new records, plus any items you post yourself.
+
+## Announcements
+
+Members see the latest five announcements in the **Recent Announcements** widget on their dashboard, and can open any of them to read it in full.
+
+### Post an Announcement
+
+<Steps>
+  <Step title="Open Announcements">
+    In the sidebar, select **Communications** > **Announcements**, then select **New announcement**.
+  </Step>
+  <Step title="Write it">
+    | Field      | Description                                                                         |
+    | ---------- | ----------------------------------------------------------------------------------- |
+    | Title      | Required. The announcement title.                                                   |
+    | Content    | Required. The body of the announcement. Supports formatting and links.              |
+    | Color      | Required. The banner color when the announcement is shown at the top of all pages. |
+    | Global     | Show the announcement as a banner at the top of every page.                         |
+    | Expiration | Optional. When the announcement should end.                                         |
+  </Step>
+  <Step title="Notify members (optional)">
+    On the **Notifications** tab, turn on **Enabled** to send the announcement out as well. The subject and message are filled in from the title and content as you type. See [Send a Notification](#send-a-notification-with-an-announcement).
+  </Step>
+  <Step title="Save">
+    Select **Create**.
+  </Step>
+</Steps>
+
+### Global Banners
+
+An announcement with **Global** checked appears as a colored banner, using its **Color**, at the top of every page in PERSCOM for every signed-in member. Use it for information everyone must see, such as a server move or an all-hands formation. Keep the content short, since the whole announcement shows in the banner.
+
+### Turn an Announcement Off
+
+The **Announcements** list has an **Enabled** toggle on each row. Turning it off hides the announcement from the dashboard, the banner, and the RSS feed without deleting it. Disabled announcements are marked with a red edge in the list, and you can filter the list by **Enabled** and **Global**.
+
+<Warning>
+  An announcement's **Expiration** date is shown on the dashboard as "Expires in …" or "Expired … ago", but PERSCOM does not yet hide an announcement when it expires. Turn off **Enabled**, or delete the announcement, when it should stop showing.
+</Warning>
+
+### Send a Notification With an Announcement
+
+The **Notifications** tab is available when you create an announcement:
+
+1. Turn on **Enabled**.
+2. On the **Recipients** tab, choose any combination of **Groups**, **Units**, and individual **Users**.
+3. On the **Notification** tab, adjust the **Subject** and **Message** and choose the **Channels**.
+
+The subject and message accept [content tags](/guides/operations/documents-attachments#content-tags), such as `{user_name}`, which are filled in for each recipient. For how each channel delivers, see [Notification Channels](/guides/operations/notifications).
+
+## Newsfeed
+
+The newsfeed shows activity across your organization. Members see the latest five items in the **Recent News** widget on their dashboard.
+
+PERSCOM adds an item automatically whenever an assignment, award, combat, qualification, rank, service, or training record is created, with a headline such as "A rank record has been added for *member name*".
+
+### Post a Newsfeed Item
+
+1. In the sidebar, select **Communications** > **Announcements** > **Newsfeed**.
+2. Select the create button.
+3. Enter a **Headline** and **Text**, and set the **Created At** date and **Author**. The date defaults to now and the author to you.
+4. Select **Create**.
+
+From the **Newsfeed** list you can view, edit, or delete any item, including the ones PERSCOM created.
+
+## Follow in a Feed Reader
+
+Both widgets have an **RSS** link for following announcements or news in a feed reader. See [Calendar Subscriptions and Feeds](/guides/operations/calendar-subscriptions#follow-announcements-and-news-in-a-feed-reader).
+
+## Announcements and the Newsfeed Through the API
+
+- Announcements have full create, read, update, delete, and batch endpoints. Creating one requires `title`, `content`, and `color`. See [create an announcement](/api-reference/endpoints/announcements/create-announcement).
+- The newsfeed is read-only through the API, and members' likes on items can be listed, attached, detached, and synced. See [list newsfeed items](/api-reference/endpoints/newsfeed/get-a-list-of-activity-log) and [list likes](/api-reference/endpoints/newsfeed-likes/get-a-list-of-users).

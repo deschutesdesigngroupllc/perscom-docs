@@ -1,0 +1,64 @@
+---
+title: "Use the Roster"
+description: "Browse your organization by group and unit, filter members, switch layouts, and print the roster."
+---
+
+The **Roster** is an overview of your organization's personnel, organized by group and unit. Open it from **People** > **Roster** in the sidebar.
+
+How members are placed on the roster depends on your roster mode. In **automatic** mode, members appear under their unit, sorted by your sort order. In **manual** mode, members appear in the slots they are assigned to, and empty slots are marked **Vacant**. See [Organization Structure](/guides/organization-structure#roster-modes) to choose a mode and set up groups, units, and slots.
+
+## Browse by Group
+
+Each group appears as a tab across the top of the roster. Select a group to see its units and members. Groups hidden from the roster do not appear.
+
+## Choose a Layout
+
+Use the layout switcher to change how the roster is displayed:
+
+| Layout    | Best for                                                    |
+| --------- | ----------------------------------------------------------- |
+| List      | Scanning names, ranks, and positions in each unit           |
+| Cards     | A visual view with each member's photo and rank             |
+| Org Chart | Seeing how units relate to each other in a group            |
+
+The layout you choose is kept in the page address, so you can bookmark or share a specific view.
+
+## Search and Filter
+
+Use the search box to search by name, rank, position, or specialty. To narrow the roster further, filter by:
+
+- **Rank**
+- **Status**
+- **Position**
+- **Unit**
+- **Online Only**, to show only members who are online now
+
+Select **Clear Filters** to show everyone again.
+
+## Member Badges
+
+If you can view the [Promotion Board](/guides/personnel/promotions) or [Readiness](/guides/personnel/readiness), the roster shows badges next to members who need attention:
+
+| Badge              | Meaning                                                                  |
+| ------------------ | ------------------------------------------------------------------------ |
+| Promotion Eligible | The member meets every requirement for their next rank                   |
+| Expired            | The member has an expired qualification or credential                    |
+| Expiring Soon      | The member has a qualification or credential expiring within 30 days     |
+
+Hover over **Promotion Eligible** to see the rank the member is eligible for.
+
+## Print the Roster
+
+Select **Print** to print the current view. The roster switches to a light theme for printing, and the org chart is scaled to fit on one landscape page.
+
+## Change the Sort Order
+
+The order of members within each unit or slot is set in **Settings** > **Dashboard** on the **Roster** tab. Under **Sort**, add and drag fields into priority order. You can sort by **Rank**, **Position**, **Specialty**, and **Name**. Rank, position, and specialty sort by their configured order.
+
+## Hide Fields From Members
+
+To hide information such as email or status from the roster and member profiles, use **Hidden Fields** in **Settings** > **Dashboard** on the **User Profile** tab. See [Member Profiles](/guides/personnel/member-profile#hide-fields).
+
+## Get the Roster Through the API
+
+The [roster endpoints](/api-reference/endpoints/roster/get-a-list-of-groups) return each group with its units and members, so you can display your roster on your own website. You can also embed the roster with [widgets](/integrations/widgets).

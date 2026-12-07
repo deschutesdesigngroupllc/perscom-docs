@@ -1,31 +1,102 @@
 ---
 title: "Introduction"
-description: "Welcome to the official PERSCOM documentation."
+description: "What PERSCOM is, who it is for, and how its pieces fit together."
 ---
 
-PERSCOM is a comprehensive personnel management suite designed for police, fire, EMS, military, and public safety agencies. The platform provides tools to track performance, assign tasks, recognize accomplishments, manage records, build custom forms, analyze data, and maintain communication across your organization.
+PERSCOM is a hosted personnel management system for organizations that run on ranks, units, and
+service history: military simulation units, police departments, fire and EMS departments, and other
+public safety teams. It keeps your roster, each member's service record, and the tools you use to run
+the organization in one place.
 
 <CardGroup cols={2}>
-  <Card title="Get Started" icon="rocket" href="https://perscom.io/register">
-    Register for a 7-day free trial. No credit card required.
+  <Card title="Get Started" icon="rocket" href="/docs/getting-started">
+    Create your organization and set it up step by step.
   </Card>
-  <Card title="View Demo" icon="desktop" href="https://demo.perscom.io">
-    Explore PERSCOM with a live demonstration.
+  <Card title="View the Demo" icon="desktop" href="https://demo.perscom.io">
+    Explore a sample organization before you sign up.
   </Card>
 </CardGroup>
 
-## Why Choose PERSCOM
+## How PERSCOM Is Organized
 
-Managing personnel records across multiple disconnected systems leads to data inconsistencies and operational inefficiencies. PERSCOM solves this by providing a unified platform purpose-built for public safety organizations.
+Every organization gets its own PERSCOM site at its own web address, such as
+`your-unit.perscom.io`, with its data kept separate from every other organization's. Administrators
+configure the site, and members sign in to see the roster, their own profile, events, and
+announcements.
 
-### All-In-One Platform
+Three ideas sit at the center of PERSCOM:
 
-Every tool in PERSCOM is built and tested by our team—no third-party dependencies. Each feature integrates seamlessly with the others, providing a cohesive experience through a user-friendly interface.
+- **Structure** describes how your organization is built: groups and units, positions and
+  specialties, ranks, statuses, awards, and qualifications. See
+  [Organization Structure](/guides/organization-structure).
+- **Members** are the people in your organization. Each member has a profile showing their rank,
+  unit, position, and status.
+- **Records** make up a member's service history: rank, award, assignment, qualification, training,
+  combat, and service records. Adding a record updates the member's history and notifies them.
 
-### Powerful Integrations
+Who can see and change what is controlled by roles and permissions. See
+[Roles & Permissions](/guides/roles-permissions).
 
-When you need to connect with external services, PERSCOM offers a robust suite of integration tools including APIs, webhooks, OAuth 2.0, and widgets to meet your requirements.
+## What You Can Do
 
-### Built For Your Needs
+The sidebar groups PERSCOM's features the same way this list does.
 
-PERSCOM addresses the unique challenges of police, fire, EMS, military, and public safety agencies, helping you enhance communication, streamline data management, and improve operational efficiency.
+<AccordionGroup>
+  <Accordion title="People" icon="users">
+    - **Members**: add, invite, approve, and archive members, and open each member's profile.
+    - **Roster**: an overview of your organization's personnel, organized by unit.
+    - **Promotion Board**: members who meet the requirements for their next rank, and what the rest
+      still need.
+    - **Readiness**: how current each unit is on qualifications, credentials, and attendance.
+    - **Invites**: track pending, accepted, expired, and revoked invitations.
+  </Accordion>
+  <Accordion title="Records" icon="folder-open">
+    - **Records**: every rank, award, assignment, qualification, training, combat, and service record
+      on file.
+    - **Forms**: build forms with the Form Builder and review the submissions that come in. See
+      [Forms](/guides/forms).
+    - **Tasks**: assign work to members and track when it is done.
+  </Accordion>
+  <Accordion title="Communications" icon="bullhorn">
+    - **Announcements** and the **Newsfeed** keep members informed from the dashboard.
+    - **Messages** reach members through the channels you choose: the dashboard, email, SMS,
+      Discord, or Slack.
+    - **Documents** hold reference material such as policies and templates.
+  </Accordion>
+  <Accordion title="Calendar" icon="calendar">
+    Schedule events on one or more calendars, including repeating events, collect RSVPs, and take
+    attendance. Members can subscribe to the calendar from Google Calendar, Apple Calendar, or
+    Outlook.
+  </Accordion>
+  <Accordion title="Structure" icon="sitemap">
+    Ranks, units and groups, slots, positions and specialties, statuses, awards, and qualifications
+    with their competencies, credentials, and issuers.
+  </Accordion>
+  <Accordion title="Admin" icon="gear">
+    - **Settings**: your organization's details, dashboard and web address, registration, roles and
+      permissions, notifications, custom fields, backups, and billing.
+    - **Integrations**: connect Discord, Slack, single sign-on (SSO), SMS, and AI tools, and manage
+      API keys, OAuth apps, webhooks, and embeddable widgets.
+    - **Automations**: run actions automatically when something happens in PERSCOM. See
+      [Automations](/integrations/automations).
+  </Accordion>
+</AccordionGroup>
+
+## Connecting Other Systems
+
+PERSCOM offers a REST API, webhooks, OAuth 2.0, and embeddable widgets, so you can show your roster on
+your own website or connect PERSCOM to the other tools your organization uses.
+
+<CardGroup cols={2}>
+  <Card title="Integrations" icon="plug" href="/integrations/introduction">
+    Connect PERSCOM to Discord, your website, and other services.
+  </Card>
+  <Card title="API Reference" icon="code" href="/api-reference/introduction">
+    Read and write PERSCOM data from your own applications.
+  </Card>
+</CardGroup>
+
+## Plans and Trial
+
+New organizations start with a free trial, and signing up does not ask for a credit card. One plan
+includes every feature. See [Pricing](/docs/pricing) for how the trial and subscription work.

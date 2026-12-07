@@ -1,46 +1,73 @@
 ---
 title: 'Pricing'
-description: 'Simple, transparent pricing for PERSCOM.'
+description: 'How the PERSCOM plan, free trial, and subscription billing work.'
 ---
 
-PERSCOM offers one comprehensive plan with full access to all features.
+PERSCOM has one plan, called **PERSCOM**, that includes every feature. You can pay monthly or
+yearly. Current prices are listed on the PERSCOM website.
 
-## Pricing
+<Card title="See Current Prices" icon="tag" href="https://perscom.io/pricing">
+  Compare monthly and yearly billing on perscom.io.
+</Card>
 
-<CardGroup cols={2}>
-  <Card title="Monthly" icon="calendar">
-    **$20/month**
+## What the Plan Includes
 
-    Billed monthly. Cancel anytime.
-  </Card>
-  <Card title="Yearly" icon="calendar-check">
-    **$200/year**
+There are no feature tiers or add-ons. Every organization can use:
 
-    Save $40 with annual billing.
-  </Card>
-</CardGroup>
+- Members, the roster, the Promotion Board, and Readiness
+- Rank, award, assignment, qualification, training, combat, and service records
+- Forms and submissions, tasks, and documents
+- Calendars and events with RSVPs, attendance, and calendar subscriptions
+- Announcements, the newsfeed, and messages
+- Roles and permissions, custom fields, and member self-registration
+- Discord, Slack, single sign-on (SSO), and SMS connections
+- The API, OAuth apps, webhooks, embeddable widgets, and automations
+- Data exports and database backups
 
-## What's Included
-
-Every subscription includes full access to all PERSCOM features:
-
-- **Personnel Management** — Track and manage your entire organization
-- **Records** — Assignment, award, rank, service, combat, qualification, and training records
-- **Forms** — Build and deploy custom forms
-- **Calendar & Events** — Schedule and manage organizational events
-- **API Access** — Full access to the PERSCOM API
-- **Webhooks** — Real-time notifications for external integrations
-- **Automations** — Trigger actions automatically based on events
-- **Widgets** — Embed personnel data on your website
-- **Single Sign-On** — OAuth 2.0 and social login support
-- **Custom Domain** — Use your own subdomain
-- **Data Export** — Export and backup your data
-- **Support** — Email and ticket support
+AI features, such as generating your structure from a description, use a monthly allowance that
+resets at the start of each month. When the allowance runs out, AI features are unavailable until it
+resets, and everything else keeps working.
 
 ## Free Trial
 
-Start with a free 7-day trial to explore all features. No credit card required.
+Every new organization starts with a 7-day free trial with full access. Signing up does not ask for a
+credit card.
 
-<Card title="Start Free Trial" icon="rocket" href="https://perscom.io/register">
-  Try PERSCOM free for 7 days.
-</Card>
+A banner at the top of the dashboard shows your subscription status to administrators. Subscribe at
+any time during the trial so your organization keeps working without interruption.
+
+## Subscribe
+
+Only members with the **Admin** role can manage billing.
+
+<Steps>
+  <Step title="Open Billing">
+    Open your user menu and select **Billing**, or go to **Settings** > **Billing**.
+  </Step>
+  <Step title="Check out">
+    Without a subscription, Billing opens a secure Stripe checkout page. Enter your payment details
+    to start your subscription.
+  </Step>
+  <Step title="Return to PERSCOM">
+    After checkout, you return to PERSCOM and your subscription is active.
+  </Step>
+</Steps>
+
+## Manage Your Subscription
+
+Once you subscribe, **Billing** opens the Stripe billing portal instead of checkout. Use it to manage
+your subscription, payment method, and invoices.
+
+## When the Trial Ends or a Payment Fails
+
+If your trial ends without a subscription, or your subscription lapses:
+
+- People who sign in are sent to the subscription checkout instead of the dashboard.
+- API requests return `402 Payment Required`.
+
+If a payment fails, the dashboard banner says your subscription is past due. Pay the open invoice from
+**Billing** to keep your access. Subscribing from **Billing** restores access after a lapse.
+
+## Questions
+
+For billing questions, contact [support](/docs/support).

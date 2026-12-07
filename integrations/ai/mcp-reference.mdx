@@ -1,0 +1,135 @@
+---
+title: "MCP Server Reference"
+description: "The tools, resources, scopes, and endpoints of the PERSCOM MCP server."
+---
+
+This page lists everything the PERSCOM MCP server offers to a connected AI tool. To connect a tool, see [Connect AI Tools](/integrations/mcp).
+
+## Server
+
+| Property       | Value                                                     |
+| -------------- | --------------------------------------------------------- |
+| Name           | `PERSCOM`                                                 |
+| URL            | `https://your-organization.perscom.io/mcp`                |
+| Transport      | Streamable HTTP                                           |
+| Authentication | OAuth access token, or a PERSCOM API key                  |
+| Rate limit     | The same limit as the [PERSCOM API](/api-reference/introduction) |
+
+## Tools
+
+### Read Your Data
+
+These tools read through the PERSCOM API as the signed-in member, so the member's permissions and the connection's scopes apply to every call.
+
+| Tool               | What it does                                                                                        | Inputs                                                                                     |
+| ------------------ | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `list_resources`   | Lists the [data resources](#data-resources) with the fields each can be filtered, sorted, searched, and expanded by | `resource` (optional)                                                     |
+| `search_resource`  | Searches, filters, and sorts the records of one resource, with paginated results                    | `resource`, `filters`, `search`, `sort`, `include`, `page`, `limit` (up to 100, default 25) |
+| `get_resource`     | Gets one record by ID                                                                               | `resource`, `id`, `include`                                                                |
+| `get_current_user` | Gets the member the connection is signed in as                                                      | None                                                                                       |
+
+Each entry in `filters` has a `field`, an `operator` (`=`, `!=`, `<`, `<=`, `>`, `>=`, `like`, `not like`, `in`, or `not in`; default `=`), a `value`, and a `type` (`and` or `or`; default `and`). Each entry in `sort` has a `field` and a `direction` (`asc` or `desc`; default `asc`). `include` expands related data, such as `["rank", "unit"]` for users.
+
+### Learn the API
+
+These tools help an AI tool write code against the [PERSCOM API](/api-reference/introduction). They read the published API reference and these docs; they never send requests to your data.
+
+| Tool                   | What it does                                                                                                                         | Inputs                                     |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------ |
+| `search_api`           | Searches the API reference and guides by keyword, returning matching endpoints with the scope each needs and its docs link             | `query`, `limit` (up to 25, default 10)    |
+| `get_api_endpoint`     | Returns one endpoint's parameters, request body schema, example body, responses, required scope, filter and include options, and a curl command for your organization | `id` from `search_api`, or `method` and `path` |
+| `validate_api_request` | Checks a request against the API schema without sending it and reports the first problem; warns when the connection lacks the scope the request needs | `method`, `path`, `query`, `body`          |
+| `get_api_guide`        | Reads a page of these docs as Markdown, such as `api-reference/authentication`; lists the available pages when called without a slug | `slug` (optional)                          |
+
+### Manage Your API Keys
+
+These tools need the `manage:apikey` scope, and the member's role must allow managing API keys. They only ever act on the signed-in member's own keys.
+
+| Tool              | What it does                                                                                    | Inputs                                     | Changes data |
+| ----------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------ | ------------ |
+| `list_api_keys`   | Lists the member's active keys with their scopes and expiry; never returns key secrets           | None                                       | No           |
+| `create_api_key`  | Creates a key and returns it once                                                               | `name`, `scopes`, `expires_in_days` (1–365, default 90) | Yes          |
+| `rotate_api_key`  | Replaces a key with a new one that has the same name, scopes, and lifetime, and revokes the old key | `id` from `list_api_keys`                  | Yes          |
+| `revoke_api_key`  | Revokes a key; anything using it stops working immediately                                      | `id` from `list_api_keys`                  | Yes          |
+
+Rules for key management:
+
+- A new key cannot hold a scope the connection does not hold, and can never hold `manage:apikey` or `mcp:use`.
+- The tools cannot rotate or revoke the key the connection is using.
+- A member can make up to 10 key changes per minute through the server. Listing keys does not count.
+- Every key change is recorded in the activity log.
+
+## Resources
+
+| Resource                 | URI                               | Contents                                                                                                        |
+| ------------------------ | --------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `organization-structure` | `perscom://organization/structure` | Your ranks (most senior first), units, and positions as JSON. Sections the connection cannot view are left out. |
+
+## Data Resources
+
+`search_resource` and `get_resource` read these resources. The connection needs the listed scope, and the member's role must allow viewing the data.
+
+| Resource                | Contents                                                                 | Scope                      |
+| ----------------------- | ------------------------------------------------------------------------ | -------------------------- |
+| `users`                 | Members, including their rank, position, specialty, status, and unit     | `view:user`                |
+| `ranks`                 | The rank structure, from most to least senior                            | `view:rank`                |
+| `units`                 | Units that members are assigned to                                       | `view:unit`                |
+| `groups`                | Groups that organize units into a hierarchy                              | `view:group`               |
+| `positions`             | Positions members can hold                                               | `view:position`            |
+| `specialties`           | Specialties members can be trained in                                    | `view:specialty`           |
+| `statuses`              | Statuses such as Active, Inactive, or On Leave                           | `view:status`              |
+| `slots`                 | Unit slots that combine a position and specialty                         | `view:slot`                |
+| `awards`                | Awards and decorations                                                   | `view:award`               |
+| `qualifications`        | Qualifications that can be earned                                        | `view:qualification`       |
+| `credentials`           | Credentials such as certifications and licenses                          | `view:credential`          |
+| `competencies`          | Competencies evaluated during training                                   | `view:competency`          |
+| `issuers`               | Organizations that issue credentials                                     | `view:issuer`              |
+| `rank-records`          | Promotions and demotions                                                 | `view:rankrecord`          |
+| `assignment-records`    | Unit, position, and specialty assignments                                | `view:assignmentrecord`    |
+| `award-records`         | Awards issued to members                                                 | `view:awardrecord`         |
+| `qualification-records` | Qualifications earned by members                                         | `view:qualificationrecord` |
+| `service-records`       | General service history entries                                          | `view:servicerecord`       |
+| `training-records`      | Training completed by members, including credentials and competencies    | `view:trainingrecord`      |
+| `combat-records`        | Combat and operation history                                             | `view:combatrecord`        |
+| `events`                | Scheduled events such as drills and operations                           | `view:event`               |
+| `calendars`             | Calendars that group events                                              | `view:calendar`            |
+| `announcements`         | Organization announcements                                               | `view:announcement`        |
+| `forms`                 | Custom forms members can submit                                          | `view:form`                |
+| `submissions`           | Form submissions                                                         | `view:submission`          |
+| `documents`             | Documents such as SOPs and orders                                        | `view:document`            |
+| `tasks`                 | Tasks that can be assigned to members                                    | `view:task`                |
+
+The filterable, sortable, searchable, and expandable fields of each resource match the API's `search` endpoint for that resource. Call `list_resources` to see them.
+
+## Scopes
+
+When a tool connects with OAuth, it requests the scopes PERSCOM publishes in its metadata:
+
+- The `view` scope for every data resource above.
+- `manage:apikey`, which allows the [key management tools](#manage-your-api-keys).
+- `mcp:use`, which marks the token as an AI tool connection. PERSCOM uses it to tell that you have connected a tool.
+
+## Errors
+
+When the API refuses a read, the tool returns an error message the AI tool can act on:
+
+| API status | Message the tool returns                                                                                         |
+| ---------- | ---------------------------------------------------------------------------------------------------------------- |
+| 401        | PERSCOM rejected the access token. Reconnect to sign in again.                                                    |
+| 402        | The organization does not have an active PERSCOM subscription.                                                    |
+| 403        | You do not have permission to view this, naming the scope the connection needs.                                   |
+| 404        | The requested record could not be found.                                                                         |
+| 422        | The request was invalid, followed by the validation errors.                                                       |
+| 429        | Too many requests were made. Wait a minute before trying again.                                                   |
+
+## OAuth Discovery
+
+AI tools that support OAuth find PERSCOM's sign-in automatically. For reference, a request to the server without a token returns `401` with a `WWW-Authenticate` header that points to these endpoints on your PERSCOM URL:
+
+| Endpoint                                     | Purpose                                                                                     |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `/.well-known/oauth-protected-resource/mcp`  | Protected resource metadata (RFC 9728); names your PERSCOM URL as the authorization server  |
+| `/.well-known/oauth-authorization-server`    | Authorization server metadata (RFC 8414): authorize, token, and registration endpoints, and the supported scopes |
+| `/oauth/register`                            | Dynamic client registration; limited to 5 registrations per minute per IP address           |
+
+PERSCOM supports the authorization code grant with PKCE (`S256` only) and refresh tokens. To build your own OAuth application instead, see [OAuth 2.0](/integrations/oauth).

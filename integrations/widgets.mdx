@@ -1,212 +1,147 @@
 ---
 title: "Widgets"
-description: "Embed PERSCOM data displays on any website."
+description: "Embed your roster, awards, calendar, forms, and other PERSCOM data on any website."
 ---
 
-Widgets display your PERSCOM organizational data on external websites. Each widget is an HTML snippet that renders a visual component such as a roster, calendar, or awards list.
-
-## Preview Widgets
-
-Preview widgets before adding them to your website:
-
-1. In the sidebar, select **Integrations** > **Widgets**.
-2. Select **Choose Widget** to switch between available widgets.
-3. Use **Get Widget Code** to generate the embed code.
-
-## Installation
-
-Copy and paste the HTML snippet below into your website. Replace `APIKEY` with your API key and set the `data-widget` attribute to the [widget ID](#available-widgets) you want to display.
-
-<CodeGroup>
-
-```html Roster {4-5}
-<div id="perscom_widget_wrapper">
-    <script
-        id="perscom_widget"
-        data-apikey="APIKEY"
-        data-widget="roster"
-        src="https://widget.perscom.io/widget.js"
-        type="text/javascript"
-    ></script>
-</div>
-```
-
-
-```html Awards {4-5}
-<div id="perscom_widget_wrapper">
-    <script
-        id="perscom_widget"
-        data-apikey="APIKEY"
-        data-widget="awards"
-        src="https://widget.perscom.io/widget.js"
-        type="text/javascript"
-    ></script>
-</div>
-```
-
-
-```html Calendar {4-5}
-<div id="perscom_widget_wrapper">
-    <script
-        id="perscom_widget"
-        data-apikey="APIKEY"
-        data-widget="calendar"
-        src="https://widget.perscom.io/widget.js"
-        type="text/javascript"
-    ></script>
-</div>
-```
-
-
-```html Forms {4-5}
-<div id="perscom_widget_wrapper">
-    <script
-        id="perscom_widget"
-        data-apikey="APIKEY"
-        data-widget="forms"
-        src="https://widget.perscom.io/widget.js"
-        type="text/javascript"
-    ></script>
-</div>
-```
-
-```html Positions {4-5}
-<div id="perscom_widget_wrapper">
-    <script
-        id="perscom_widget"
-        data-apikey="APIKEY"
-        data-widget="positions"
-        src="https://widget.perscom.io/widget.js"
-        type="text/javascript"
-    ></script>
-</div>
-```
-
-```html Qualifications {4-5}
-<div id="perscom_widget_wrapper">
-    <script
-        id="perscom_widget"
-        data-apikey="APIKEY"
-        data-widget="qualifications"
-        src="https://widget.perscom.io/widget.js"
-        type="text/javascript"
-    ></script>
-</div>
-```
-
-
-```html Specialties {4-5}
-<div id="perscom_widget_wrapper">
-    <script
-        id="perscom_widget"
-        data-apikey="APIKEY"
-        data-widget="specialties"
-        src="https://widget.perscom.io/widget.js"
-        type="text/javascript"
-    ></script>
-</div>
-```
-
-
-```html Ranks {4-5}
-<div id="perscom_widget_wrapper">
-    <script
-        id="perscom_widget"
-        data-apikey="APIKEY"
-        data-widget="ranks"
-        src="https://widget.perscom.io/widget.js"
-        type="text/javascript"
-    ></script>
-</div>
-```
-
-</CodeGroup>
-
-<Note>
-  To avoid leaking sensitive data, it is recommended to create an API key with only `view` permissions. Your API key will be publicly accessible.
-</Note>
+Widgets display your PERSCOM data on an external website, such as your unit's public site or forum. Each widget is a short HTML snippet that loads a live, read-only view of your organization. The forms widget also lets visitors submit a form.
 
 ## Available Widgets
 
-The following widgets are currently available. Each widget is identified by a widget ID passed to the `data-widget` attribute.
+| Widget         | `data-widget`    | Shows                                         |
+| -------------- | ---------------- | --------------------------------------------- |
+| Awards         | `awards`         | Your awards                                   |
+| Calendar       | `calendar`       | Your calendar and events                      |
+| Forms          | `forms`          | Your forms, which visitors can fill out       |
+| Positions      | `positions`      | Your positions                                |
+| Qualifications | `qualifications` | Your qualifications                           |
+| Ranks          | `ranks`          | Your ranks                                    |
+| Roster         | `roster`         | Your roster                                   |
+| Specialties    | `specialties`    | Your specialties                              |
 
-1. Roster `data-widget='roster'`
-2. Awards `data-widget='awards'`
-3. Calendar `data-widget='calendar'`
-4. Forms `data-widget='forms'`
-5. Positions `data-widget='positions'`
-6. Qualifications `data-widget='qualifications'`
-7. Specialties `data-widget='specialties'`
-8. Ranks `data-widget='ranks'`
+## Preview Widgets
 
-## Options
+1. In the sidebar, open **Admin** > **Integrations** and select **Widgets**.
+2. Select **Choose Widget**, pick a widget, and select **Preview Widget**.
 
-Widgets can be customized by providing additional `data` attributes. Below are the list of available configurable options:
+The preview shows the widget with your live data, exactly as it will appear on your site.
 
-| Option          | Type   | Default | Description                                                               |
-|:----------------|:-------|:--------|:--------------------------------------------------------------------------|
-| `data-dark`     | bool   |  false  | Enables dark mode support for the widget.                                 |
-| `data-resource` | string |         | Returns a specific resource for the widget using the provided identifier. |
+## Embed a Widget
 
-## Specific Resources
+<Steps>
+  <Step title="Create an API key">
+    Widgets load your data with an API key, and the key is visible to anyone who views your page source. Create a dedicated key that can only read what the widget shows. See [Choose an API Key](#choose-an-api-key).
+  </Step>
+  <Step title="Generate the code">
+    On the **Widgets** page, select **Get Widget Code**. Choose the **Widget** and the **API Key**, and check **Dark Mode** if your site has a dark background.
+  </Step>
+  <Step title="Paste it into your site">
+    Copy the generated code and paste it into your page's HTML where the widget should appear. The widget resizes itself to fit its content.
+  </Step>
+</Steps>
 
-A few widgets support the ability to provide an identifier to retrieve a specific resource. For example, you may want to display a specific form in your website. By providing the `data-resource` attribute, you can retrieve a specific form.
+The generated code looks like this:
 
-**Supported Widgets:** Forms
-
-```html Ranks {6}
+```html
 <div id="perscom_widget_wrapper">
-    <script
-        id="perscom_widget"
-        data-apikey="APIKEY"
-        data-widget="forms"
-        data-resource="1"
-        src="https://widget.perscom.io/widget.js"
-        type="text/javascript"
-    ></script>
+  <script
+    id="perscom_widget"
+    data-apikey="YOUR_API_KEY"
+    data-widget="roster"
+    data-dark="false"
+    src="https://widget.perscom.io/widget.js"
+    type="text/javascript"
+  ></script>
 </div>
 ```
 
-## Advanced Usage
+Keep the `perscom_widget_wrapper` and `perscom_widget` IDs exactly as shown; the script looks for them to place the widget. Only one widget can be embedded per page.
 
-The following examples demonstrate advanced widget integration techniques for developers.
+### Attributes
 
-### Alpine.js Integration
+| Attribute     | Required | Description                                                    |
+| ------------- | -------- | -------------------------------------------------------------- |
+| `data-apikey` | Yes      | The API key the widget uses to load your data.                 |
+| `data-widget` | Yes      | Which widget to show. See [Available Widgets](#available-widgets). |
+| `data-dark`   | No       | `true` to use the dark theme. Defaults to `false`.             |
 
-[Alpine.js](https://alpinejs.dev/) provides a lightweight way to add dynamic behavior to your HTML. Use Alpine to conditionally configure widgets based on your page state.
+## Choose an API Key
 
-This example detects dark mode on the parent page and enables dark mode on the widget:
+Widgets need a valid API key, but the widget shows the same data whatever scopes the key has. Because the key is in your page's HTML, treat it as public: anyone can copy it and call the [API](/api-reference/introduction) with every scope it holds.
 
-```js
-<div x-data="{
-  init() {
-    const script = document.createElement('script');
-    script.id = 'perscom_widget';
-    script.src = 'https://widget.perscom.io/widget.js';
-    script.type = 'text/javascript';
-    script.setAttribute('data-apikey', '{{ $this->apiKey }}');
-    script.setAttribute('data-widget', '{{ $this->widget }}');
+Create a key just for widgets in **Admin** > **Integrations** > **API Keys**, clear **All Scopes**, and grant as few scopes as possible, limited to `view` scopes. See [Authentication](/api-reference/authentication) for how to create and manage API keys.
 
-    if (document.documentElement.classList.contains('dark')) {
-      script.setAttribute('data-dark', 'true');
-    }
+<Warning>
+  Never embed a key with `create`, `update`, or `delete` scopes, or one created with **All Scopes**. A widget never needs them.
+</Warning>
 
-    document.getElementById('perscom_widget_wrapper')?.appendChild(script);
+## Show a Single Form
+
+The forms widget opens on the list of your forms. To open one form directly, tell the widget to navigate to it once the page loads, using the form's ID:
+
+```html
+<div id="perscom_widget_wrapper">
+  <script
+    id="perscom_widget"
+    data-apikey="YOUR_API_KEY"
+    data-widget="forms"
+    src="https://widget.perscom.io/widget.js"
+    type="text/javascript"
+  ></script>
+</div>
+
+<script>
+  window.addEventListener('load', () => {
+    window.postMessage({ type: 'widget:navigate', path: 'forms/12' }, '*')
+  })
+</script>
+```
+
+Replace `12` with your form's ID, which appears in the address bar when you open the form in PERSCOM.
+
+## Navigate Programmatically
+
+The widget listens for `widget:navigate` messages on your page. Post one to switch the widget to another view without reloading the page, for example from your own menu:
+
+```javascript
+function showWidget(path) {
+  window.postMessage({ type: 'widget:navigate', path }, '*')
+}
+
+showWidget('calendar')
+```
+
+`path` is a widget ID from [Available Widgets](#available-widgets), or `forms/{id}` for a single form. The widget keeps the API key and theme from its script tag.
+
+## Match Your Site's Dark Mode
+
+If your site switches between light and dark themes, create the script tag with JavaScript so you can set `data-dark` to match:
+
+```html
+<div id="perscom_widget_wrapper"></div>
+
+<script>
+  const script = document.createElement('script')
+  script.id = 'perscom_widget'
+  script.src = 'https://widget.perscom.io/widget.js'
+  script.type = 'text/javascript'
+  script.setAttribute('data-apikey', 'YOUR_API_KEY')
+  script.setAttribute('data-widget', 'roster')
+
+  if (document.documentElement.classList.contains('dark')) {
+    script.setAttribute('data-dark', 'true')
   }
-}" x-init="init">
-  <div id="perscom_widget_wrapper"></div>
-</div>
+
+  document.getElementById('perscom_widget_wrapper').appendChild(script)
+</script>
 ```
 
-### Programmatic Navigation
+## Troubleshooting
 
-Navigate the widget to a different view by dispatching a browser event. The widget iframe listens for these events and updates its content accordingly.
-
-```js
-document.addEventListener("DOMContentLoaded", () => {
-  window.parent.postMessage({
-    type: 'widget:navigate',
-    path: 'roster' // The widget ID. This will translate to the iframe URL being: https://api.perscom.io/v2/widgets/{path}
-  }, '*')
-});
-```
+<AccordionGroup>
+  <Accordion title="Nothing appears on the page">
+    Open your browser's console. The script logs an error when it can't find an element with the ID `perscom_widget` or `perscom_widget_wrapper`. Check that both IDs match the example exactly.
+  </Accordion>
+  <Accordion title="The widget shows an error instead of data">
+    The API key is missing, expired, or revoked, or the member who owns it is no longer approved. Check the key in **Admin** > **Integrations** > **API Keys**.
+  </Accordion>
+</AccordionGroup>

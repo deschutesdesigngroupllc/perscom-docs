@@ -3,31 +3,55 @@ title: 'Integrations'
 description: 'Connect PERSCOM with external services and applications.'
 ---
 
-Looking for help with integrations? Visit the **Integrations** section for comprehensive documentation on connecting PERSCOM with external services.
+PERSCOM connects to chat platforms, phones, websites, and your own software. Integrations live in the sidebar under **Admin** > **Integrations**, and automations under **Admin** > **Automations**. See the [Integrations introduction](/integrations/introduction) for an overview.
+
+## Notify Your Members
 
 <CardGroup cols={2}>
-  <Card title="API" icon="code" href="/integrations/api">
-    Access and manage your data programmatically.
+  <Card title="Discord" icon="discord" href="/integrations/third-party/discord">
+    Post notifications, sync rank and unit roles, and use slash commands.
+  </Card>
+  <Card title="Slack" icon="slack" href="/integrations/third-party/slack">
+    Post notifications to a channel in your Slack workspace.
+  </Card>
+  <Card title="SMS" icon="message-sms" href="/integrations/third-party/sms">
+    Text notifications to members' phones.
   </Card>
   <Card title="Automations" icon="bolt" href="/integrations/automations">
-    Trigger actions automatically based on events.
+    Send messages, call webhooks, or update members automatically.
   </Card>
-  <Card title="OAuth 2.0" icon="key" href="/integrations/oauth">
-    Enable secure authentication between applications.
+</CardGroup>
+
+## Sign In
+
+<CardGroup cols={2}>
+  <Card title="Social Sign-In" icon="right-to-bracket" href="/integrations/social-login">
+    Sign in with Google, Discord, or GitHub.
+  </Card>
+  <Card title="Sign In With PERSCOM" icon="openid" href="/integrations/sso/oidc">
+    Let your own apps sign members in with OpenID Connect.
+  </Card>
+</CardGroup>
+
+## Share and Build
+
+<CardGroup cols={2}>
+  <Card title="Widgets" icon="browser" href="/integrations/widgets">
+    Embed your roster, calendar, and forms on your website.
   </Card>
   <Card title="Webhooks" icon="webhook" href="/integrations/webhooks">
-    Receive real-time notifications when data changes.
+    Receive real-time, signed notifications when data changes.
   </Card>
-  <Card title="Widgets" icon="browser" href="/integrations/widgets">
-    Embed personnel data displays on your website.
+  <Card title="API" icon="code" href="/api-reference/introduction">
+    Access and manage your data programmatically.
+  </Card>
+  <Card title="OAuth 2.0" icon="key" href="/integrations/oauth">
+    Access the API on behalf of your members.
   </Card>
   <Card title="PHP SDK" icon="php" href="/integrations/sdk/php">
     Build integrations faster with the official PHP library.
   </Card>
-  <Card title="Discord" icon="discord" href="/integrations/third-party/discord">
-    Integrate with your Discord server.
-  </Card>
-  <Card title="Google" icon="google" href="/integrations/third-party/google">
-    Enable Google single sign-on.
+  <Card title="Forums" icon="comments" href="/integrations/forums">
+    Add a community forum connected to PERSCOM.
   </Card>
 </CardGroup>

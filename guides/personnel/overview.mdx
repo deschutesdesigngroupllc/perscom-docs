@@ -1,0 +1,68 @@
+---
+title: "Personnel Overview"
+description: "How members, records, and the roster fit together in PERSCOM."
+---
+
+PERSCOM keeps two kinds of information about each person in your organization: their **current placement** (rank, unit, position, specialty, and status) and their **service history** (the records that explain how they got there). This page explains how the two relate so the rest of the personnel guides make sense.
+
+## Members
+
+Every person in PERSCOM is a **member**. A member has a profile with their name, email, photos, current placement, custom fields, and notes. Members are listed under **People** > **Members** in the sidebar, and the organization-wide view of who serves where is the **Roster**.
+
+A member may or may not have a login:
+
+- Members who register or accept an invitation can sign in and see their own profile.
+- Members you add yourself exist only as a profile until you send them an invitation to claim it.
+
+See [Manage Members](/guides/personnel/members) for adding, approving, archiving, and deleting members.
+
+## Records
+
+A **record** is a dated entry in a member's service history. Each record has an **Effective Date**, an **Author**, optional text, and an optional attached document. PERSCOM has seven record types:
+
+| Record             | What it documents                                     | What it changes on the member                                            |
+| ------------------ | ----------------------------------------------------- | ------------------------------------------------------------------------ |
+| Assignment Record  | A placement in a unit, position, specialty, or slot   | Primary assignments update unit, position, specialty, slot, and status   |
+| Award Record       | An award or decoration given to the member            | Adds the award to the profile's **Awards** tab                           |
+| Combat Record      | A notable engagement or operational action            | Nothing; history only                                                    |
+| Qualification Record | A qualification the member earned                   | Adds the qualification to the profile, with an expiration if it has one  |
+| Rank Record        | A promotion, demotion, lateral move, or transfer      | Sets the member's current rank                                           |
+| Service Record     | A general service entry or administrative note        | Nothing; history only                                                    |
+| Training Record    | Training completed, with credentials and competencies | Adds any credentials earned, with an expiration if they have one         |
+
+Records only change a member when they are **created**. Editing or deleting a record later does not undo or reapply its effect. See [Records](/guides/personnel/records) for the details of each type.
+
+<Note>
+  You can also change a member's rank, unit, position, specialty, or status directly on their profile. That updates their placement but leaves no record in their history. Use records when you want the change to be part of the member's service history.
+</Note>
+
+## What Is Built on Top of Records
+
+Because records carry dates, PERSCOM can calculate service metrics from them:
+
+- **Time in Grade** counts from the member's most recent rank record.
+- **Time in Service** counts from the date the member profile was created.
+- **Expirations** come from qualification records and the credentials on training records.
+
+These metrics drive the planning tools:
+
+<CardGroup cols={2}>
+  <Card title="Promotion Board" icon="arrow-trend-up" href="/guides/personnel/promotions">
+    See who meets the requirements for their next rank and promote them in bulk.
+  </Card>
+  <Card title="Readiness" icon="shield-check" href="/guides/personnel/readiness">
+    Track how current each unit is on qualifications, credentials, and attendance.
+  </Card>
+  <Card title="Qualifications and Credentials" icon="certificate" href="/guides/personnel/qualifications-credentials">
+    Define what members can earn and how long it stays valid.
+  </Card>
+  <Card title="Roster" icon="list" href="/guides/personnel/roster">
+    View your whole organization as a list, cards, or an org chart.
+  </Card>
+</CardGroup>
+
+## Related Guides
+
+- [Organization Structure](/guides/organization-structure) covers groups, units, positions, ranks, specialties, statuses, and slots.
+- [Roles & Permissions](/guides/roles-permissions) controls who can view and create each record type.
+- [Custom Fields](/guides/custom-fields) adds your own fields to members and records.

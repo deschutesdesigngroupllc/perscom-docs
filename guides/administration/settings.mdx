@@ -1,0 +1,176 @@
+---
+title: "Settings Reference"
+description: "Every page and field under Settings, and what each one controls."
+---
+
+This page lists every page under **Admin** > **Settings** and what each field does. Only members
+with the **Admin** role can open these pages. For step-by-step instructions, follow the links in
+each section.
+
+Most settings pages are split into tabs. Select **Save** at the bottom of the page to apply your
+changes.
+
+## General
+
+### Organization
+
+Account details for your organization, on the **Account** tab.
+
+| Field        | What It Controls                                                         |
+| ------------ | ------------------------------------------------------------------------ |
+| **Name**     | Your organization's name                                                 |
+| **Email**    | The address that receives all account-related email                     |
+| **Timezone** | The timezone used for dates and times across your organization           |
+
+Members can still choose their own timezone on their profile, which overrides the organization's
+timezone for them.
+
+### Builder
+
+The **Organization Builder** adds structure to your organization in bulk: units, ranks, awards,
+and other building blocks. It has three parts:
+
+- **Describe What You Need**: describe what you want to add, then select **Propose Additions**. This
+  section appears only when AI generation is available for your organization.
+- **Import a Preset**: choose a ready-made **Preset** and select **Import Preset**.
+- **Proposal**: review and edit what will be created, then select **Apply Proposal**. Anything that
+  already exists is skipped.
+
+Nothing is created until you apply the proposal. To save your current structure as a file, select
+**Export Blueprint**, which downloads `organization-blueprint.json`. See
+[Organization Structure](/guides/organization-structure) for how the building blocks fit together.
+
+### Dashboard
+
+**Dashboard Settings** shape what members see when they sign in.
+
+<Tabs>
+  <Tab title="Home Page">
+    | Field        | What It Controls                                         |
+    | ------------ | -------------------------------------------------------- |
+    | **Title**    | The main heading on the dashboard home page (required)   |
+    | **Subtitle** | The text shown under the heading                         |
+  </Tab>
+  <Tab title="Domain">
+    Shown only on PERSCOM's hosted service.
+
+    | Field         | What It Controls                                                               |
+    | ------------- | ------------------------------------------------------------------------------ |
+    | **Fallback**  | Your account's default URL. It always reaches your dashboard                   |
+    | **Subdomain** | The custom subdomain your members use to reach PERSCOM                         |
+
+    When you save a new subdomain, you are redirected to it, and the address you were using stops
+    working. Select **Reset** next to the subdomain to remove it; after that, your dashboard is
+    reachable only at the fallback URL.
+  </Tab>
+  <Tab title="User Profile">
+    | Field                       | What It Controls                                                   |
+    | --------------------------- | ------------------------------------------------------------------ |
+    | **Public Service Profiles** | Gives every approved member a shareable public profile page        |
+    | **Display Name Format**     | How member names are displayed across PERSCOM                      |
+    | **Cover Photo Height**      | The height, in pixels, of profile cover photos                     |
+    | **Hidden Fields**           | Member fields hidden from member profiles                          |
+
+    See [Member Profiles](/guides/personnel/member-profile) for the display name tokens, the fields
+    you can hide, and how public profiles work.
+  </Tab>
+  <Tab title="Roster">
+    | Field    | What It Controls                                                                   |
+    | -------- | ---------------------------------------------------------------------------------- |
+    | **Mode** | **Automatic** builds the roster from your groups and units; **Manual** uses slots   |
+    | **Sort** | The order of members within each unit or slot, by Rank, Position, Specialty, or Name |
+
+    See [Roster](/guides/personnel/roster) for how each mode works.
+  </Tab>
+</Tabs>
+
+### Notifications
+
+Default notifications to send when a record is created, with one tab per record type: Assignment
+Records, Award Records, Combat Records, Qualification Records, Rank Records, Service Records, and
+Training Records. The member a record belongs to is always notified, whatever you set here. See
+[Record Notification Defaults](/guides/administration/record-notifications).
+
+### Billing
+
+Opens your subscription in Stripe: checkout if you have not subscribed yet, or the billing portal
+if you have. Available on PERSCOM's hosted service only. See [Pricing](/docs/pricing).
+
+### Backups
+
+Lists recent backups of your organization's database and lets you download them or request a new
+one. Available on PERSCOM's hosted service only. See
+[Exports and Backups](/guides/administration/exports-and-backups#download-a-backup).
+
+## Users
+
+### Registration
+
+| Field                       | What It Controls                                                        |
+| --------------------------- | ----------------------------------------------------------------------- |
+| **Enabled**                 | Whether people can create their own account                             |
+| **Admin Approval Required** | Whether a new account must be approved before it can sign in            |
+
+See [Registration and Access](/guides/administration/registration-and-access).
+
+### Permissions
+
+<Tabs>
+  <Tab title="Defaults">
+    | Field             | What It Controls                                              |
+    | ----------------- | ------------------------------------------------------------- |
+    | **Role(s)**       | The roles every new member receives when their account is created |
+    | **Permission(s)** | Individual permissions every new member receives              |
+  </Tab>
+  <Tab title="Security">
+    | Field                                 | What It Controls                                                   |
+    | ------------------------------------- | ------------------------------------------------------------------ |
+    | **Require Multi-Factor Authentication** | Every member must set up an authenticator app or email code first |
+  </Tab>
+</Tabs>
+
+See [Registration and Access](/guides/administration/registration-and-access).
+
+### Roles
+
+Create and edit roles and choose the permissions each one grants. See
+[Roles & Permissions](/guides/roles-permissions).
+
+## Data & Files
+
+### Custom Fields
+
+Create the fields you add to member profiles, records, and forms. See
+[Custom Fields](/guides/custom-fields).
+
+### Field Defaults
+
+Custom fields added automatically to forms and profiles, with one tab each for Assignment Records,
+Award Records, Combat Records, Qualification Records, Rank Records, Service Records, Training
+Records, and Users.
+
+- On a record tab, the selected **Custom Fields** appear on that record type's form.
+- On the **Users** tab, the selected **Custom Fields** are attached to every new member's profile.
+
+New members receive the **Users** fields when their account is created. To apply the list to
+members who already exist, select **Sync All Members** and choose how to handle their current
+fields:
+
+- **Replace all fields** removes any field that is not in the list.
+- **Add only** keeps each member's existing fields and adds the new ones.
+
+See [Custom Fields](/guides/custom-fields) for creating fields.
+
+### Attachments
+
+Every file attached to a record, event, or task across your organization. See
+[Documents and Attachments](/guides/operations/documents-attachments).
+
+### Images
+
+Every image uploaded for a rank, award, or qualification, such as rank insignia and award ribbons.
+
+### Categories
+
+Categories used to sort awards, competencies, documents, forms, positions, qualifications, ranks,
+and specialties. See [Categories](/guides/organization/categories).

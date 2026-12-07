@@ -1,0 +1,66 @@
+---
+title: "Record Notification Defaults"
+description: "Choose who else is notified, and how, when a record is created."
+---
+
+When someone creates a record, PERSCOM always notifies the member the record belongs to. Record
+notification defaults let you notify other people as well, such as a unit's leadership whenever an
+award is issued, without the record's author having to set it up every time.
+
+The defaults pre-fill the **Notifications** tab on each record's create form. Whoever creates the
+record can still change or turn off the extra notification before saving. See
+[Records](/guides/personnel/records#notifications) for that form.
+
+## Set the Defaults for a Record Type
+
+<Steps>
+  <Step title="Open Notifications">
+    Go to **Settings** > **Notifications**. There is one tab per record type: Assignment Records,
+    Award Records, Combat Records, Qualification Records, Rank Records, Service Records, and
+    Training Records.
+  </Step>
+  <Step title="Turn On the Notification">
+    Open the record type's tab and turn on **Enabled**. The **Recipients** and **Notification**
+    tabs appear.
+  </Step>
+  <Step title="Choose Recipients">
+    On the **Recipients** tab, choose any combination of **Groups**, **Units**, and **Users**.
+    Everyone in a selected group or unit is notified. Choose at least one recipient.
+  </Step>
+  <Step title="Write the Notification">
+    On the **Notification** tab, enter a **Subject** and **Message**, and choose one or more
+    **Channels**. All three are required while the notification is enabled.
+  </Step>
+  <Step title="Save">
+    Select **Save**.
+  </Step>
+</Steps>
+
+## Personalize the Message With Content Tags
+
+The **Subject** and **Message** can include content tags, which PERSCOM replaces with details from
+the record when it sends the notification. Select **Content Tags** next to either field to browse
+the available tags, grouped by what they describe, such as the member (`{user_name}`,
+`{user_rank}`) or the record itself.
+
+```text
+{user_rank} {user_name} has received a new award.
+```
+
+## Channels
+
+Only channels your organization has set up are listed.
+
+| Channel               | Where the Notification Goes                                                          |
+| --------------------- | ------------------------------------------------------------------------------------ |
+| **Live**              | An instant notification on the recipient's dashboard                                 |
+| **Dashboard**         | The recipient's notification list, to review later                                   |
+| **Email**             | The recipient's email address                                                        |
+| **SMS**               | The recipient's phone, as a text message                                             |
+| **Discord (Private)** | The recipient's private Discord channel                                              |
+| **Discord (Public)**  | Your organization's Discord channel, posted once however many recipients you choose  |
+| **Slack**             | Your connected Slack channel, posted once however many recipients you choose         |
+
+SMS, Discord, and Slack appear after you connect those services under **Integrations**. A member
+only receives SMS or private Discord messages when they have a phone number or a linked Discord
+account. See [Discord](/integrations/third-party/discord).

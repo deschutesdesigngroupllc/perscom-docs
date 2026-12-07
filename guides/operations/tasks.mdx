@@ -1,0 +1,59 @@
+---
+title: "Tasks"
+description: "Assign work to members with optional due dates and track who has completed it."
+---
+
+Tasks are pieces of work you assign to members, such as completing an onboarding form, reading a new policy, or finishing a qualification course. Each assignee has their own due date and completion status, so you can see at a glance who is done and who is overdue.
+
+## Create a Task
+
+<Steps>
+  <Step title="Open Tasks">
+    In the sidebar, select **Records** > **Tasks**, then select **New task**.
+  </Step>
+  <Step title="Describe the task">
+    On the **Task** tab, enter a **Title**, and optionally a **Description** and **Instructions** for completing it.
+  </Step>
+  <Step title="Link a form (optional)">
+    On the **Form** tab, choose a [form](/guides/forms) the member needs to fill out as part of the task.
+  </Step>
+  <Step title="Save">
+    Select **Create**, then assign members from the task's page.
+  </Step>
+</Steps>
+
+## Assign Members
+
+1. Open the task for editing and find the **Assignees** table.
+2. Select **Assign Members**.
+3. Choose the **Members** and, optionally, a **Due** date and time.
+4. Confirm. Each newly assigned member is notified by email, on their dashboard, and with a live pop-up.
+
+Assigning a member who is already on the task does not notify them again, but it does replace their due date with the one you entered, including clearing it if you left **Due** blank.
+
+## Track Progress
+
+The **Assignees** table shows each member's **Status**, **Due** date, and when they **Completed** the task.
+
+| Status    | Meaning                                         |
+| --------- | ----------------------------------------------- |
+| Open      | Not completed, with no due date                 |
+| Due       | Not completed, and the due date has not passed  |
+| Overdue   | Not completed, and the due date has passed      |
+| Completed | Marked complete                                 |
+
+When a member has finished, select **Mark Complete** on their row. To take a member off the task, select **Remove**.
+
+<Note>
+  Tasks are tracked by the people who manage them. Members are notified when they are assigned, but marking a task complete happens on the task's **Assignees** table, and submitting a linked form does not complete the task on its own.
+</Note>
+
+## Attachments
+
+Add reference files, such as a checklist or slide deck, to a task from its **Attachments** table. See [Attachments](/guides/operations/documents-attachments#attachments).
+
+## Tasks Through the API
+
+- Tasks have create, read, update, delete, and batch endpoints. Only `title` is required. See [create a task](/api-reference/endpoints/tasks/create-task).
+- Assign tasks to a member through the member's tasks endpoints, which accept the assignment's `due_at`, `completed_at`, `expires_at`, `assigned_at`, and `assigned_by_id` as pivot values. See [attach tasks to a member](/api-reference/endpoints/users-tasks/attach-tasks) and [update the assignment](/api-reference/endpoints/users-tasks/update-pivot).
+- Add `include=assignment` when listing a member's tasks to read each assignment's dates.

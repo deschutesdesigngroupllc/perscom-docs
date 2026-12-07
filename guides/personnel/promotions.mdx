@@ -1,0 +1,83 @@
+---
+title: "Promotions"
+description: "Set promotion requirements on each rank, see who is eligible on the Promotion Board, and promote members in bulk."
+---
+
+PERSCOM can tell you which members are ready for their next rank. You define the requirements for each rank, and the **Promotion Board** checks every ranked member against the requirements of the rank directly above them.
+
+## How the Next Rank Is Chosen
+
+PERSCOM reads your rank order from the **Structure** > **Ranks** list, where you drag ranks into order with the most senior rank at the top. A member's next rank is the rank directly above their current rank in that list. A member is not evaluated if they have no rank, or if they already hold the most senior rank.
+
+## Set Promotion Requirements
+
+Requirements belong to the rank a member is promoted **to**.
+
+<Steps>
+  <Step title="Open the rank">
+    Go to **Structure** > **Ranks** and edit the rank members are promoted into.
+  </Step>
+  <Step title="Fill in the requirements">
+    Open the **Promotion Requirements** tab and fill in any of the fields below. Leave a field empty to skip that requirement.
+  </Step>
+  <Step title="Save">
+    Select **Save changes**. The Promotion Board updates right away.
+  </Step>
+</Steps>
+
+| Requirement              | A member meets it when                                                        |
+| ------------------------ | ----------------------------------------------------------------------------- |
+| Minimum Days In Grade    | They have held their current rank for at least this many days                 |
+| Minimum Days In Service  | Their profile was created at least this many days ago                         |
+| Minimum Events Attended  | They were marked as attended at this many events in the last 90 days          |
+| Required Qualifications  | They hold every listed qualification, and none of them has expired            |
+| Required Credentials     | They hold every listed credential, and none of them has expired               |
+
+A member must meet **every** requirement on the rank to be eligible.
+
+### How Each Value Is Calculated
+
+- **Days in grade** counts from the effective date of the member's most recent rank record. If they have no rank records, it counts from the date their profile was created.
+- **Days in service** counts from the member's profile creation date. You can change this date on the **Details** tab when editing a member.
+- **Events attended** counts event registrations marked as attended in the last 90 days.
+- **Qualifications and credentials** count only if the member holds one that has not expired. A renewed qualification or credential counts.
+
+<Note>
+  If the next rank has no requirements, members below it are never eligible. They appear on the **Not Yet Eligible** tab with the note "No promotion requirements are configured for the next rank." Configure requirements on every rank you want the Promotion Board to track.
+</Note>
+
+## Use the Promotion Board
+
+Open **People** > **Members** > **Promotion Board**. The sidebar badge shows how many members are currently eligible.
+
+The board has two tabs:
+
+- **Eligible** lists members who meet every requirement for their next rank, with the requirements they met.
+- **Not Yet Eligible** lists members with a next rank who are still missing something, with what they still need, such as `Time in grade: 45 days (90 required)`.
+
+Each row shows the member's **Unit**, **Current Rank**, and **Next Rank**. Use the **Unit** filter to review one unit at a time.
+
+### Promote Members
+
+On the **Eligible** tab:
+
+- Select **Promote** on a row to promote one member.
+- Select several members and choose **Promote Selected** to promote them together.
+
+You can add optional **Promotion Text** to the record. If you leave it empty, the record reads "Promoted to *rank name*."
+
+Each promotion creates a **Promotion** rank record for the member's next rank, which updates their rank, restarts their time in grade, and notifies them. Members who are no longer eligible when you confirm are skipped.
+
+<Tip>
+  You can also promote anyone, eligible or not, with **Add Record** > **Promote** on their profile. See [Records](/guides/personnel/records#rank-records).
+</Tip>
+
+## Eligibility Notifications
+
+Once a day, PERSCOM checks for members who have newly become eligible and sends each of them an **Eligible For Promotion** notification. A member is notified only once for each rank they become eligible for.
+
+## Who Can Use the Promotion Board
+
+Anyone who can view rank records can open the Promotion Board. Only users who can create rank records see the **Promote** actions. See [Roles & Permissions](/guides/roles-permissions).
+
+The roster also shows a **Promotion Eligible** badge next to eligible members. See [Use the Roster](/guides/personnel/roster#member-badges).

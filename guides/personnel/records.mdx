@@ -1,0 +1,145 @@
+---
+title: "Records"
+description: "Add assignment, award, combat, qualification, rank, service, and training records, and learn what each one does to a member."
+---
+
+Records make up a member's service history. Every record type lives under **Records** in the sidebar, and every record also appears on the member's profile in its own tab.
+
+The **Records** overview page shows a card for each record type you can view, with the total number of records and how many were added in the last 30 days. Select a card to open that record type's list.
+
+## Add a Record
+
+There are three ways to add records. All three create the same record and send the same notifications.
+
+<Tabs>
+  <Tab title="From a profile">
+    Open the member's profile and select **Add Record**. Choose **Promote**, **Award**, **Assign**, **Qualify**, **Record Training**, **Record Combat**, or **Record Service**.
+
+    **Promote** pre-selects the rank directly above the member's current rank. The **Assignment Records**, **Award Records**, **Qualification Records**, and **Rank Records** tabs on the profile also have their own button for adding a record of that type.
+  </Tab>
+  <Tab title="For many members">
+    On **Members**, select several members and open the bulk actions menu. **Promote**, **Award**, **Assign**, and **Qualify** open a short form and create one record per selected member. **Record Training**, **Record Combat**, and **Record Service** open the full record form with every selected member filled in.
+  </Tab>
+  <Tab title="From the record list">
+    Go to the record type under **Records** and select the create button, such as **New rank record**. The **Member(s)** field accepts several members, and PERSCOM creates one record for each.
+  </Tab>
+</Tabs>
+
+## Fields Every Record Shares
+
+| Field          | Description                                                                 |
+| -------------- | --------------------------------------------------------------------------- |
+| Member(s)      | The member the record belongs to. When creating, you can choose several.    |
+| Text           | Notes or a citation. Required on combat and service records.                |
+| Effective Date | The date the record took effect. Defaults to now and can be backdated.      |
+| Document       | An optional document to attach, such as a certificate or orders.           |
+| Author         | The member who wrote the record. Defaults to you.                           |
+
+Each record form also has:
+
+- A **Fields** tab for the [custom fields](/guides/custom-fields) your organization attaches to that record type.
+- A **Notifications** tab, shown only when creating, for notifying additional people. See [Notifications](#notifications).
+
+Open a record to view it, add **Attachments**, and leave **Comments**.
+
+<Tip>
+  The **Effective Date** is what PERSCOM uses for time in grade, qualification expiration, and record ordering. Backdate it when entering historical records.
+</Tip>
+
+## Record Types
+
+### Assignment Records
+
+Assignment records place a member in your organization.
+
+| Field     | Description                                                                        |
+| --------- | ---------------------------------------------------------------------------------- |
+| Type      | **Primary** or **Secondary**                                                       |
+| Unit      | Automatic roster only. The unit to assign.                                         |
+| Position  | Automatic roster only. The position to assign.                                     |
+| Specialty | Automatic roster only. The specialty to assign.                                    |
+| Slot      | Manual roster only, and required. The slot to assign, listed under its unit.       |
+| Status    | The status to assign.                                                              |
+
+**What it does:** A **primary** assignment record updates the member's unit, position, specialty, and status to whatever the record sets. In manual roster mode, choosing a slot sets the member's unit to the slot's unit and their position and specialty to the ones configured on the slot. A **secondary** assignment changes nothing on the member and appears in the **Secondary Assignments** list on their profile.
+
+See [Organization Structure](/guides/organization-structure) for roster modes and slots.
+
+### Award Records
+
+Award records give a member an award from your awards list. Choose the **Award** and optionally write a citation in **Text**. The award appears on the member's **Awards** tab.
+
+### Combat Records
+
+Combat records document a notable engagement or operational action. **Text** is required. Combat records do not change anything else on the member.
+
+### Qualification Records
+
+Qualification records show that a member has earned a qualification. Choose the **Qualification**.
+
+**What it does:** The qualification appears on the member's **Qualifications** tab. If the qualification has a **Validity Period**, the record expires that many days after its effective date. See [Qualifications and Credentials](/guides/personnel/qualifications-credentials).
+
+### Rank Records
+
+Rank records change a member's rank.
+
+| Field | Description                                              |
+| ----- | -------------------------------------------------------- |
+| Rank  | The rank the member holds after this record              |
+| Type  | **Promotion**, **Demotion**, **Lateral**, or **Transfer** |
+
+**What it does:** The member's current rank becomes the record's rank, whatever the type. The record also restarts the member's time in grade.
+
+### Service Records
+
+Service records are general entries in a member's history, such as administrative notes or commendations that are not awards. **Text** is required. Service records do not change anything else on the member.
+
+### Training Records
+
+Training records document training a member completed.
+
+| Field       | Description                                              |
+| ----------- | -------------------------------------------------------- |
+| Instructor  | The member who delivered the training. Required.         |
+| Credentials | The credentials the member earned from the training.     |
+
+After creating a training record, open it to add the **Competencies** the training covered.
+
+**What it does:** Each credential appears on the member's **Credentials** tab. A credential is issued on the record's effective date, and if the credential has a **Validity Period** it expires that many days later.
+
+<Tip>
+  An event can create training records for you. When an event has **Create Training Records** turned on, each member marked as attended receives a training record for that event.
+</Tip>
+
+## Editing and Deleting Records
+
+A record changes the member only at the moment it is created. After that:
+
+- **Editing** a record does not update the member. For example, changing the unit on an existing primary assignment record does not move the member. The edit form for assignment records reminds you of this.
+- **Deleting** a record does not undo it. Deleting a rank record does not restore the previous rank.
+
+To correct a member's current placement, create a new record, or change the value directly on the member's profile.
+
+## Notifications
+
+Creating a record notifies the member it belongs to. To notify others too, use the **Notifications** tab on the create form:
+
+1. Turn on **Enabled**.
+2. Under **Recipients**, choose **Groups**, **Units**, or individual **Users**.
+3. Under **Notification**, write the **Subject** and **Message**, and choose the **Channels** to send on.
+
+Set the defaults for each record type in **Settings** > **Notifications**, where each record type has its own tab.
+
+## Records Through the API
+
+Each record type has its own API endpoints, and records can be created in batches. Some values in the API differ from what the UI displays:
+
+| Record type       | API value notes                                                                |
+| ----------------- | ------------------------------------------------------------------------------ |
+| Assignment record | `type` is `primary` or `secondary`                                             |
+| Rank record       | `type` is `0` (promotion), `1` (demotion), `2` (lateral), or `3` (transfer)    |
+| All records       | `created_at` is the effective date                                             |
+
+Creating a record through the API has the same effect on the member as creating it in the UI. See the endpoints for [assignment records](/api-reference/endpoints/assignment-records/create-records-assignment), [rank records](/api-reference/endpoints/rank-records/create-records-rank), [qualification records](/api-reference/endpoints/qualification-records/create-records-qualification), and [training records](/api-reference/endpoints/training-records/create-records-training).
+
+Record events are also available as [webhooks](/integrations/webhooks) and [automation](/integrations/automations) triggers.
