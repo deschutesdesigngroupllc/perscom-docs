@@ -36987,6 +36987,8 @@
                   "calendar.*",
                   "comments",
                   "comments.*",
+                  "event_registrations",
+                  "event_registrations.user",
                   "image",
                   "schedule",
                   "tags"
@@ -37137,6 +37139,8 @@
                   "calendar.*",
                   "comments",
                   "comments.*",
+                  "event_registrations",
+                  "event_registrations.user",
                   "image",
                   "schedule",
                   "tags"
@@ -37305,6 +37309,8 @@
                   "calendar.*",
                   "comments",
                   "comments.*",
+                  "event_registrations",
+                  "event_registrations.user",
                   "image",
                   "schedule",
                   "tags"
@@ -37485,6 +37491,8 @@
                   "calendar.*",
                   "comments",
                   "comments.*",
+                  "event_registrations",
+                  "event_registrations.user",
                   "image",
                   "schedule",
                   "tags"
@@ -37681,6 +37689,8 @@
                   "calendar.*",
                   "comments",
                   "comments.*",
+                  "event_registrations",
+                  "event_registrations.user",
                   "image",
                   "schedule",
                   "tags"
@@ -37899,6 +37909,8 @@
                   "calendar.*",
                   "comments",
                   "comments.*",
+                  "event_registrations",
+                  "event_registrations.user",
                   "image",
                   "schedule",
                   "tags"
@@ -38057,6 +38069,8 @@
                             "calendar.*",
                             "comments",
                             "comments.*",
+                            "event_registrations",
+                            "event_registrations.user",
                             "image",
                             "schedule",
                             "tags"
@@ -38280,6 +38294,8 @@
                   "calendar.*",
                   "comments",
                   "comments.*",
+                  "event_registrations",
+                  "event_registrations.user",
                   "image",
                   "schedule",
                   "tags"
@@ -38445,6 +38461,8 @@
                   "calendar.*",
                   "comments",
                   "comments.*",
+                  "event_registrations",
+                  "event_registrations.user",
                   "image",
                   "schedule",
                   "tags"
@@ -38635,6 +38653,8 @@
                   "calendar.*",
                   "comments",
                   "comments.*",
+                  "event_registrations",
+                  "event_registrations.user",
                   "image",
                   "schedule",
                   "tags"
@@ -40828,6 +40848,1361 @@
                   "properties": {
                     "error": {
                       "$ref": "#/components/schemas/404Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/429Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/503Error"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{version}/events/{event}/registrations": {
+      "get": {
+        "operationId": "getEventRegistrations",
+        "tags": [
+          "Events Registrations"
+        ],
+        "summary": "Get a list of registrations",
+        "description": "Returns a paginated list of an event's registrations, including attendance. Requires an API key with the `view:eventregistration` and `view:event` scopes. Omitting `occurrence` returns every registration row. Passing `occurrence` returns the effective roster for that date: series-wide RSVPs plus per-date overrides. To filter, sort, or search the list, use the search endpoint. Batch registration endpoints are not supported. Existing API keys do not receive the `eventregistration` scopes automatically. Grant them on the key before calling this endpoint.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "v1",
+                "v2"
+              ],
+              "default": "v2"
+            },
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "description": "The API version to use."
+          },
+          {
+            "schema": {
+              "type": "integer"
+            },
+            "name": "event",
+            "in": "path",
+            "required": true,
+            "description": "The ID of the event."
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "name": "page",
+            "in": "query",
+            "description": "The page of results to return."
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 15
+            },
+            "name": "limit",
+            "in": "query",
+            "description": "The number of results to return per page. Defaults to 15."
+          },
+          {
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "nullable": true
+            },
+            "name": "occurrence",
+            "in": "query",
+            "description": "A unix timestamp or datetime naming one date of a repeating event. Omit it, or pass `null`, to use the occurrence happening now or the next one that has not ended. A value that is not a unix timestamp or date returns `422`. A valid value that does not match a date of the event returns `404`. On list and search, omitting `occurrence` returns every registration row for the event. Passing `occurrence` returns the effective roster for that date: series-wide RSVPs plus per-date overrides."
+          },
+          {
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "event",
+                  "event.*",
+                  "occurrence",
+                  "user"
+                ]
+              }
+            },
+            "name": "include",
+            "in": "query",
+            "style": "form",
+            "explode": false,
+            "description": "Related resources to load with the response, as a comma-separated list. A value ending in `.*` loads that relation along with its own relations. `user` loads the member; nested user relations such as `user.*` are not accepted."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/EventRegistrationResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/ResourceLinks"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResourceMeta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/401Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/402Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/403Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/404Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/422Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/429Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/503Error"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createEventRegistration",
+        "tags": [
+          "Events Registrations"
+        ],
+        "summary": "Create registration",
+        "description": "Creates or replaces a member's RSVP on the event. Requires an API key with the `create:eventregistration` scope. `user_id` is required because an API key acts for the organization. Writes accept only `going`, `tentative`, and `not_going`. Pass `occurrence` as a unix timestamp or datetime to target one date of a repeating event. Omit `occurrence`, or pass `null`, to use the occurrence happening now or the next one that has not ended. Pass `whole_series: true` to RSVP to the whole series. Closed registration, a passed deadline, a cancelled date, an ended event, an attendance status, and a write that would overwrite a recorded attendance row return `422`. An invalid `occurrence` format returns `422`. Webhooks subscribed to `eventregistration.created` or `eventregistration.updated` are triggered. Batch registration endpoints are not supported. Existing API keys do not receive the `eventregistration` scopes automatically. Grant them on the key before calling this endpoint.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "v1",
+                "v2"
+              ],
+              "default": "v2"
+            },
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "description": "The API version to use."
+          },
+          {
+            "schema": {
+              "type": "integer"
+            },
+            "name": "event",
+            "in": "path",
+            "required": true,
+            "description": "The ID of the event."
+          },
+          {
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "event",
+                  "event.*",
+                  "occurrence",
+                  "user"
+                ]
+              }
+            },
+            "name": "include",
+            "in": "query",
+            "style": "form",
+            "explode": false,
+            "description": "Related resources to load with the response, as a comma-separated list. A value ending in `.*` loads that relation along with its own relations. `user` loads the member; nested user relations such as `user.*` are not accepted."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EventRegistrationCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/EventRegistrationResource"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/401Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/402Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/403Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/404Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/422Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/429Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/503Error"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{version}/events/{event}/registrations/search": {
+      "post": {
+        "operationId": "searchEventRegistrations",
+        "tags": [
+          "Events Registrations"
+        ],
+        "summary": "Search registrations",
+        "description": "Returns a paginated list of an event's registrations matching the filters, search, and sort in the request body. Requires an API key with the `view:eventregistration` and `view:event` scopes.\n\n- Filterable fields: `id`, `user_id`, `user.id`, `user.name`, `event_id`, `event_occurrence_id`, `status`, `checked_in_at`, `created_at`, `updated_at`\n- Sortable fields: `id`, `user_id`, `user.id`, `user.name`, `event_id`, `event_occurrence_id`, `status`, `checked_in_at`, `created_at`, `updated_at`\n- Searchable fields: `id`, `user_id`, `event_id`, `event_occurrence_id`, `status`, `checked_in_at`, `created_at`, `updated_at`\n\nOmitting `occurrence` returns every registration row. Passing `occurrence` returns the effective roster for that date: series-wide RSVPs plus per-date overrides. Batch registration endpoints are not supported. Existing API keys do not receive the `eventregistration` scopes automatically. Grant them on the key before calling this endpoint.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "v1",
+                "v2"
+              ],
+              "default": "v2"
+            },
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "description": "The API version to use."
+          },
+          {
+            "schema": {
+              "type": "integer"
+            },
+            "name": "event",
+            "in": "path",
+            "required": true,
+            "description": "The ID of the event."
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "name": "page",
+            "in": "query",
+            "description": "The page of results to return."
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 15
+            },
+            "name": "limit",
+            "in": "query",
+            "description": "The number of results to return per page. Defaults to 15."
+          },
+          {
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "nullable": true
+            },
+            "name": "occurrence",
+            "in": "query",
+            "description": "A unix timestamp or datetime naming one date of a repeating event. Omit it, or pass `null`, to use the occurrence happening now or the next one that has not ended. A value that is not a unix timestamp or date returns `422`. A valid value that does not match a date of the event returns `404`. On list and search, omitting `occurrence` returns every registration row for the event. Passing `occurrence` returns the effective roster for that date: series-wide RSVPs plus per-date overrides."
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "filters": {
+                    "type": "array",
+                    "description": "Conditions every returned resource must match.",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "field"
+                      ],
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "and",
+                            "or"
+                          ],
+                          "default": "and",
+                          "description": "How this filter combines with the previous one."
+                        },
+                        "field": {
+                          "type": "string",
+                          "description": "The field to filter on. Use any of the listed fields, or a field of a related resource with dot notation: `user.<field>`. Required unless `nested` is given.",
+                          "enum": [
+                            "id",
+                            "user_id",
+                            "user.id",
+                            "user.name",
+                            "event_id",
+                            "event_occurrence_id",
+                            "status",
+                            "checked_in_at",
+                            "created_at",
+                            "updated_at"
+                          ]
+                        },
+                        "operator": {
+                          "type": "string",
+                          "default": "=",
+                          "enum": [
+                            "<",
+                            "<=",
+                            ">",
+                            ">=",
+                            "=",
+                            "!=",
+                            "like",
+                            "not like",
+                            "ilike",
+                            "not ilike",
+                            "in",
+                            "not in",
+                            "all in",
+                            "any in"
+                          ]
+                        },
+                        "value": {
+                          "description": "The value to compare against. Use an array with the `in`, `not in`, `all in`, and `any in` operators."
+                        },
+                        "nested": {
+                          "type": "array",
+                          "description": "A group of filters evaluated together. One level of nesting is allowed.",
+                          "items": {
+                            "type": "object"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "search": {
+                    "type": "object",
+                    "description": "A keyword search across these fields: `id`, `user_id`, `event_id`, `event_occurrence_id`, `status`, `checked_in_at`, `created_at`, `updated_at`.",
+                    "properties": {
+                      "value": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "The text to search for."
+                      },
+                      "case_sensitive": {
+                        "type": "boolean",
+                        "default": true,
+                        "description": "Whether the search is case sensitive."
+                      }
+                    }
+                  },
+                  "sort": {
+                    "type": "array",
+                    "description": "The order to return results in, applied in sequence.",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "field"
+                      ],
+                      "properties": {
+                        "field": {
+                          "type": "string",
+                          "enum": [
+                            "id",
+                            "user_id",
+                            "user.id",
+                            "user.name",
+                            "event_id",
+                            "event_occurrence_id",
+                            "status",
+                            "checked_in_at",
+                            "created_at",
+                            "updated_at"
+                          ],
+                          "description": "The field to sort by. Use any of the listed fields, or a field of a related resource with dot notation: `user.<field>`."
+                        },
+                        "direction": {
+                          "type": "string",
+                          "enum": [
+                            "asc",
+                            "desc"
+                          ],
+                          "default": "asc"
+                        }
+                      }
+                    }
+                  },
+                  "includes": {
+                    "type": "array",
+                    "description": "Related resources to load with each result, optionally narrowed with filters.",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "relation"
+                      ],
+                      "properties": {
+                        "relation": {
+                          "type": "string",
+                          "enum": [
+                            "event",
+                            "event.*",
+                            "occurrence",
+                            "user"
+                          ]
+                        },
+                        "filters": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "and",
+                                  "or"
+                                ],
+                                "default": "and",
+                                "description": "How this filter combines with the previous one."
+                              },
+                              "field": {
+                                "type": "string",
+                                "description": "The field to filter on. Use any of the listed fields, or a field of a related resource with dot notation: `user.<field>`.",
+                                "enum": [
+                                  "id",
+                                  "user_id",
+                                  "user.id",
+                                  "user.name",
+                                  "event_id",
+                                  "event_occurrence_id",
+                                  "status",
+                                  "checked_in_at",
+                                  "created_at",
+                                  "updated_at"
+                                ]
+                              },
+                              "operator": {
+                                "type": "string",
+                                "enum": [
+                                  "<",
+                                  "<=",
+                                  ">",
+                                  ">=",
+                                  "=",
+                                  "!=",
+                                  "like",
+                                  "not like",
+                                  "ilike",
+                                  "not ilike",
+                                  "in",
+                                  "not in",
+                                  "all in",
+                                  "any in"
+                                ],
+                                "default": "=",
+                                "description": "The comparison to apply."
+                              },
+                              "value": {
+                                "description": "The value to compare against. Use an array with `in`, `not in`, `all in`, and `any in`."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "occurrence": {
+                    "oneOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ],
+                    "nullable": true,
+                    "description": "A unix timestamp or datetime naming one date of a repeating event. Omit it, or pass `null`, to use the occurrence happening now or the next one that has not ended. A value that is not a unix timestamp or date returns `422`. A valid value that does not match a date of the event returns `404`."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/EventRegistrationResource"
+                      }
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/ResourceLinks"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResourceMeta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/401Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/402Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/403Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/404Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/422Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/429Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/503Error"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{version}/events/{event}/registrations/{registration}": {
+      "get": {
+        "operationId": "getEventRegistration",
+        "tags": [
+          "Events Registrations"
+        ],
+        "summary": "Get registration",
+        "description": "Returns a single registration, including attendance fields. Requires an API key with the `view:eventregistration` scope. Existing API keys do not receive the `eventregistration` scopes automatically. Grant them on the key before calling this endpoint.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "v1",
+                "v2"
+              ],
+              "default": "v2"
+            },
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "description": "The API version to use."
+          },
+          {
+            "schema": {
+              "type": "integer"
+            },
+            "name": "event",
+            "in": "path",
+            "required": true,
+            "description": "The ID of the event."
+          },
+          {
+            "schema": {
+              "type": "integer"
+            },
+            "name": "registration",
+            "in": "path",
+            "required": true,
+            "description": "The ID of the registration."
+          },
+          {
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "event",
+                  "event.*",
+                  "occurrence",
+                  "user"
+                ]
+              }
+            },
+            "name": "include",
+            "in": "query",
+            "style": "form",
+            "explode": false,
+            "description": "Related resources to load with the response, as a comma-separated list. A value ending in `.*` loads that relation along with its own relations. `user` loads the member; nested user relations such as `user.*` are not accepted."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/EventRegistrationResource"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/401Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/402Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/403Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/404Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/429Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/503Error"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "updateEventRegistration",
+        "tags": [
+          "Events Registrations"
+        ],
+        "summary": "Update registration",
+        "description": "Updates a member's RSVP. Requires an API key with the `update:eventregistration` scope. The existing member is kept. Writes accept only `going`, `tentative`, and `not_going`. An update that omits `occurrence` and `whole_series` keeps the existing row's target, so a series-wide PATCH updates that series row. Closed registration, a passed deadline, a cancelled date, an ended event, an attendance status, and a write that would overwrite a recorded attendance row return `422`. An invalid `occurrence` format returns `422`. Webhooks subscribed to `eventregistration.updated` are triggered. An attendance change can also emit `eventregistration.attended` or `eventregistration.no_show`. Existing API keys do not receive the `eventregistration` scopes automatically. Grant them on the key before calling this endpoint.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "v1",
+                "v2"
+              ],
+              "default": "v2"
+            },
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "description": "The API version to use."
+          },
+          {
+            "schema": {
+              "type": "integer"
+            },
+            "name": "event",
+            "in": "path",
+            "required": true,
+            "description": "The ID of the event."
+          },
+          {
+            "schema": {
+              "type": "integer"
+            },
+            "name": "registration",
+            "in": "path",
+            "required": true,
+            "description": "The ID of the registration."
+          },
+          {
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "event",
+                  "event.*",
+                  "occurrence",
+                  "user"
+                ]
+              }
+            },
+            "name": "include",
+            "in": "query",
+            "style": "form",
+            "explode": false,
+            "description": "Related resources to load with the response, as a comma-separated list. A value ending in `.*` loads that relation along with its own relations. `user` loads the member; nested user relations such as `user.*` are not accepted."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EventRegistrationUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/EventRegistrationResource"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/401Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/402Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/403Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/404Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/422Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/429Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/503Error"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteEventRegistration",
+        "tags": [
+          "Events Registrations"
+        ],
+        "summary": "Delete registration",
+        "description": "Removes a member's RSVP and returns it. Requires an API key with the `delete:eventregistration` scope. Attendance rows cannot be deleted through this endpoint and return `422`. Closed registration, a passed deadline, a cancelled date, and an ended event also return `422`. Webhooks subscribed to `eventregistration.deleted` are triggered. Existing API keys do not receive the `eventregistration` scopes automatically. Grant them on the key before calling this endpoint.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "v1",
+                "v2"
+              ],
+              "default": "v2"
+            },
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "description": "The API version to use."
+          },
+          {
+            "schema": {
+              "type": "integer"
+            },
+            "name": "event",
+            "in": "path",
+            "required": true,
+            "description": "The ID of the event."
+          },
+          {
+            "schema": {
+              "type": "integer"
+            },
+            "name": "registration",
+            "in": "path",
+            "required": true,
+            "description": "The ID of the registration."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/EventRegistrationResource"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/401Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/402Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/403Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/404Error"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "$ref": "#/components/schemas/422Error"
                     }
                   }
                 }
@@ -126503,6 +127878,14 @@
             },
             "description": "Comments on the event. Returned when requested with `include=comments`."
           },
+          "event_registrations": {
+            "type": "array",
+            "readOnly": true,
+            "items": {
+              "$ref": "#/components/schemas/EventRegistrationResource"
+            },
+            "description": "RSVPs and attendance for the event. Returned when requested with `include=event_registrations`. Use `include=event_registrations.user` to load each member. Including registrations needs `view:event`."
+          },
           "image": {
             "readOnly": true,
             "nullable": true,
@@ -126666,6 +128049,269 @@
               }
             },
             "description": "The tags on the event. Returned when requested with `include=tags`."
+          }
+        }
+      },
+      "EventOccurrenceResource": {
+        "title": "EventOccurrenceResource",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "readOnly": true,
+            "description": "The unique ID."
+          },
+          "event_id": {
+            "type": "integer",
+            "description": "The ID of the event this date belongs to."
+          },
+          "starts": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When this date starts, in UTC."
+          },
+          "ends": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When this date ends, in UTC."
+          },
+          "cancelled_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When this date was cancelled, in UTC, or null if it is active."
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true,
+            "description": "The cancellation reason, when one was given."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When the record was created, in UTC."
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When the record was last updated, in UTC."
+          }
+        }
+      },
+      "EventRegistration": {
+        "title": "EventRegistration",
+        "type": "object",
+        "description": "An RSVP or attendance row for one member on an event. `event_occurrence_id` is null for a one-time event or a series-wide RSVP.",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "readOnly": true,
+            "description": "The unique ID."
+          },
+          "user_id": {
+            "type": "integer",
+            "description": "The ID of the member the registration belongs to."
+          },
+          "event_id": {
+            "type": "integer",
+            "description": "The ID of the event."
+          },
+          "event_occurrence_id": {
+            "type": "integer",
+            "nullable": true,
+            "description": "The ID of the occurrence this row applies to. Null for a one-time event or a series-wide RSVP."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "going",
+              "tentative",
+              "not_going",
+              "attended",
+              "no_show"
+            ],
+            "description": "The member's response: `going`, `tentative` (Maybe), `not_going` (Can't Go), `attended`, or `no_show`. Attendance statuses are read-only."
+          },
+          "checked_in_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When the member checked in, in UTC, or null if they have not checked in."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When the record was created, in UTC."
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When the record was last updated, in UTC."
+          }
+        }
+      },
+      "EventRegistrationResource": {
+        "title": "EventRegistrationResource",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "readOnly": true,
+            "description": "The unique ID."
+          },
+          "user_id": {
+            "type": "integer",
+            "description": "The ID of the member the registration belongs to."
+          },
+          "event_id": {
+            "type": "integer",
+            "description": "The ID of the event."
+          },
+          "event_occurrence_id": {
+            "type": "integer",
+            "nullable": true,
+            "description": "The ID of the occurrence this row applies to. Null for a one-time event or a series-wide RSVP."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "going",
+              "tentative",
+              "not_going",
+              "attended",
+              "no_show"
+            ],
+            "description": "The member's response: `going`, `tentative` (Maybe), `not_going` (Can't Go), `attended`, or `no_show`. Attendance statuses are read-only."
+          },
+          "checked_in_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When the member checked in, in UTC, or null if they have not checked in."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When the record was created, in UTC."
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When the record was last updated, in UTC."
+          },
+          "event": {
+            "readOnly": true,
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EventResource"
+              }
+            ],
+            "description": "The event. Returned when requested with `include=event`.",
+            "type": "object"
+          },
+          "occurrence": {
+            "readOnly": true,
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EventOccurrenceResource"
+              }
+            ],
+            "description": "The occurrence this row applies to. Returned when requested with `include=occurrence`. Null for a series-wide RSVP.",
+            "type": "object"
+          },
+          "user": {
+            "readOnly": true,
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UserResource"
+              }
+            ],
+            "description": "The member. Returned when requested with `include=user`. Nested user relations are not accepted.",
+            "type": "object"
+          }
+        }
+      },
+      "EventRegistrationCreateRequest": {
+        "title": "EventRegistrationCreateRequest",
+        "type": "object",
+        "required": [
+          "user_id",
+          "status"
+        ],
+        "properties": {
+          "user_id": {
+            "type": "integer",
+            "description": "The ID of the member to RSVP for. Required because an API key acts for the organization."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "going",
+              "tentative",
+              "not_going"
+            ],
+            "description": "The RSVP to record: `going`, `tentative`, or `not_going`. `attended` and `no_show` are rejected."
+          },
+          "occurrence": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "nullable": true,
+            "description": "A unix timestamp or datetime naming one date of a repeating event. Omit it, or pass `null`, to use the occurrence happening now or the next one that has not ended. A value that is not a unix timestamp or date returns `422`. A valid value that does not match a date of the event returns `404`."
+          },
+          "whole_series": {
+            "type": "boolean",
+            "default": false,
+            "description": "Set to `true` to RSVP to the whole series of a repeating event. A series RSVP replaces the member's outstanding per-date responses."
+          }
+        }
+      },
+      "EventRegistrationUpdateRequest": {
+        "title": "EventRegistrationUpdateRequest",
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "going",
+              "tentative",
+              "not_going"
+            ],
+            "description": "The RSVP to record: `going`, `tentative`, or `not_going`. `attended` and `no_show` are rejected."
+          },
+          "occurrence": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "nullable": true,
+            "description": "A unix timestamp or datetime naming one date of a repeating event. Omit it, or pass `null`, to use the occurrence happening now or the next one that has not ended. A value that is not a unix timestamp or date returns `422`. A valid value that does not match a date of the event returns `404`."
+          },
+          "whole_series": {
+            "type": "boolean",
+            "description": "Set to `true` to apply the RSVP to the whole series. Omit `occurrence` and `whole_series` to keep the existing row's target."
           }
         }
       },
@@ -132035,6 +133681,10 @@
     {
       "name": "Events Image",
       "description": "API documentation for Events Image"
+    },
+    {
+      "name": "Events Registrations",
+      "description": "API documentation for Events Registrations"
     },
     {
       "name": "Forms",

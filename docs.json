@@ -529,6 +529,18 @@
                       "api-reference/endpoints/events-image/associate-image-with-event",
                       "api-reference/endpoints/events-image/dissociate-image-from-event"
                     ]
+                  },
+                  {
+                    "group": "Registrations",
+                    "icon": "clipboard-check",
+                    "pages": [
+                      "api-reference/endpoints/events-registrations/get-a-list-of-registrations",
+                      "api-reference/endpoints/events-registrations/create-registration",
+                      "api-reference/endpoints/events-registrations/search-registrations",
+                      "api-reference/endpoints/events-registrations/get-registration",
+                      "api-reference/endpoints/events-registrations/update-registration",
+                      "api-reference/endpoints/events-registrations/delete-registration"
+                    ]
                   }
                 ]
               },

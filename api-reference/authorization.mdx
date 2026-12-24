@@ -49,6 +49,14 @@ For example, listing a user's award records needs both `view:user` and `view:awa
 attaching awards to a category needs `update:category`. See
 [Relationships](/api-reference/relationships).
 
+Listing or searching an event's registrations needs `view:event` and `view:eventregistration`.
+Showing one registration needs `view:eventregistration`. Creating, updating, or deleting a
+registration needs the matching `create`, `update`, or `delete` scope on `eventregistration`.
+Including registrations on an event with `include=event_registrations` needs `view:event`.
+
+Existing API keys do **not** receive the `eventregistration` scopes automatically. Grant them on
+the key before calling these endpoints.
+
 <Note>
   `GET /v2/me`, which returns the member the credential belongs to, needs no scope.
 </Note>
@@ -203,16 +211,20 @@ delete the old one.
   </Tab>
 
   <Tab title="Calendars and Events">
-    | Scope             | Description           |
-    | ----------------- | --------------------- |
-    | `view:calendar`   | Can view a calendar   |
-    | `create:calendar` | Can create a calendar |
-    | `update:calendar` | Can update a calendar |
-    | `delete:calendar` | Can delete a calendar |
-    | `view:event`      | Can view an event     |
-    | `create:event`    | Can create an event   |
-    | `update:event`    | Can update an event   |
-    | `delete:event`    | Can delete an event   |
+    | Scope                        | Description                        |
+    | ---------------------------- | ---------------------------------- |
+    | `view:calendar`              | Can view a calendar                |
+    | `create:calendar`            | Can create a calendar              |
+    | `update:calendar`            | Can update a calendar              |
+    | `delete:calendar`            | Can delete a calendar              |
+    | `view:event`                 | Can view an event                  |
+    | `create:event`               | Can create an event                |
+    | `update:event`               | Can update an event                |
+    | `delete:event`               | Can delete an event                |
+    | `view:eventregistration`     | Can view an event registration     |
+    | `create:eventregistration`   | Can create an event registration   |
+    | `update:eventregistration`   | Can update an event registration   |
+    | `delete:eventregistration`   | Can delete an event registration   |
   </Tab>
 
   <Tab title="Content">

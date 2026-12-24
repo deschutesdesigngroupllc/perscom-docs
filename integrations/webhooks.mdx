@@ -77,8 +77,13 @@ Choose any of these events in the webhook's **Events** field.
     | `event.created`              | An event is created                           |
     | `event.updated`              | An event is updated                           |
     | `event.deleted`              | An event is deleted                           |
+    | `eventregistration.created`  | A member RSVPs to an event                    |
+    | `eventregistration.updated`  | A member's RSVP or attendance is updated      |
+    | `eventregistration.deleted`  | A member's RSVP is removed                    |
     | `eventregistration.attended` | A member's RSVP is marked **Attended**        |
     | `eventregistration.no_show`  | A member's RSVP is marked **No Show**         |
+
+    An attendance change can send both `eventregistration.updated` and `eventregistration.attended` or `eventregistration.no_show`.
   </Tab>
   <Tab title="Messages">
     | Event             | Sent When             |

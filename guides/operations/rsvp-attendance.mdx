@@ -90,16 +90,33 @@ When an event has **Create Training Records** turned on, every member marked **A
 
 PERSCOM creates one training record per member per date, so taking attendance again does not create duplicates.
 
+## RSVPs Through the API
+
+RSVPs and attendance can be read through the API, and RSVPs can be written. See [list registrations](/api-reference/endpoints/events-registrations/get-a-list-of-registrations) and [create a registration](/api-reference/endpoints/events-registrations/create-registration).
+
+- Writes accept only `going`, `tentative`, and `not_going`. `attended` and `no_show` are read-only.
+- A write or delete that would change a recorded attendance row returns `422`.
+- Pass `occurrence` as a unix timestamp or datetime to target one date of a repeating event. Omit it, or pass `null`, to use the occurrence happening now or the next one that has not ended. Pass `whole_series: true` to RSVP to the whole series.
+- Listing without `occurrence` returns every registration row. Listing with `occurrence` returns the effective roster for that date: series-wide RSVPs plus per-date overrides.
+- Closed registration, a passed deadline, a cancelled date, and an ended event return `422`.
+- Existing API keys do **not** receive `view:eventregistration`, `create:eventregistration`, `update:eventregistration`, or `delete:eventregistration` automatically. Grant them on the key.
+- Batch registration endpoints are not supported.
+
+Attendance is still recorded in PERSCOM, by check-in or **Take Attendance**.
+
 ## Automate Attendance
 
-Marking a member attended or no-show is available as an [automation](/integrations/automations) trigger and a [webhook](/integrations/webhooks) event:
+RSVP and attendance changes are available as [webhook](/integrations/webhooks) events. Marking a member attended or no-show is also an [automation](/integrations/automations) trigger:
 
-| Trigger                       | When it fires                         |
-| ----------------------------- | ------------------------------------- |
-| `eventregistration.attended`  | A member is marked **Attended**       |
-| `eventregistration.no_show`   | A member is marked **No Show**        |
+| Trigger                       | When it fires                                              |
+| ----------------------------- | ---------------------------------------------------------- |
+| `eventregistration.created`   | A member RSVPs                                             |
+| `eventregistration.updated`   | A member's RSVP or attendance is updated                   |
+| `eventregistration.deleted`   | A member's RSVP is removed                                 |
+| `eventregistration.attended`  | A member is marked **Attended**                            |
+| `eventregistration.no_show`   | A member is marked **No Show**                             |
 
-Use them to award attendance ribbons, notify a member's unit leader, or update a status.
+An attendance change can send both `eventregistration.updated` and `eventregistration.attended` or `eventregistration.no_show`. Use them to award attendance ribbons, notify a member's unit leader, or update a status.
 
 ## Related
 

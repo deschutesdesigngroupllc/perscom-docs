@@ -150,6 +150,10 @@ Calendars and events have full create, read, update, delete, and batch endpoints
 - `notifications_interval` values are `pt0m`, `pt15m`, `pt1h`, `p1d`, and `p1w`, matching the **Alert** options in order.
 - An event created through the API defaults to `registration_enabled` and `notifications_enabled` set to `true`, unlike the form, where both start off.
 - The API does not currently accept arrays for `notifications_interval` and `notifications_channels`, so set reminders in PERSCOM.
-- Add `include=schedule` to read a repeating event's schedule. Repeat schedules, RSVPs, and attendance are managed in PERSCOM, not through the API.
+- Add `include=schedule` to read a repeating event's schedule. Repeat schedules are managed in PERSCOM, not through the API.
+- Add `include=event_registrations` or `include=event_registrations.user` to load RSVPs and attendance on the event. Including registrations needs `view:event`.
+- RSVPs and attendance can be read through the API, and RSVPs can be written. See [list registrations](/api-reference/endpoints/events-registrations/get-a-list-of-registrations), [create a registration](/api-reference/endpoints/events-registrations/create-registration), and [RSVPs and Attendance](/guides/operations/rsvp-attendance). Attendance statuses (`attended` and `no_show`) are readable. Writes accept only `going`, `tentative`, and `not_going`. Recording attendance stays in PERSCOM.
+- Listing registrations needs `view:eventregistration` and `view:event`. Creating, updating, and deleting need `create:eventregistration`, `update:eventregistration`, and `delete:eventregistration`. Existing API keys do **not** receive these new scopes automatically; grant them on the key.
+- Batch registration endpoints are not supported.
 
-Event changes are available as [webhooks](/integrations/webhooks) and [automation](/integrations/automations) triggers: `event.created`, `event.updated`, `event.deleted`, and the same for calendars.
+Event changes are available as [webhooks](/integrations/webhooks) and [automation](/integrations/automations) triggers: `event.created`, `event.updated`, `event.deleted`, and the same for calendars. RSVP changes send `eventregistration.created`, `eventregistration.updated`, and `eventregistration.deleted`. Attendance still sends `eventregistration.attended` and `eventregistration.no_show`; an attendance change can emit both `updated` and `attended` or `no_show`.
