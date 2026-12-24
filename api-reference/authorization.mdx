@@ -49,14 +49,6 @@ For example, listing a user's award records needs both `view:user` and `view:awa
 attaching awards to a category needs `update:category`. See
 [Relationships](/api-reference/relationships).
 
-Listing or searching an event's registrations needs `view:event` and `view:eventregistration`.
-Showing one registration needs `view:eventregistration`. Creating, updating, or deleting a
-registration needs the matching `create`, `update`, or `delete` scope on `eventregistration`.
-Including registrations on an event with `include=event_registrations` needs `view:event`.
-
-Existing API keys do **not** receive the `eventregistration` scopes automatically. Grant them on
-the key before calling these endpoints.
-
 <Note>
   `GET /v2/me`, which returns the member the credential belongs to, needs no scope.
 </Note>
