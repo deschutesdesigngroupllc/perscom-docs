@@ -46,6 +46,7 @@
     "tabs": [
       {
         "tab": "Documentation",
+        "icon": "book",
         "groups": [
           {
             "group": "Documentation",
@@ -63,6 +64,7 @@
       },
       {
         "tab": "Guides",
+        "icon": "book-open",
         "groups": [
           {
             "group": "Guides",
@@ -153,6 +155,7 @@
       },
       {
         "tab": "Integrations",
+        "icon": "plug",
         "groups": [
           {
             "group": "Integrations",
