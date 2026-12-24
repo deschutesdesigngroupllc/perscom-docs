@@ -96,8 +96,9 @@ RSVPs and attendance can be read through the API, and RSVPs can be written. See 
 
 - Writes accept only `going`, `tentative`, and `not_going`. `attended` and `no_show` are read-only.
 - A write or delete that would change a recorded attendance row returns `422`.
-- Pass `occurrence` as a unix timestamp or datetime to target one date of a repeating event. Omit it, or pass `null`, to use the occurrence happening now or the next one that has not ended. Pass `whole_series: true` to RSVP to the whole series.
-- Listing without `occurrence` returns every registration row. Listing with `occurrence` returns the effective roster for that date: series-wide RSVPs plus per-date overrides.
+- On create, pass `occurrence` as a unix timestamp or datetime to target one date of a repeating event. Omit it, or pass `null`, to use the occurrence happening now or the next one that has not ended. Pass `whole_series: true` to RSVP to the whole series.
+- On update, omit `occurrence` and `whole_series` to keep the existing row's target. Passing `null` for `occurrence` is treated the same as omitting it. Pass `whole_series: true` to apply the RSVP to the whole series.
+- Listing or searching without `occurrence`, or with `occurrence: null`, returns every registration row. Passing `occurrence` returns the effective roster for that date: series-wide RSVPs plus per-date overrides.
 - Closed registration, a passed deadline, a cancelled date, and an ended event return `422`.
 - Existing API keys do **not** receive `view:eventregistration`, `create:eventregistration`, `update:eventregistration`, or `delete:eventregistration` automatically. Grant them on the key.
 - Batch registration endpoints are not supported.
@@ -110,13 +111,10 @@ RSVP and attendance changes are available as [webhook](/integrations/webhooks) e
 
 | Trigger                       | When it fires                                              |
 | ----------------------------- | ---------------------------------------------------------- |
-| `eventregistration.created`   | A member RSVPs                                             |
-| `eventregistration.updated`   | A member's RSVP or attendance is updated                   |
-| `eventregistration.deleted`   | A member's RSVP is removed                                 |
 | `eventregistration.attended`  | A member is marked **Attended**                            |
 | `eventregistration.no_show`   | A member is marked **No Show**                             |
 
-An attendance change can send both `eventregistration.updated` and `eventregistration.attended` or `eventregistration.no_show`. Use them to award attendance ribbons, notify a member's unit leader, or update a status.
+An attendance change can send both the `eventregistration.updated` webhook and `eventregistration.attended` or `eventregistration.no_show`. Use the attendance triggers to award attendance ribbons, notify a member's unit leader, or update a status.
 
 ## Related
 

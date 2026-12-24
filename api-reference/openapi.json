@@ -40943,17 +40943,17 @@
             "schema": {
               "oneOf": [
                 {
-                  "type": "integer"
+                  "type": "integer",
+                  "nullable": true
                 },
                 {
                   "type": "string"
                 }
-              ],
-              "nullable": true
+              ]
             },
             "name": "occurrence",
             "in": "query",
-            "description": "A unix timestamp or datetime naming one date of a repeating event. Omit it, or pass `null`, to use the occurrence happening now or the next one that has not ended. A value that is not a unix timestamp or date returns `422`. A valid value that does not match a date of the event returns `404`. On list and search, omitting `occurrence` returns every registration row for the event. Passing `occurrence` returns the effective roster for that date: series-wide RSVPs plus per-date overrides."
+            "description": "A unix timestamp or datetime naming one date of a repeating event. Omit it, or pass `null`, to return every registration row for the event. Passing a value returns the effective roster for that date: series-wide RSVPs plus per-date overrides. A value that is not a unix timestamp or date returns `422`. A valid value that does not match a date of the event returns `404`."
           },
           {
             "schema": {
@@ -41348,17 +41348,17 @@
             "schema": {
               "oneOf": [
                 {
-                  "type": "integer"
+                  "type": "integer",
+                  "nullable": true
                 },
                 {
                   "type": "string"
                 }
-              ],
-              "nullable": true
+              ]
             },
             "name": "occurrence",
             "in": "query",
-            "description": "A unix timestamp or datetime naming one date of a repeating event. Omit it, or pass `null`, to use the occurrence happening now or the next one that has not ended. A value that is not a unix timestamp or date returns `422`. A valid value that does not match a date of the event returns `404`. On list and search, omitting `occurrence` returns every registration row for the event. Passing `occurrence` returns the effective roster for that date: series-wide RSVPs plus per-date overrides."
+            "description": "A unix timestamp or datetime naming one date of a repeating event. Omit it, or pass `null`, to return every registration row for the event. Passing a value returns the effective roster for that date: series-wide RSVPs plus per-date overrides. A value that is not a unix timestamp or date returns `422`. A valid value that does not match a date of the event returns `404`."
           }
         ],
         "requestBody": {
@@ -41373,9 +41373,6 @@
                     "description": "Conditions every returned resource must match.",
                     "items": {
                       "type": "object",
-                      "required": [
-                        "field"
-                      ],
                       "properties": {
                         "type": {
                           "type": "string",
@@ -41432,7 +41429,19 @@
                             "type": "object"
                           }
                         }
-                      }
+                      },
+                      "anyOf": [
+                        {
+                          "required": [
+                            "field"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "nested"
+                          ]
+                        }
+                      ]
                     }
                   },
                   "search": {
@@ -41568,14 +41577,14 @@
                   "occurrence": {
                     "oneOf": [
                       {
-                        "type": "integer"
+                        "type": "integer",
+                        "nullable": true
                       },
                       {
                         "type": "string"
                       }
                     ],
-                    "nullable": true,
-                    "description": "A unix timestamp or datetime naming one date of a repeating event. Omit it, or pass `null`, to use the occurrence happening now or the next one that has not ended. A value that is not a unix timestamp or date returns `422`. A valid value that does not match a date of the event returns `404`."
+                    "description": "A unix timestamp or datetime naming one date of a repeating event. Omit it, or pass `null`, to return every registration row for the event. Passing a value returns the effective roster for that date: series-wide RSVPs plus per-date overrides. A value that is not a unix timestamp or date returns `422`. A valid value that does not match a date of the event returns `404`."
                   }
                 }
               }
@@ -128208,7 +128217,6 @@
           },
           "event": {
             "readOnly": true,
-            "nullable": true,
             "allOf": [
               {
                 "$ref": "#/components/schemas/EventResource"
@@ -128220,17 +128228,26 @@
           "occurrence": {
             "readOnly": true,
             "nullable": true,
-            "allOf": [
+            "oneOf": [
               {
-                "$ref": "#/components/schemas/EventOccurrenceResource"
+                "nullable": true,
+                "enum": [
+                  null
+                ]
+              },
+              {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/EventOccurrenceResource"
+                  }
+                ],
+                "type": "object"
               }
             ],
-            "description": "The occurrence this row applies to. Returned when requested with `include=occurrence`. Null for a series-wide RSVP.",
-            "type": "object"
+            "description": "The occurrence this row applies to. Returned when requested with `include=occurrence`. Null for a series-wide RSVP."
           },
           "user": {
             "readOnly": true,
-            "nullable": true,
             "allOf": [
               {
                 "$ref": "#/components/schemas/UserResource"
@@ -128265,13 +128282,13 @@
           "occurrence": {
             "oneOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "nullable": true
               },
               {
                 "type": "string"
               }
             ],
-            "nullable": true,
             "description": "A unix timestamp or datetime naming one date of a repeating event. Omit it, or pass `null`, to use the occurrence happening now or the next one that has not ended. A value that is not a unix timestamp or date returns `422`. A valid value that does not match a date of the event returns `404`."
           },
           "whole_series": {
@@ -128300,14 +128317,14 @@
           "occurrence": {
             "oneOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "nullable": true
               },
               {
                 "type": "string"
               }
             ],
-            "nullable": true,
-            "description": "A unix timestamp or datetime naming one date of a repeating event. Omit it, or pass `null`, to use the occurrence happening now or the next one that has not ended. A value that is not a unix timestamp or date returns `422`. A valid value that does not match a date of the event returns `404`."
+            "description": "A unix timestamp or datetime naming one date of a repeating event. Omit it, or pass `null`, and omit `whole_series`, to keep the existing row's target. A value that is not a unix timestamp or date returns `422`. A valid value that does not match a date of the event returns `404`."
           },
           "whole_series": {
             "type": "boolean",
